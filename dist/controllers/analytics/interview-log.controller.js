@@ -1,0 +1,317 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.interviewLogController = exports.InterviewLogController = void 0;
+const interview_log_service_1 = require("../../services/interview-log.service");
+const error_handler_1 = require("../../utils/error-handler");
+const response_1 = require("../../utils/response");
+const interview_log_dto_1 = require("../../dto/interview-log.dto");
+const class_transformer_1 = require("class-transformer");
+const class_validator_1 = require("class-validator");
+const agency_filter_service_1 = require("../../services/agency-filter.service");
+const logger_1 = require("../../utils/logger");
+/**
+ * Interview Log Controller
+ * Handles HTTP requests for interview log data
+ * PRIMARY USED IN PMT DASHBOARD - Interview log monitoring and tracking
+ */
+class InterviewLogController {
+    service;
+    agencyFilterService;
+    constructor() {
+        this.service = new interview_log_service_1.InterviewLogService();
+        this.agencyFilterService = new agency_filter_service_1.AgencyFilterService();
+    }
+    /**
+     * Validate query parameters using class-validator
+     */
+    async validateQueryParams(req, DtoClass) {
+        const dto = (0, class_transformer_1.plainToClass)(DtoClass, req.query);
+        const errors = await (0, class_validator_1.validate)(dto);
+        if (errors.length > 0) {
+            const errorMessages = errors.map(error => Object.values(error.constraints || {}).join(', ')).join('; ');
+            throw new Error(`Validation failed: ${errorMessages}`);
+        }
+        return dto;
+    }
+    /**
+     * @swagger
+     * /api/overview/interview-log:
+     *   get:
+     *     summary: "Get interview logs with comprehensive filtering"
+     *     description: "Retrieve interview records with advanced filtering, search, and QC status tracking capabilities. Supports all parameters from interview_log_api.md specifications."
+     *     tags:
+     *       - Interview Log
+     *     security:
+     *       - bearerAuth: []
+     *     parameters:
+     *       - in: query
+     *         name: agency_id
+     *         schema:
+     *           type: integer
+     *           minimum: 1
+     *         description: "Agency/State Team ID for filtering"
+     *       - in: query
+     *         name: server_id
+     *         schema:
+     *           type: integer
+     *           minimum: 1
+     *         description: "Server ID for specific interview search"
+     *       - in: query
+     *         name: interview_date
+     *         schema:
+     *           type: string
+     *         description: "Interview date filter (YYYY-MM-DD format)"
+     *       - in: query
+     *         name: ac_code
+     *         schema:
+     *           type: integer
+     *           minimum: 1
+     *         description: "Assembly Constituency code"
+     *       - in: query
+     *         name: ps_code
+     *         schema:
+     *           type: integer
+     *           minimum: 1
+     *         description: "Polling Station code"
+     *       - in: query
+     *         name: user_id
+     *         schema:
+     *           type: string
+     *           maxLength: 50
+     *         description: "Enumerator User ID"
+     *       - in: query
+     *         name: interviewer_id
+     *         schema:
+     *           type: integer
+     *           minimum: 1
+     *         description: "Interviewer ID"
+     *       - in: query
+     *         name: device_id
+     *         schema:
+     *           type: string
+     *           maxLength: 100
+     *         description: "Device ID"
+     *       - in: query
+     *         name: mobile_no
+     *         schema:
+     *           type: string
+     *           minLength: 10
+     *           maxLength: 15
+     *         description: "Respondent mobile number"
+     *       - in: query
+     *         name: audio_qc
+     *         schema:
+     *           type: integer
+     *           enum: [0, 1, 2]
+     *         description: "Audio QC status - 0 (NA), 1 (Pending), 2 (Completed)"
+     *       - in: query
+     *         name: audio_qc_status
+     *         schema:
+     *           type: integer
+     *           enum: [0, 1, 2, 3]
+     *         description: "Audio QC result - 0 (NA), 1 (Pass), 2 (Fail), 3 (Pending)"
+     *       - in: query
+     *         name: audio1_status
+     *         schema:
+     *           type: integer
+     *           enum: [1, 2, 3, 4, 5, 6, 7, 8]
+     *         description: "Audio QC fail reason (1-8)"
+     *       - in: query
+     *         name: qc_recheck_status_audio
+     *         schema:
+     *           type: integer
+     *           enum: [0, 1, 2, 3]
+     *         description: "Audio Re-QC status - 0 (NA), 1 (Pass), 2 (Fail), 3 (Pending)"
+     *       - in: query
+     *         name: status
+     *         schema:
+     *           type: integer
+     *           enum: [0, 10, 20, 30, 40, 50, 60, 70, 80, 90]
+     *         description: "Interview status"
+     *     responses:
+     *       200:
+     *         description: "Interview logs retrieved successfully"
+     *         content:
+     *           application/json:
+     *             schema:
+     *               type: object
+     *               properties:
+     *                 success:
+     *                   type: boolean
+     *                   example: true
+     *                 data:
+     *                   type: object
+     *                   properties:
+     *                     interviews:
+     *                       type: array
+     *                       items:
+     *                         type: object
+     *                         properties:
+     *                           server_id:
+     *                             type: integer
+     *                             example: 12345
+     *                           interview_date:
+     *                             type: string
+     *                             example: "2024-10-01"
+     *                           sample_type:
+     *                             type: string
+     *                             example: "Sample"
+     *                           ac_code:
+     *                             type: integer
+     *                             example: 101
+     *                           ac_name:
+     *                             type: string
+     *                             example: "Delhi Cantonment"
+     *                           ps_name:
+     *                             type: string
+     *                             example: "Government School"
+     *                           device_id:
+     *                             type: string
+     *                             example: "DEVICE001"
+     *                           interviewer_id:
+     *                             type: string
+     *                             example: "1001"
+     *                           audio_qc_label:
+     *                             type: string
+     *                             example: "Pass"
+     *                           audio_qc_id:
+     *                             type: string
+     *                             example: "AQC001"
+     *                           audio1_status_label:
+     *                             type: string
+     *                             example: "Survey Conversation can be heard"
+     *                           qc_outcome:
+     *                             type: string
+     *                             example: "Pass"
+     *                           status_label:
+     *                             type: string
+     *                             example: "Valid"
+     *                           gender_label:
+     *                             type: string
+     *                             example: "Male"
+     *                           gps_available:
+     *                             type: boolean
+     *                             example: true
+     *                           ps_image_available:
+     *                             type: boolean
+     *                             example: true
+     *                           selfie_image_available:
+     *                             type: boolean
+     *                             example: true
+     *                           audio_playback_available:
+     *                             type: boolean
+     *                             example: true
+     *                     pagination:
+     *                       type: object
+     *                       properties:
+     *                         current_page:
+     *                           type: integer
+     *                           example: 1
+     *                         per_page:
+     *                           type: integer
+     *                           example: 50
+     *                         total_count:
+     *                           type: integer
+     *                           example: 1250
+     *                         total_pages:
+     *                           type: integer
+     *                           example: 25
+     *                     filters_applied:
+     *                       type: object
+     *                       example: {}
+     *                     sorting:
+     *                       type: object
+     *                       properties:
+     *                         field:
+     *                           type: string
+     *                           example: "interview_date"
+     *                         direction:
+     *                           type: string
+     *                           example: "DESC"
+     *                     message:
+     *                       type: string
+     *                       example: "Interview logs retrieved successfully"
+     *                 message:
+     *                   type: string
+     *                   example: "Interview logs retrieved successfully"
+     *                 timestamp:
+     *                   type: string
+     *                   format: date-time
+     *       400:
+     *         description: "Bad request - Invalid parameters"
+     *         content:
+     *           application/json:
+     *             schema:
+     *               type: object
+     *               properties:
+     *                 success:
+     *                   type: boolean
+     *                   example: false
+     *                 error:
+     *                   type: string
+     *                   example: "Invalid parameter value"
+     *                 timestamp:
+     *                   type: string
+     *                   format: date-time
+     *       401:
+     *         description: "Unauthorized - Invalid or missing token"
+     *         content:
+     *           application/json:
+     *             schema:
+     *               type: object
+     *               properties:
+     *                 success:
+     *                   type: boolean
+     *                   example: false
+     *                 error:
+     *                   type: string
+     *                   example: "Authentication required"
+     *                 timestamp:
+     *                   type: string
+     *                   format: date-time
+     *       500:
+     *         description: "Internal server error"
+     *         content:
+     *           application/json:
+     *             schema:
+     *               type: object
+     *               properties:
+     *                 success:
+     *                   type: boolean
+     *                   example: false
+     *                 error:
+     *                   type: string
+     *                   example: "Internal server error"
+     *                 timestamp:
+     *                   type: string
+     *                   format: date-time
+     */
+    getInterviewLogs = (0, error_handler_1.asyncHandler)(async (req, res) => {
+        const validatedQuery = await this.validateQueryParams(req, interview_log_dto_1.InterviewLogQueryDto);
+        try {
+            logger_1.logger.info('Fetching interview logs', { userId: req.user?.id });
+            // Get agency_id from query parameter or selected agency
+            const queryAgencyId = req.query.agency_id ? parseInt(req.query.agency_id) : null;
+            const selectedAgencyId = queryAgencyId || await this.agencyFilterService.getSelectedAgencyId(req.user?.id);
+            const agencyFilter = await this.agencyFilterService.getAgencyFilterCondition(req.user?.role_id, selectedAgencyId);
+            const normalizedParams = this.service.validateAndNormalizeParams(validatedQuery);
+            const result = await this.service.getInterviewLogs(normalizedParams, agencyFilter);
+            logger_1.logger.info('Interview logs retrieved successfully', {
+                userId: req.user?.id,
+                totalInterviews: result.interviews.length,
+                agencyFilter: agencyFilter?.condition,
+                selectedAgencyId
+            });
+            return response_1.ResponseHelper.success(res, result, 'Interview logs retrieved successfully');
+        }
+        catch (error) {
+            if (error.message.includes('Validation failed')) {
+                return response_1.ResponseHelper.badRequest(res, error.message);
+            }
+            throw error;
+        }
+    });
+}
+exports.InterviewLogController = InterviewLogController;
+// Export controller instance
+exports.interviewLogController = new InterviewLogController();

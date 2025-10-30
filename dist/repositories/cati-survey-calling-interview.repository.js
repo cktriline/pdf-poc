@@ -1,0 +1,1189 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.CatiSurveyCallingInterviewRepository = void 0;
+const cati_1 = require("../database/cati");
+const logger_1 = require("../utils/logger");
+class CatiSurveyCallingInterviewRepository {
+    TABLE_NAME = 'cati_survey_calling_interview';
+    AC_TABLE_NAME = 'survey_master_ac';
+    CALL_REPORTS_TABLE_NAME = 'call_reports';
+    /**
+     * Maps database row to ICatiSurveyCallingInterview interface
+     */
+    mapRowToCatiSurveyCallingInterview(row) {
+        return {
+            // Main interview fields
+            id: row.id,
+            survey_data_id: row.survey_data_id,
+            agency_id: row.agency_id,
+            supervisor_id: row.supervisor_id,
+            teleform_user_id: row.teleform_user_id,
+            generate_date: row.generate_date,
+            track: row.track,
+            calling_group: row.calling_group,
+            priority: row.priority,
+            status: row.status,
+            ac_code: row.ac_code,
+            part_no: row.part_no,
+            phone: row.phone,
+            name: row.name,
+            q_name: row.q_name,
+            call_attempt: row.call_attempt,
+            call_received: row.call_received,
+            call_date: row.call_date,
+            callid: row.callid,
+            starttime: row.starttime,
+            endtime: row.endtime,
+            survey_complete_date: row.survey_complete_date,
+            q_call_status: row.q_call_status,
+            q_consent: row.q_consent,
+            q_age: row.q_age,
+            q_locality: row.q_locality,
+            q_register_voter: row.q_register_voter,
+            q_gender: row.q_gender,
+            // Survey questions q1 series
+            q1_1: row.q1_1,
+            q1_2: row.q1_2,
+            q1_3: row.q1_3,
+            q1_4: row.q1_4,
+            q1_5: row.q1_5,
+            q1_44: row.q1_44,
+            q1_other: row.q1_other,
+            // Survey questions q2-q15
+            q2: row.q2,
+            q2_other: row.q2_other,
+            q3: row.q3,
+            q3_other: row.q3_other,
+            q4: row.q4,
+            q5: row.q5,
+            q6: row.q6,
+            q11: row.q11,
+            q11_other: row.q11_other,
+            q12: row.q12,
+            q12_other: row.q12_other,
+            q13: row.q13,
+            q13_other: row.q13_other,
+            q13_a: row.q13_a,
+            q13_a_other: row.q13_a_other,
+            q14: row.q14,
+            q14_other: row.q14_other,
+            q15: row.q15,
+            q15_other: row.q15_other,
+            // Survey questions q7 series
+            q7_3: row.q7_3,
+            q7_4: row.q7_4,
+            q7_5: row.q7_5,
+            q7_6: row.q7_6,
+            q7_7: row.q7_7,
+            q7_8: row.q7_8,
+            q7_10: row.q7_10,
+            q7_11: row.q7_11,
+            q7_12: row.q7_12,
+            q7_13: row.q7_13,
+            q7_44: row.q7_44,
+            q7_55: row.q7_55,
+            q7_99: row.q7_99,
+            q7_other: row.q7_other,
+            // Survey questions q8 series
+            q8_2: row.q8_2,
+            q8_3: row.q8_3,
+            q8_4: row.q8_4,
+            q8_5: row.q8_5,
+            q8_7: row.q8_7,
+            q8_9: row.q8_9,
+            q8_10: row.q8_10,
+            q8_11: row.q8_11,
+            q8_12: row.q8_12,
+            q8_13: row.q8_13,
+            q8_14: row.q8_14,
+            q8_44: row.q8_44,
+            q8_99: row.q8_99,
+            q8_other: row.q8_other,
+            // Survey questions q9 series
+            q9_1: row.q9_1,
+            q9_2: row.q9_2,
+            q9_3: row.q9_3,
+            q9_4: row.q9_4,
+            q9_5: row.q9_5,
+            q9_6: row.q9_6,
+            q9_7: row.q9_7,
+            q9_8: row.q9_8,
+            q9_9: row.q9_9,
+            q9_10: row.q9_10,
+            q9_11: row.q9_11,
+            q9_12: row.q9_12,
+            q9_13: row.q9_13,
+            q9_44: row.q9_44,
+            q9_99: row.q9_99,
+            q9_ind: row.q9_ind,
+            q9_other: row.q9_other,
+            // Survey questions q10 series
+            q10_1: row.q10_1,
+            q10_2: row.q10_2,
+            q10_3: row.q10_3,
+            q10_4: row.q10_4,
+            q10_5: row.q10_5,
+            q10_6: row.q10_6,
+            q10_7: row.q10_7,
+            q10_8: row.q10_8,
+            q10_9: row.q10_9,
+            q10_10: row.q10_10,
+            q10_11: row.q10_11,
+            q10_12: row.q10_12,
+            q10_13: row.q10_13,
+            q10_14: row.q10_14,
+            q10_44: row.q10_44,
+            q10_99: row.q10_99,
+            q10_other: row.q10_other,
+            // Additional questions
+            q8a: row.q8a,
+            q8b: row.q8b,
+            q8c: row.q8c,
+            // Religion and social category
+            q_religion: row.q_religion,
+            q_religion_other: row.q_religion_other,
+            q_social_category: row.q_social_category,
+            q_caste_jati: row.q_caste_jati,
+            q_caste_jati_other: row.q_caste_jati_other,
+            q_female_education: row.q_female_education,
+            resp_education: row.resp_education,
+            q_occupation: row.q_occupation,
+            q_future_contact: row.q_future_contact,
+            q_interview_status: row.q_interview_status,
+            // Cloud API and calling request
+            cloud_api_id: row.cloud_api_id,
+            calling_request_id: row.calling_request_id,
+            // Phone validation
+            invalid_phone: row.invalid_phone,
+            invalid_phone_verify_by: row.invalid_phone_verify_by,
+            invalid_phone_verify_date: row.invalid_phone_verify_date,
+            // Rejection handling
+            reject_reason: row.reject_reason,
+            reject_date: row.reject_date,
+            // Recomplete handling
+            recomplete: row.recomplete,
+            recomplete_date: row.recomplete_date,
+            recomplete_by: row.recomplete_by,
+            pre_survey_calling_id: row.pre_survey_calling_id,
+            re_sent_for_calling: row.re_sent_for_calling,
+            // QC fields
+            qc_teleform_user_id: row.qc_teleform_user_id,
+            qc: row.qc,
+            qc_assign_date: row.qc_assign_date,
+            qc_q_intro: row.qc_q_intro,
+            qc_q12: row.qc_q12,
+            qc_q11: row.qc_q11,
+            qc_q16: row.qc_q16,
+            qc_q14: row.qc_q14,
+            qc_q28: row.qc_q28,
+            qc_remark: row.qc_remark,
+            qc_complete_date: row.qc_complete_date,
+            qc_status: row.qc_status,
+            // Re-QC fields
+            re_qc_teleform_user_id: row.re_qc_teleform_user_id,
+            re_qc: row.re_qc,
+            re_qc_assign_date: row.re_qc_assign_date,
+            re_qc_q_intro: row.re_qc_q_intro,
+            re_qc_q12: row.re_qc_q12,
+            re_qc_q11: row.re_qc_q11,
+            re_qc_q16: row.re_qc_q16,
+            re_qc_q14: row.re_qc_q14,
+            re_qc_q28: row.re_qc_q28,
+            re_qc_remark: row.re_qc_remark,
+            re_qc_complete_date: row.re_qc_complete_date,
+            re_qc_status: row.re_qc_status,
+            // Weight and non-weight
+            weight: row.weight,
+            non_weight: row.non_weight,
+            // Timestamps and user tracking
+            created_at: row.created_at,
+            created_by: row.created_by,
+            updated_at: row.updated_at,
+            updated_by: row.updated_by,
+            // q30a series fields
+            q30a_1_1: row.q30a_1_1,
+            q30a_1_2: row.q30a_1_2,
+            q30a_1_3: row.q30a_1_3,
+            q30a_1_4: row.q30a_1_4,
+            q30a_1_5: row.q30a_1_5,
+            q30a_1_other: row.q30a_1_other,
+            q30a_2_1: row.q30a_2_1,
+            q30a_2_2: row.q30a_2_2,
+            q30a_2_3: row.q30a_2_3,
+            q30a_2_4: row.q30a_2_4,
+            q30a_2_5: row.q30a_2_5,
+            q30a_2_other: row.q30a_2_other,
+            q30a_3_1: row.q30a_3_1,
+            q30a_3_2: row.q30a_3_2,
+            q30a_3_3: row.q30a_3_3,
+            q30a_3_4: row.q30a_3_4,
+            q30a_3_5: row.q30a_3_5,
+            q30a_3_other: row.q30a_3_other,
+            q30a_4_1: row.q30a_4_1,
+            q30a_4_2: row.q30a_4_2,
+            q30a_4_3: row.q30a_4_3,
+            q30a_4_4: row.q30a_4_4,
+            q30a_4_5: row.q30a_4_5,
+            q30a_4_other: row.q30a_4_other,
+            // Joined fields from survey_master_ac table
+            zone_code_custom: row.zone_code_custom,
+            zone_name_custom: row.zone_name_custom,
+            zone_code: row.zone_code,
+            zone_name: row.zone_name,
+            district_code: row.district_code,
+            district_name: row.district_name,
+            pc_code: row.pc_code,
+            pc_name: row.pc_name,
+            ac_name: row.ac_name,
+            mla_name: row.mla_name,
+            electorate: row.electorate,
+            winner_2014: row.winner_2014,
+            tdp_2014: row.tdp_2014,
+            bjp_2014: row.bjp_2014,
+            ysrcp_2014: row.ysrcp_2014,
+            inc_2014: row.inc_2014,
+            jsp_2014: row.jsp_2014,
+            others_2014: row.others_2014,
+            nota_2014: row.nota_2014,
+            total_count: row.total_count,
+            winner_2019_ae: row.winner_2019_ae,
+            tdp_margin_2019_ae: row.tdp_margin_2019_ae,
+            tdp_2019_ae: row.tdp_2019_ae,
+            ysrcp_2019_ae: row.ysrcp_2019_ae,
+            inc_2019_ae: row.inc_2019_ae,
+            jsp_2019_ae: row.jsp_2019_ae,
+            bjp_2019_ae: row.bjp_2019_ae,
+            others_2019_ae: row.others_2019_ae,
+            nota_2019_ae: row.nota_2019_ae,
+            calling_data: row.calling_data,
+            total_data: row.total_data,
+            assigned_data: row.assigned_data,
+            pending_data: row.pending_data,
+            complete_data: row.complete_data,
+            call_status1: row.call_status1,
+            call_status2: row.call_status2,
+            call_status3: row.call_status3,
+            call_status4: row.call_status4,
+            data_maharastra1: row.data_maharastra1,
+            data_maharastra2: row.data_maharastra2,
+            reject_call: row.reject_call,
+            incomplete_call: row.incomplete_call,
+            success_interview: row.success_interview,
+            success_interview_below_18: row.success_interview_below_18,
+            data_in_file: row.data_in_file,
+            data_available: row.data_available,
+            date_of_election: row.date_of_election ? new Date(row.date_of_election) : null,
+            last_date_of_cati: row.last_date_of_cati ? new Date(row.last_date_of_cati) : null,
+            tdp_margin_weight: row.tdp_margin_weight,
+            tdp_margin_nonweight: row.tdp_margin_nonweight,
+            tdp_margin_weight_2019: row.tdp_margin_weight_2019,
+            tdp_margin_nonweight_2019: row.tdp_margin_nonweight_2019,
+        };
+    }
+    /**
+     * Builds WHERE clause and parameters based on filters
+     */
+    buildWhereClause(filters) {
+        const conditions = [];
+        const params = [];
+        if (filters.teleform_user_id !== undefined) {
+            conditions.push(`${this.TABLE_NAME}.teleform_user_id = ?`);
+            params.push(filters.teleform_user_id);
+        }
+        if (filters.status !== undefined) {
+            conditions.push(`${this.TABLE_NAME}.status = ?`);
+            params.push(filters.status);
+        }
+        if (filters.agency_id !== undefined) {
+            conditions.push(`${this.TABLE_NAME}.agency_id = ?`);
+            params.push(filters.agency_id);
+        }
+        if (filters.supervisor_id !== undefined) {
+            conditions.push(`${this.TABLE_NAME}.supervisor_id = ?`);
+            params.push(filters.supervisor_id);
+        }
+        if (filters.ac_code !== undefined) {
+            conditions.push(`${this.TABLE_NAME}.ac_code = ?`);
+            params.push(filters.ac_code);
+        }
+        if (filters.ac_name) {
+            conditions.push(`${this.AC_TABLE_NAME}.ac_name LIKE ?`);
+            params.push(`%${filters.ac_name}%`);
+        }
+        if (filters.district_name) {
+            conditions.push(`${this.AC_TABLE_NAME}.district_name LIKE ?`);
+            params.push(`%${filters.district_name}%`);
+        }
+        if (filters.zone_name) {
+            conditions.push(`${this.AC_TABLE_NAME}.zone_name LIKE ?`);
+            params.push(`%${filters.zone_name}%`);
+        }
+        if (filters.phone) {
+            conditions.push(`${this.TABLE_NAME}.phone LIKE ?`);
+            params.push(`%${filters.phone}%`);
+        }
+        if (filters.name) {
+            conditions.push(`${this.TABLE_NAME}.name LIKE ?`);
+            params.push(`%${filters.name}%`);
+        }
+        if (filters.min_call_attempt !== undefined) {
+            conditions.push(`${this.TABLE_NAME}.call_attempt >= ?`);
+            params.push(filters.min_call_attempt);
+        }
+        if (filters.max_call_attempt !== undefined) {
+            conditions.push(`${this.TABLE_NAME}.call_attempt <= ?`);
+            params.push(filters.max_call_attempt);
+        }
+        if (filters.call_received !== undefined) {
+            conditions.push(`${this.TABLE_NAME}.call_received = ?`);
+            params.push(filters.call_received);
+        }
+        if (filters.qc !== undefined) {
+            conditions.push(`${this.TABLE_NAME}.qc = ?`);
+            params.push(filters.qc);
+        }
+        if (filters.qc_status !== undefined) {
+            conditions.push(`${this.TABLE_NAME}.qc_status = ?`);
+            params.push(filters.qc_status);
+        }
+        if (filters.generate_date_from) {
+            conditions.push(`${this.TABLE_NAME}.generate_date >= ?`);
+            params.push(filters.generate_date_from);
+        }
+        if (filters.generate_date_to) {
+            conditions.push(`${this.TABLE_NAME}.generate_date <= ?`);
+            params.push(filters.generate_date_to);
+        }
+        if (filters.call_date_from) {
+            conditions.push(`${this.TABLE_NAME}.call_date >= ?`);
+            params.push(filters.call_date_from);
+        }
+        if (filters.call_date_to) {
+            conditions.push(`${this.TABLE_NAME}.call_date <= ?`);
+            params.push(filters.call_date_to);
+        }
+        if (filters.survey_complete_date_from) {
+            conditions.push(`${this.TABLE_NAME}.survey_complete_date >= ?`);
+            params.push(filters.survey_complete_date_from);
+        }
+        if (filters.survey_complete_date_to) {
+            conditions.push(`${this.TABLE_NAME}.survey_complete_date <= ?`);
+            params.push(filters.survey_complete_date_to);
+        }
+        if (filters.invalid_phone !== undefined) {
+            conditions.push(`${this.TABLE_NAME}.invalid_phone = ?`);
+            params.push(filters.invalid_phone);
+        }
+        if (filters.reject_reason !== undefined) {
+            conditions.push(`${this.TABLE_NAME}.reject_reason = ?`);
+            params.push(filters.reject_reason);
+        }
+        if (filters.recomplete !== undefined) {
+            conditions.push(`${this.TABLE_NAME}.recomplete = ?`);
+            params.push(filters.recomplete);
+        }
+        const clause = conditions.length > 0 ? `WHERE ${conditions.join(' AND ')}` : '';
+        return { clause, params };
+    }
+    /**
+     * Get all interviews with AC details, filters, and pagination
+     */
+    async findAll(filters = {}, pagination = { page: 1, limit: 10, offset: 0 }, orderByField = 'id', sortBy = 'ASC') {
+        logger_1.logger.debug('Fetching all CATI survey calling interviews with filters and pagination', {
+            filters,
+            pagination,
+            orderByField,
+            sortBy
+        });
+        const { clause, params } = this.buildWhereClause(filters);
+        const { limit, offset } = pagination;
+        const dataQuery = `
+      SELECT 
+        i.*,
+        ac.zone_code_custom,
+        ac.zone_name_custom,
+        ac.zone_code,
+        ac.zone_name,
+        ac.district_code,
+        ac.district_name,
+        ac.pc_code,
+        ac.pc_name,
+        ac.ac_name,
+        ac.mla_name,
+        ac.electorate,
+        ac.winner_2014,
+        ac.tdp_2014,
+        ac.bjp_2014,
+        ac.ysrcp_2014,
+        ac.inc_2014,
+        ac.jsp_2014,
+        ac.others_2014,
+        ac.nota_2014,
+        ac.total_count,
+        ac.winner_2019_ae,
+        ac.tdp_margin_2019_ae,
+        ac.tdp_2019_ae,
+        ac.ysrcp_2019_ae,
+        ac.inc_2019_ae,
+        ac.jsp_2019_ae,
+        ac.bjp_2019_ae,
+        ac.others_2019_ae,
+        ac.nota_2019_ae,
+        ac.agency_id,
+        ac.calling_data,
+        ac.total_data,
+        ac.assigned_data,
+        ac.pending_data,
+        ac.complete_data,
+        ac.call_status1,
+        ac.call_status2,
+        ac.call_status3,
+        ac.call_status4,
+        ac.data_maharastra1,
+        ac.data_maharastra2,
+        ac.reject_call,
+        ac.incomplete_call,
+        ac.success_interview,
+        ac.success_interview_below_18,
+        ac.data_in_file,
+        ac.data_available,
+        ac.date_of_election,
+        ac.last_date_of_cati,
+        ac.tdp_margin_weight,
+        ac.tdp_margin_nonweight,
+        ac.tdp_margin_weight_2019,
+        ac.tdp_margin_nonweight_2019
+      FROM ${this.TABLE_NAME} i
+      LEFT JOIN ${this.AC_TABLE_NAME} ac ON i.ac_code = ac.ac_code
+      ${clause}
+      ORDER BY i.${orderByField} ${sortBy}
+      LIMIT ? OFFSET ?
+    `;
+        const countQuery = `
+      SELECT COUNT(*) as total 
+      FROM ${this.TABLE_NAME} i
+      LEFT JOIN ${this.AC_TABLE_NAME} ac ON i.ac_code = ac.ac_code
+      ${clause}
+    `;
+        const [data, countResult] = await Promise.all([
+            (0, cati_1.executeCatiQuery)(dataQuery, [...params, limit, offset]),
+            (0, cati_1.executeCatiQueryOne)(countQuery, params),
+        ]);
+        const total = countResult?.total || 0;
+        return {
+            data: data.map(row => this.mapRowToCatiSurveyCallingInterview(row)),
+            total,
+        };
+    }
+    /**
+     * Get interviews by teleform user ID and status
+     */
+    async findByTeleformUserAndStatus(teleformUserId, status = 0, pagination = { page: 1, limit: 10, offset: 0 }) {
+        logger_1.logger.debug(`Fetching CATI survey calling interviews for teleform user: ${teleformUserId}, status: ${status}`);
+        const { limit, offset } = pagination;
+        const dataQuery = `
+      SELECT 
+        i.*,
+        ac.zone_code_custom,
+        ac.zone_name_custom,
+        ac.zone_code,
+        ac.zone_name,
+        ac.district_code,
+        ac.district_name,
+        ac.pc_code,
+        ac.pc_name,
+        ac.ac_name,
+        ac.mla_name,
+        ac.electorate,
+        ac.winner_2014,
+        ac.tdp_2014,
+        ac.bjp_2014,
+        ac.ysrcp_2014,
+        ac.inc_2014,
+        ac.jsp_2014,
+        ac.others_2014,
+        ac.nota_2014,
+        ac.total_count,
+        ac.winner_2019_ae,
+        ac.tdp_margin_2019_ae,
+        ac.tdp_2019_ae,
+        ac.ysrcp_2019_ae,
+        ac.inc_2019_ae,
+        ac.jsp_2019_ae,
+        ac.bjp_2019_ae,
+        ac.others_2019_ae,
+        ac.nota_2019_ae,
+        ac.agency_id,
+        ac.calling_data,
+        ac.total_data,
+        ac.assigned_data,
+        ac.pending_data,
+        ac.complete_data,
+        ac.call_status1,
+        ac.call_status2,
+        ac.call_status3,
+        ac.call_status4,
+        ac.data_maharastra1,
+        ac.data_maharastra2,
+        ac.reject_call,
+        ac.incomplete_call,
+        ac.success_interview,
+        ac.success_interview_below_18,
+        ac.data_in_file,
+        ac.data_available,
+        ac.date_of_election,
+        ac.last_date_of_cati,
+        ac.tdp_margin_weight,
+        ac.tdp_margin_nonweight,
+        ac.tdp_margin_weight_2019,
+        ac.tdp_margin_nonweight_2019
+      FROM ${this.TABLE_NAME} i
+      LEFT JOIN ${this.AC_TABLE_NAME} ac ON i.ac_code = ac.ac_code
+      WHERE i.teleform_user_id = ? AND i.status = ?
+      ORDER BY i.id ASC
+      LIMIT ? OFFSET ?
+    `;
+        const countQuery = `
+      SELECT COUNT(*) as total 
+      FROM ${this.TABLE_NAME} i
+      WHERE i.teleform_user_id = ? AND i.status = ?
+    `;
+        const [data, countResult] = await Promise.all([
+            (0, cati_1.executeCatiQuery)(dataQuery, [teleformUserId, status, limit, offset]),
+            (0, cati_1.executeCatiQueryOne)(countQuery, [teleformUserId, status]),
+        ]);
+        const total = countResult?.total || 0;
+        return {
+            data: data.map(row => this.mapRowToCatiSurveyCallingInterview(row)),
+            total,
+        };
+    }
+    /**
+     * Get interview by ID with AC details
+     */
+    async findById(id) {
+        logger_1.logger.debug(`Fetching CATI survey calling interview by ID: ${id}`);
+        const query = `
+      SELECT 
+        i.*,
+        ac.zone_code_custom,
+        ac.zone_name_custom,
+        ac.zone_code,
+        ac.zone_name,
+        ac.district_code,
+        ac.district_name,
+        ac.pc_code,
+        ac.pc_name,
+        ac.ac_name,
+        ac.mla_name,
+        ac.electorate,
+        ac.winner_2014,
+        ac.tdp_2014,
+        ac.bjp_2014,
+        ac.ysrcp_2014,
+        ac.inc_2014,
+        ac.jsp_2014,
+        ac.others_2014,
+        ac.nota_2014,
+        ac.total_count,
+        ac.winner_2019_ae,
+        ac.tdp_margin_2019_ae,
+        ac.tdp_2019_ae,
+        ac.ysrcp_2019_ae,
+        ac.inc_2019_ae,
+        ac.jsp_2019_ae,
+        ac.bjp_2019_ae,
+        ac.others_2019_ae,
+        ac.nota_2019_ae,
+        ac.agency_id,
+        ac.calling_data,
+        ac.total_data,
+        ac.assigned_data,
+        ac.pending_data,
+        ac.complete_data,
+        ac.call_status1,
+        ac.call_status2,
+        ac.call_status3,
+        ac.call_status4,
+        ac.data_maharastra1,
+        ac.data_maharastra2,
+        ac.reject_call,
+        ac.incomplete_call,
+        ac.success_interview,
+        ac.success_interview_below_18,
+        ac.data_in_file,
+        ac.data_available,
+        ac.date_of_election,
+        ac.last_date_of_cati,
+        ac.tdp_margin_weight,
+        ac.tdp_margin_nonweight,
+        ac.tdp_margin_weight_2019,
+        ac.tdp_margin_nonweight_2019
+      FROM ${this.TABLE_NAME} i
+      LEFT JOIN ${this.AC_TABLE_NAME} ac ON i.ac_code = ac.ac_code
+      WHERE i.id = ?
+      LIMIT 1
+    `;
+        const result = await (0, cati_1.executeCatiQueryOne)(query, [id]);
+        return result ? this.mapRowToCatiSurveyCallingInterview(result) : null;
+    }
+    /**
+     * Get summary statistics for interviews
+     */
+    async getSummary(filters = {}) {
+        logger_1.logger.debug('Fetching CATI survey calling interview summary with filters', { filters });
+        const { clause, params } = this.buildWhereClause(filters);
+        const query = `
+      SELECT
+        COUNT(i.id) as total_interviews,
+        SUM(i.call_attempt) as total_call_attempts,
+        AVG(i.call_attempt) as avg_call_attempts,
+        COUNT(CASE WHEN i.status = 1 THEN 1 END) as completed_interviews,
+        COUNT(CASE WHEN i.status = 0 THEN 1 END) as pending_interviews,
+        COUNT(CASE WHEN i.reject_reason IS NOT NULL THEN 1 END) as rejected_interviews,
+        COUNT(CASE WHEN i.qc = 0 THEN 1 END) as qc_pending_interviews,
+        COUNT(CASE WHEN i.qc = 1 THEN 1 END) as qc_completed_interviews,
+        GROUP_CONCAT(DISTINCT CONCAT(i.status, ':', (SELECT COUNT(*) FROM ${this.TABLE_NAME} WHERE status = i.status ${clause})) SEPARATOR ';') as status_counts_raw,
+        GROUP_CONCAT(DISTINCT CONCAT(i.ac_code, ':', (SELECT COUNT(*) FROM ${this.TABLE_NAME} WHERE ac_code = i.ac_code ${clause})) SEPARATOR ';') as ac_counts_raw,
+        GROUP_CONCAT(DISTINCT CONCAT(i.teleform_user_id, ':', (SELECT COUNT(*) FROM ${this.TABLE_NAME} WHERE teleform_user_id = i.teleform_user_id ${clause})) SEPARATOR ';') as teleform_user_counts_raw
+      FROM ${this.TABLE_NAME} i
+      LEFT JOIN ${this.AC_TABLE_NAME} ac ON i.ac_code = ac.ac_code
+      ${clause}
+    `;
+        const result = await (0, cati_1.executeCatiQueryOne)(query, params);
+        const parseGroupConcat = (raw) => {
+            const obj = {};
+            if (raw) {
+                raw.split(';').forEach(item => {
+                    const [key, value] = item.split(':');
+                    if (key && value) {
+                        obj[key] = parseInt(value, 10);
+                    }
+                });
+            }
+            return obj;
+        };
+        return {
+            total_interviews: result?.total_interviews || 0,
+            interviews_by_status: parseGroupConcat(result?.status_counts_raw),
+            interviews_by_ac: parseGroupConcat(result?.ac_counts_raw),
+            interviews_by_teleform_user: parseGroupConcat(result?.teleform_user_counts_raw),
+            total_call_attempts: result?.total_call_attempts || 0,
+            avg_call_attempts: result?.avg_call_attempts || 0,
+            completed_interviews: result?.completed_interviews || 0,
+            pending_interviews: result?.pending_interviews || 0,
+            rejected_interviews: result?.rejected_interviews || 0,
+            qc_pending_interviews: result?.qc_pending_interviews || 0,
+            qc_completed_interviews: result?.qc_completed_interviews || 0,
+        };
+    }
+    /**
+     * Search interviews with AC details
+     */
+    async search(searchTerm, filters = {}, pagination = { page: 1, limit: 10, offset: 0 }) {
+        logger_1.logger.debug('Searching CATI survey calling interviews', { searchTerm, filters, pagination });
+        const { clause, params } = this.buildWhereClause(filters);
+        const { limit, offset } = pagination;
+        // Add search conditions
+        const searchConditions = [
+            `i.name LIKE ?`,
+            `i.phone LIKE ?`,
+            `ac.ac_name LIKE ?`,
+            `ac.district_name LIKE ?`,
+            `ac.zone_name LIKE ?`
+        ];
+        const searchParams = Array(5).fill(`%${searchTerm}%`);
+        const searchClause = clause
+            ? `${clause} AND (${searchConditions.join(' OR ')})`
+            : `WHERE ${searchConditions.join(' OR ')}`;
+        const dataQuery = `
+      SELECT 
+        i.*,
+        ac.zone_code_custom,
+        ac.zone_name_custom,
+        ac.zone_code,
+        ac.zone_name,
+        ac.district_code,
+        ac.district_name,
+        ac.pc_code,
+        ac.pc_name,
+        ac.ac_name,
+        ac.mla_name,
+        ac.electorate,
+        ac.winner_2014,
+        ac.tdp_2014,
+        ac.bjp_2014,
+        ac.ysrcp_2014,
+        ac.inc_2014,
+        ac.jsp_2014,
+        ac.others_2014,
+        ac.nota_2014,
+        ac.total_count,
+        ac.winner_2019_ae,
+        ac.tdp_margin_2019_ae,
+        ac.tdp_2019_ae,
+        ac.ysrcp_2019_ae,
+        ac.inc_2019_ae,
+        ac.jsp_2019_ae,
+        ac.bjp_2019_ae,
+        ac.others_2019_ae,
+        ac.nota_2019_ae,
+        ac.agency_id,
+        ac.calling_data,
+        ac.total_data,
+        ac.assigned_data,
+        ac.pending_data,
+        ac.complete_data,
+        ac.call_status1,
+        ac.call_status2,
+        ac.call_status3,
+        ac.call_status4,
+        ac.data_maharastra1,
+        ac.data_maharastra2,
+        ac.reject_call,
+        ac.incomplete_call,
+        ac.success_interview,
+        ac.success_interview_below_18,
+        ac.data_in_file,
+        ac.data_available,
+        ac.date_of_election,
+        ac.last_date_of_cati,
+        ac.tdp_margin_weight,
+        ac.tdp_margin_nonweight,
+        ac.tdp_margin_weight_2019,
+        ac.tdp_margin_nonweight_2019
+      FROM ${this.TABLE_NAME} i
+      LEFT JOIN ${this.AC_TABLE_NAME} ac ON i.ac_code = ac.ac_code
+      ${searchClause}
+      ORDER BY i.id ASC
+      LIMIT ? OFFSET ?
+    `;
+        const countQuery = `
+      SELECT COUNT(*) as total 
+      FROM ${this.TABLE_NAME} i
+      LEFT JOIN ${this.AC_TABLE_NAME} ac ON i.ac_code = ac.ac_code
+      ${searchClause}
+    `;
+        const [data, countResult] = await Promise.all([
+            (0, cati_1.executeCatiQuery)(dataQuery, [...params, ...searchParams, limit, offset]),
+            (0, cati_1.executeCatiQueryOne)(countQuery, [...params, ...searchParams]),
+        ]);
+        const total = countResult?.total || 0;
+        return {
+            data: data.map(row => this.mapRowToCatiSurveyCallingInterview(row)),
+            total,
+        };
+    }
+    /**
+     * Valid columns in cati_survey_calling_interview table
+     * Used to filter out invalid column names from updates
+     */
+    VALID_COLUMNS = new Set([
+        'supervisor_id', 'teleform_user_id', 'generate_date',
+        'track', 'calling_group', 'priority', 'status', 'ac_code', 'part_no', 'phone',
+        'name', 'q_name', 'call_attempt', 'call_received', 'call_date', 'callid',
+        'starttime', 'endtime', 'survey_complete_date', 'q_call_status', 'q_consent',
+        'q_age', 'q_locality', 'q_register_voter', 'q_gender',
+        'q1_1', 'q1_2', 'q1_3', 'q1_4', 'q1_5', 'q1_44', 'q1_other',
+        'q2', 'q2_other', 'q3', 'q3_other', 'q4', 'q5', 'q6',
+        'q7_3', 'q7_4', 'q7_5', 'q7_6', 'q7_7', 'q7_8', 'q7_10', 'q7_11', 'q7_12', 'q7_13', 'q7_44', 'q7_55', 'q7_99', 'q7_other',
+        'q8_2', 'q8_3', 'q8_4', 'q8_5', 'q8_7', 'q8_9', 'q8_10', 'q8_11', 'q8_12', 'q8_13', 'q8_14', 'q8_44', 'q8_99', 'q8_other',
+        'q8a', 'q8b', 'q8c', 'q10',
+        'q9_1', 'q9_2', 'q9_3', 'q9_4', 'q9_5', 'q9_6', 'q9_7', 'q9_8', 'q9_9', 'q9_10', 'q9_11', 'q9_12', 'q9_13', 'q9_44', 'q9_99',
+        'q10_1', 'q10_2', 'q10_3', 'q10_4', 'q10_5', 'q10_6', 'q10_7', 'q10_8', 'q10_9', 'q10_10', 'q10_11', 'q10_12', 'q10_13', 'q10_14', 'q10_44', 'q10_99',
+        'q30a_1_1', 'q30a_1_2', 'q30a_1_3', 'q30a_1_4', 'q30a_1_5', 'q30a_1_other',
+        'q30a_2_1', 'q30a_2_2', 'q30a_2_3', 'q30a_2_4', 'q30a_2_5', 'q30a_2_other',
+        'q30a_3_1', 'q30a_3_2', 'q30a_3_3', 'q30a_3_4', 'q30a_3_5', 'q30a_3_other',
+        'q30a_4_1', 'q30a_4_2', 'q30a_4_3', 'q30a_4_4', 'q30a_4_5', 'q30a_4_other',
+        'q11', 'q11_other', 'q11_1', 'q11_2', 'q11_3', 'q11_4', 'q11_5', 'q11_6', 'q11_7', 'q11_8', 'q11_9', 'q11_11', 'q11_13', 'q11_14', 'q11_15', 'q11_44', 'q11_99',
+        'q12', 'q12_other', 'q12_1', 'q12_2', 'q12_3', 'q12_5', 'q12_6', 'q12_7', 'q12_8', 'q12_9', 'q12_11', 'q12_12', 'q12_14', 'q12_44', 'q12_99',
+        'q13', 'q13_other', 'q13_a', 'q13_a_other', 'q13_2', 'q13_3', 'q13_4', 'q13_5', 'q13_6', 'q13_7', 'q13_8', 'q13_9', 'q13_10', 'q13_11', 'q13_12', 'q13_13', 'q13_44',
+        'q14', 'q14_other', 'q15', 'q15_other', 'q16', 'q16_a', 'q16_b', 'q17', 'q17_oth', 'q18', 'q19', 'q19_oth',
+        'q5_oth', 'q7', 'q8', 'q8_oth', 'q9', 'q9_oth', 'q10_oth', 'q11_oth', 'q12_oth', 'q13_oth',
+        'consent', 'resp_age', 'resp_registered_voter', 'resp_gender', 'q_call_drop',
+        'q_religion', 'q_religion_other', 'q_social_category', 'q_caste_jati', 'q_caste_jati_other',
+        'q_female_education', 'resp_education', 'q_occupation', 'q_future_contact', 'q_interview_status',
+        'resp_religion', 'resp_religion_oth', 'resp_social_cat', 'resp_female_edu', 'resp_male_edu', 'resp_occupation', 'thanks_future',
+        'cloud_api_id', 'calling_request_id', 'invalid_phone', 'invalid_phone_verify_by',
+        'invalid_phone_verify_date', 'reject_reason', 'reject_date', 'recomplete', 'recomplete_date',
+        'recomplete_by', 'pre_survey_calling_id', 're_sent_for_calling',
+        'qc_teleform_user_id', 'qc', 'qc_assign_date', 'qc_q_intro', 'qc_q12', 'qc_q11',
+        'qc_q16', 'qc_q14', 'qc_q28', 'qc_remark', 'qc_complete_date', 'qc_status',
+        'qc_audio_status', 'qc_q2', 'qc_q3', 'qc_q4', 'qc_q5', 'qc_q6', 'qc_q7', 'qc_q8',
+        're_qc_teleform_user_id', 're_qc', 're_qc_assign_date', 're_qc_q_intro', 're_qc_q12',
+        're_qc_q11', 're_qc_q16', 're_qc_q14', 're_qc_q28', 're_qc_remark', 're_qc_complete_date', 're_qc_status',
+        'weight', 'non_weight', 'created_at', 'created_by', 'updated_at', 'updated_by',
+        'form_duration_seconds', 'language_used', 'user_timezone', 'user_localdatetime',
+        'final_submit', 'number_status', 'call_not_ring', 'call_ring_status', 'call_reschedule_datetime',
+        'q5_ind', 'q6_oth', 'q6_ind', 'q7_oth', 'q7_ind', 'q8_ind', 'q9_ind', 'q10_other', 'q19_oth', 'response'
+    ]);
+    /**
+     * Update interview by ID
+     * @param id - Interview ID
+     * @param data - Partial interview data to update
+     * @returns Updated interview or null if not found
+     */
+    async update(id, data) {
+        logger_1.logger.debug(`Updating CATI survey calling interview ID: ${id}`, { data });
+        try {
+            // Build SET clause dynamically based on provided fields
+            const updateFields = [];
+            const values = [];
+            const skippedFields = [];
+            Object.entries(data).forEach(([key, value]) => {
+                // Skip id field
+                if (key === 'id')
+                    return;
+                // Skip undefined values (only update fields that are explicitly provided)
+                if (value === undefined)
+                    return;
+                // Skip fields that don't exist in the database schema
+                if (!this.VALID_COLUMNS.has(key)) {
+                    skippedFields.push(key);
+                    logger_1.logger.warn(`Skipping unknown column: ${key}`);
+                    return;
+                }
+                updateFields.push(`${key} = ?`);
+                values.push(value);
+            });
+            if (skippedFields.length > 0) {
+                logger_1.logger.warn(`Skipped ${skippedFields.length} unknown columns in update:`, {
+                    interviewId: id,
+                    skippedFields
+                });
+            }
+            if (updateFields.length === 0) {
+                logger_1.logger.warn(`No fields to update for interview ID: ${id}`);
+                return this.findById(id);
+            }
+            // Add updated_at and updated_by
+            updateFields.push('updated_at = UNIX_TIMESTAMP()');
+            // Add ID to values for WHERE clause
+            values.push(id);
+            const updateQuery = `
+        UPDATE ${this.TABLE_NAME}
+        SET ${updateFields.join(', ')}
+        WHERE id = ?
+      `;
+            await (0, cati_1.executeCatiQuery)(updateQuery, values);
+            logger_1.logger.debug(`Successfully updated interview ID: ${id}`);
+            // Fetch and return updated record
+            return this.findById(id);
+        }
+        catch (error) {
+            logger_1.logger.error(`Error updating interview ID: ${id}`, { error });
+            throw error;
+        }
+    }
+    /**
+     * Get teleform user statistics by teleform_user_id
+     * @param teleformUserId - Teleform user ID
+     * @returns Statistics including total count, AC details, and call status counts
+     */
+    async getTeleformUserStatistics(teleformUserId) {
+        logger_1.logger.debug(`Fetching teleform user statistics for user ID: ${teleformUserId}`);
+        try {
+            // Query for AC-wise breakdown with call status counts
+            const acDetailsQuery = `
+        SELECT 
+          i.ac_code,
+          ac.ac_name,
+          COUNT(*) as total_assigned,
+          SUM(CASE WHEN i.status > 0 THEN 1 ELSE 0 END) as call_attempted,
+          SUM(CASE WHEN i.status = 0 THEN 1 ELSE 0 END) as call_pending
+        FROM ${this.TABLE_NAME} i
+        LEFT JOIN ${this.AC_TABLE_NAME} ac ON i.ac_code = ac.ac_code
+        WHERE i.teleform_user_id = ?
+        GROUP BY i.ac_code, ac.ac_name
+        ORDER BY i.ac_code ASC
+      `;
+            // Query for overall totals
+            const totalsQuery = `
+        SELECT 
+          COUNT(*) as total_assigned_count,
+          SUM(CASE WHEN status > 0 THEN 1 ELSE 0 END) as total_call_attempted,
+          SUM(CASE WHEN status = 0 THEN 1 ELSE 0 END) as total_call_pending
+        FROM ${this.TABLE_NAME}
+        WHERE teleform_user_id = ?
+      `;
+            const [acDetails, totals] = await Promise.all([
+                (0, cati_1.executeCatiQuery)(acDetailsQuery, [teleformUserId]),
+                (0, cati_1.executeCatiQueryOne)(totalsQuery, [teleformUserId])
+            ]);
+            const result = {
+                total_assigned_count: totals?.total_assigned_count || 0,
+                ac_detail: acDetails.map((row) => ({
+                    ac_code: row.ac_code,
+                    ac_name: row.ac_name || `AC ${row.ac_code}`,
+                    call_attempted: parseInt(row.call_attempted) || 0,
+                    call_pending: parseInt(row.call_pending) || 0
+                })),
+                total_call_attempted: parseInt(totals?.total_call_attempted) || 0,
+                total_call_pending: parseInt(totals?.total_call_pending) || 0
+            };
+            logger_1.logger.debug(`Teleform user statistics retrieved successfully for user ID: ${teleformUserId}`, {
+                total_assigned_count: result.total_assigned_count,
+                ac_count: result.ac_detail.length
+            });
+            return result;
+        }
+        catch (error) {
+            logger_1.logger.error(`Error fetching teleform user statistics for user ID: ${teleformUserId}`, { error });
+            throw error;
+        }
+    }
+    /**
+     * Get AC-wise interview audio by joining call reports where recordings JSON has at least one file
+     * Joins call_reports.customer_number to cati_survey_calling_interview.phone and AC table for ac_name
+     */
+    async findAcWiseAudio(acCode, date, dateFrom, dateTo, limit = 100, offset = 0) {
+        try {
+            const conditions = [
+                // ensure recordings is valid JSON array with at least one item having a file
+                `JSON_VALID(cr.recordings)`,
+                `JSON_TYPE(JSON_EXTRACT(cr.recordings, '$')) = 'ARRAY'`,
+                `JSON_LENGTH(JSON_EXTRACT(cr.recordings, '$')) > 0`,
+                `JSON_EXTRACT(cr.recordings, '$[0].file') IS NOT NULL`,
+                `cr.talk_duration > 180` // Filter for calls with talk duration > 180 seconds
+            ];
+            const params = [];
+            if (acCode !== undefined) {
+                conditions.push('i.ac_code = ?');
+                params.push(acCode);
+            }
+            // Date filtering using call_reports.created_at
+            if (date) {
+                conditions.push('DATE(cr.created_at) = ?');
+                params.push(date);
+            }
+            else if (dateFrom && dateTo) {
+                conditions.push('DATE(cr.created_at) BETWEEN ? AND ?');
+                params.push(dateFrom, dateTo);
+            }
+            else if (dateFrom) {
+                conditions.push('DATE(cr.created_at) >= ?');
+                params.push(dateFrom);
+            }
+            else if (dateTo) {
+                conditions.push('DATE(cr.created_at) <= ?');
+                params.push(dateTo);
+            }
+            const whereClause = conditions.length > 0 ? `WHERE ${conditions.join(' AND ')}` : '';
+            const query = `
+        SELECT 
+          i.id,
+          i.ac_code,
+          ac.ac_name,
+          JSON_UNQUOTE(JSON_EXTRACT(cr.recordings, '$[0].file')) AS file,
+          FROM_UNIXTIME(i.updated_at) AS interview_date
+        FROM ${this.CALL_REPORTS_TABLE_NAME} cr
+        INNER JOIN ${this.TABLE_NAME} i ON RIGHT(cr.customer_number, 10) = i.phone
+        LEFT JOIN ${this.AC_TABLE_NAME} ac ON i.ac_code = ac.ac_code
+        ${whereClause}
+        ORDER BY i.id DESC
+        LIMIT ? OFFSET ?
+      `;
+            const rows = await (0, cati_1.executeCatiQuery)(query, [...params, limit, offset]);
+            return rows.map((r) => ({ id: r.id, ac_code: r.ac_code, ac_name: r.ac_name || null, file: r.file, interview_date: r.interview_date || null }));
+        }
+        catch (error) {
+            logger_1.logger.error('Error fetching AC-wise audio', { error, acCode, limit });
+            throw error;
+        }
+    }
+    /**
+     * Get total count of AC-wise interview audio records for pagination
+     */
+    async getAcWiseAudioCount(acCode, date, dateFrom, dateTo) {
+        try {
+            const conditions = [
+                // ensure recordings is valid JSON array with at least one item having a file
+                `JSON_VALID(cr.recordings)`,
+                `JSON_TYPE(JSON_EXTRACT(cr.recordings, '$')) = 'ARRAY'`,
+                `JSON_LENGTH(JSON_EXTRACT(cr.recordings, '$')) > 0`,
+                `JSON_EXTRACT(cr.recordings, '$[0].file') IS NOT NULL`,
+                `cr.talk_duration > 180` // Filter for calls with talk duration > 180 seconds
+            ];
+            const params = [];
+            if (acCode !== undefined) {
+                conditions.push('i.ac_code = ?');
+                params.push(acCode);
+            }
+            // Date filtering using call_reports.created_at
+            if (date) {
+                conditions.push('DATE(cr.created_at) = ?');
+                params.push(date);
+            }
+            else if (dateFrom && dateTo) {
+                conditions.push('DATE(cr.created_at) BETWEEN ? AND ?');
+                params.push(dateFrom, dateTo);
+            }
+            else if (dateFrom) {
+                conditions.push('DATE(cr.created_at) >= ?');
+                params.push(dateFrom);
+            }
+            else if (dateTo) {
+                conditions.push('DATE(cr.created_at) <= ?');
+                params.push(dateTo);
+            }
+            const whereClause = conditions.length > 0 ? `WHERE ${conditions.join(' AND ')}` : '';
+            const query = `
+        SELECT COUNT(*) as total
+        FROM ${this.CALL_REPORTS_TABLE_NAME} cr
+        INNER JOIN ${this.TABLE_NAME} i ON RIGHT(cr.customer_number, 10) = i.phone
+        LEFT JOIN ${this.AC_TABLE_NAME} ac ON i.ac_code = ac.ac_code
+        ${whereClause}
+      `;
+            const result = await (0, cati_1.executeCatiQuery)(query, params);
+            return result[0]?.total || 0;
+        }
+        catch (error) {
+            logger_1.logger.error('Error fetching AC-wise audio count', { error, acCode });
+            throw error;
+        }
+    }
+    /**
+     * Get call details by joining teleform_user, cati_survey_calling_interview, and call_reports
+     */
+    async findCallDetails(teleformUserId, acCode, callReceived, duration, filter, date, dateFrom, dateTo, limit = 100, offset = 0) {
+        try {
+            const conditions = [];
+            const params = [];
+            if (teleformUserId !== undefined) {
+                conditions.push('i.teleform_user_id = ?');
+                params.push(teleformUserId);
+            }
+            if (acCode !== undefined) {
+                conditions.push('i.ac_code = ?');
+                params.push(acCode);
+            }
+            if (callReceived !== undefined) {
+                conditions.push('i.call_received = ?');
+                params.push(callReceived);
+            }
+            // Date filtering logic
+            if (date) {
+                conditions.push('DATE(FROM_UNIXTIME(i.updated_at)) = ?');
+                params.push(date);
+            }
+            else if (filter === 'today') {
+                conditions.push('DATE(FROM_UNIXTIME(i.updated_at)) = CURDATE()');
+            }
+            else if (filter === 'week') {
+                conditions.push('DATE(FROM_UNIXTIME(i.updated_at)) >= DATE_SUB(CURDATE(), INTERVAL 7 DAY)');
+            }
+            else if (dateFrom && dateTo) {
+                conditions.push('DATE(FROM_UNIXTIME(i.updated_at)) BETWEEN ? AND ?');
+                params.push(dateFrom, dateTo);
+            }
+            else if (dateFrom) {
+                conditions.push('DATE(FROM_UNIXTIME(i.updated_at)) >= ?');
+                params.push(dateFrom);
+            }
+            else if (dateTo) {
+                conditions.push('DATE(FROM_UNIXTIME(i.updated_at)) <= ?');
+                params.push(dateTo);
+            }
+            const whereClause = conditions.length > 0 ? `WHERE ${conditions.join(' AND ')}` : '';
+            const query = `
+        SELECT 
+          i.id,
+          i.teleform_user_id AS caller_id,
+          COALESCE(tu.name, CONCAT('User_', i.teleform_user_id)) AS caller_name,
+          i.phone,
+          i.ac_code,
+          FROM_UNIXTIME(i.updated_at) AS call_time,
+          i.call_received,
+          cr.ivr_duration,
+          cr.talk_duration,
+          JSON_UNQUOTE(JSON_EXTRACT(cr.recordings, '$[0].file')) AS audio_file
+        FROM ${this.TABLE_NAME} i
+        LEFT JOIN teleform_user tu ON i.teleform_user_id = tu.teleform_user_id
+        LEFT JOIN ${this.CALL_REPORTS_TABLE_NAME} cr ON RIGHT(cr.customer_number, 10) = i.phone
+        WHERE cr.talk_duration > 180
+        AND i.status > 1
+        ${whereClause ? whereClause.replace('WHERE', 'AND') : ''}
+        ORDER BY i.id DESC
+        LIMIT ? OFFSET ?
+      `;
+            const rows = await (0, cati_1.executeCatiQuery)(query, [...params, limit, offset]);
+            return rows.map((r) => ({
+                id: r.id,
+                caller_id: r.caller_id,
+                caller_name: r.caller_name || null,
+                phone: r.phone,
+                ac_code: r.ac_code,
+                call_time: r.call_time,
+                call_received: r.call_received,
+                ivr_duration: r.ivr_duration,
+                talk_duration: r.talk_duration,
+                audio_file: r.audio_file
+            }));
+        }
+        catch (error) {
+            logger_1.logger.error('Error fetching call details', { error, teleformUserId, acCode, callReceived });
+            throw error;
+        }
+    }
+    /**
+     * Get total count of call details for pagination
+     */
+    async getCallDetailsCount(teleformUserId, acCode, callReceived, duration, filter, date, dateFrom, dateTo) {
+        try {
+            const conditions = [];
+            const params = [];
+            if (teleformUserId !== undefined) {
+                conditions.push('i.teleform_user_id = ?');
+                params.push(teleformUserId);
+            }
+            if (acCode !== undefined) {
+                conditions.push('i.ac_code = ?');
+                params.push(acCode);
+            }
+            if (callReceived !== undefined) {
+                conditions.push('i.call_received = ?');
+                params.push(callReceived);
+            }
+            // Date filtering logic
+            if (date) {
+                conditions.push('DATE(FROM_UNIXTIME(i.updated_at)) = ?');
+                params.push(date);
+            }
+            else if (filter === 'today') {
+                conditions.push('DATE(FROM_UNIXTIME(i.updated_at)) = CURDATE()');
+            }
+            else if (filter === 'week') {
+                conditions.push('DATE(FROM_UNIXTIME(i.updated_at)) >= DATE_SUB(CURDATE(), INTERVAL 7 DAY)');
+            }
+            else if (dateFrom && dateTo) {
+                conditions.push('DATE(FROM_UNIXTIME(i.updated_at)) BETWEEN ? AND ?');
+                params.push(dateFrom, dateTo);
+            }
+            else if (dateFrom) {
+                conditions.push('DATE(FROM_UNIXTIME(i.updated_at)) >= ?');
+                params.push(dateFrom);
+            }
+            else if (dateTo) {
+                conditions.push('DATE(FROM_UNIXTIME(i.updated_at)) <= ?');
+                params.push(dateTo);
+            }
+            const whereClause = conditions.length > 0 ? `WHERE ${conditions.join(' AND ')}` : '';
+            const query = `
+        SELECT COUNT(*) as total
+        FROM ${this.TABLE_NAME} i
+        LEFT JOIN teleform_user tu ON i.teleform_user_id = tu.teleform_user_id
+        LEFT JOIN ${this.CALL_REPORTS_TABLE_NAME} cr ON RIGHT(cr.customer_number, 10) = i.phone
+        WHERE cr.talk_duration > 180
+        AND i.status > 1
+        ${whereClause ? whereClause.replace('WHERE', 'AND') : ''}
+      `;
+            const result = await (0, cati_1.executeCatiQuery)(query, params);
+            return result[0]?.total || 0;
+        }
+        catch (error) {
+            logger_1.logger.error('Error fetching call details count', { error, teleformUserId, acCode, callReceived });
+            throw error;
+        }
+    }
+}
+exports.CatiSurveyCallingInterviewRepository = CatiSurveyCallingInterviewRepository;

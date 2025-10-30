@@ -1,0 +1,531 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.CatiSurveyCallingInterviewController = void 0;
+const cati_survey_calling_interview_service_1 = require("../services/cati-survey-calling-interview.service");
+const response_1 = require("../utils/response");
+const messages_1 = require("../constants/messages");
+const logger_1 = require("../utils/logger");
+class CatiSurveyCallingInterviewController {
+    service;
+    constructor() {
+        this.service = new cati_survey_calling_interview_service_1.CatiSurveyCallingInterviewService();
+    }
+    /**
+     * Get all interviews with filters and pagination
+     * GET /api/cati/interviews
+     */
+    getAllInterviews = async (req, res) => {
+        try {
+            const { teleform_user_id, status, agency_id, supervisor_id, ac_code, ac_name, district_name, zone_name, phone, name, min_call_attempt, max_call_attempt, call_received, qc, qc_status, generate_date_from, generate_date_to, call_date_from, call_date_to, survey_complete_date_from, survey_complete_date_to, invalid_phone, reject_reason, recomplete, page = 1, limit = 10, sort_by = 'id', sort_order = 'ASC' } = req.query;
+            logger_1.logger.info('Getting all interviews request', {
+                query: req.query,
+                userId: req.user?.id
+            });
+            // Build filters
+            const filters = {};
+            if (teleform_user_id)
+                filters.teleform_user_id = parseInt(teleform_user_id);
+            if (status !== undefined)
+                filters.status = parseInt(status);
+            if (agency_id)
+                filters.agency_id = parseInt(agency_id);
+            if (supervisor_id)
+                filters.supervisor_id = parseInt(supervisor_id);
+            if (ac_code)
+                filters.ac_code = parseInt(ac_code);
+            if (ac_name)
+                filters.ac_name = ac_name;
+            if (district_name)
+                filters.district_name = district_name;
+            if (zone_name)
+                filters.zone_name = zone_name;
+            if (phone)
+                filters.phone = phone;
+            if (name)
+                filters.name = name;
+            if (min_call_attempt)
+                filters.min_call_attempt = parseInt(min_call_attempt);
+            if (max_call_attempt)
+                filters.max_call_attempt = parseInt(max_call_attempt);
+            if (call_received !== undefined)
+                filters.call_received = parseInt(call_received);
+            if (qc !== undefined)
+                filters.qc = parseInt(qc);
+            if (qc_status !== undefined)
+                filters.qc_status = parseInt(qc_status);
+            if (generate_date_from)
+                filters.generate_date_from = new Date(generate_date_from);
+            if (generate_date_to)
+                filters.generate_date_to = new Date(generate_date_to);
+            if (call_date_from)
+                filters.call_date_from = new Date(call_date_from);
+            if (call_date_to)
+                filters.call_date_to = new Date(call_date_to);
+            if (survey_complete_date_from)
+                filters.survey_complete_date_from = new Date(survey_complete_date_from);
+            if (survey_complete_date_to)
+                filters.survey_complete_date_to = new Date(survey_complete_date_to);
+            if (invalid_phone !== undefined)
+                filters.invalid_phone = parseInt(invalid_phone);
+            if (reject_reason !== undefined)
+                filters.reject_reason = parseInt(reject_reason);
+            if (recomplete !== undefined)
+                filters.recomplete = parseInt(recomplete);
+            // Check if any filters are applied first
+            const hasFilters = Object.keys(filters).length > 0;
+            // Build pagination with appropriate default limit
+            const pagination = {
+                page: parseInt(page) || 1,
+                limit: parseInt(limit) || (hasFilters ? 10 : 50), // Higher default when no filters
+                offset: 0
+            };
+            // Validate pagination with appropriate limits based on filters
+            if (pagination.page < 1)
+                pagination.page = 1;
+            const defaultLimit = hasFilters ? 10 : 50;
+            const maxLimit = hasFilters ? 100 : 500; // Allow higher limit when no filters
+            if (pagination.limit < 1 || pagination.limit > maxLimit) {
+                pagination.limit = defaultLimit;
+            }
+            pagination.offset = (pagination.page - 1) * pagination.limit;
+            const result = await this.service.getAllInterviews(filters, pagination, sort_by, sort_order);
+            const response = {
+                data: result.data,
+                pagination: {
+                    page: pagination.page,
+                    limit: pagination.limit,
+                    total: result.total,
+                    totalPages: result.totalPages
+                }
+            };
+            response_1.ResponseHelper.success(res, response, messages_1.MessageHelper.getSuccess('CATI', 'AC_DETAILS_RETRIEVED'));
+        }
+        catch (error) {
+            logger_1.logger.error('Error in getAllInterviews:', {
+                error,
+                query: req.query,
+                userId: req.user?.id
+            });
+            response_1.ResponseHelper.internalError(res, messages_1.MessageHelper.getError('CATI', 'INTERNAL_ERROR'));
+        }
+    };
+    /**
+     * Get interviews by teleform user ID and status
+     * GET /api/cati/interviews/teleform-user/:teleformUserId
+     */
+    getInterviewsByTeleformUser = async (req, res) => {
+        try {
+            const { teleformUserId } = req.params;
+            const { status = 0, page = 1, limit = 10 } = req.query;
+            logger_1.logger.info('Getting interviews by teleform user request', {
+                teleformUserId,
+                status,
+                userId: req.user?.id
+            });
+            if (!teleformUserId) {
+                response_1.ResponseHelper.badRequest(res, 'Teleform user ID is required');
+                return;
+            }
+            const teleformUserIdNumber = parseInt(teleformUserId);
+            if (isNaN(teleformUserIdNumber)) {
+                response_1.ResponseHelper.badRequest(res, 'Teleform user ID must be a valid number');
+                return;
+            }
+            const statusNumber = parseInt(status) || 0;
+            const pagination = {
+                page: parseInt(page) || 1,
+                limit: parseInt(limit) || 10,
+                offset: 0
+            };
+            // Validate pagination
+            if (pagination.page < 1)
+                pagination.page = 1;
+            if (pagination.limit < 1 || pagination.limit > 100)
+                pagination.limit = 10;
+            pagination.offset = (pagination.page - 1) * pagination.limit;
+            const result = await this.service.getInterviewsByTeleformUser(teleformUserIdNumber, statusNumber, pagination);
+            const response = {
+                data: result.data,
+                pagination: {
+                    page: pagination.page,
+                    limit: pagination.limit,
+                    total: result.total,
+                    totalPages: result.totalPages
+                }
+            };
+            response_1.ResponseHelper.success(res, response, 'Interviews retrieved successfully');
+        }
+        catch (error) {
+            logger_1.logger.error('Error in getInterviewsByTeleformUser:', {
+                error,
+                teleformUserId: req.params.teleformUserId,
+                userId: req.user?.id
+            });
+            response_1.ResponseHelper.internalError(res, messages_1.MessageHelper.getError('CATI', 'INTERNAL_ERROR'));
+        }
+    };
+    /**
+     * Get interview by ID
+     * GET /api/cati/interviews/:id
+     */
+    getInterviewById = async (req, res) => {
+        try {
+            const { id } = req.params;
+            logger_1.logger.info('Getting interview by ID request', {
+                id,
+                userId: req.user?.id
+            });
+            if (!id) {
+                response_1.ResponseHelper.badRequest(res, 'Interview ID is required');
+                return;
+            }
+            const idNumber = parseInt(id);
+            if (isNaN(idNumber)) {
+                response_1.ResponseHelper.badRequest(res, 'Interview ID must be a valid number');
+                return;
+            }
+            const interview = await this.service.getInterviewById(idNumber);
+            if (!interview) {
+                response_1.ResponseHelper.notFound(res, 'Interview not found');
+                return;
+            }
+            response_1.ResponseHelper.success(res, interview, 'Interview retrieved successfully');
+        }
+        catch (error) {
+            logger_1.logger.error('Error in getInterviewById:', {
+                error,
+                id: req.params.id,
+                userId: req.user?.id
+            });
+            response_1.ResponseHelper.internalError(res, messages_1.MessageHelper.getError('CATI', 'INTERNAL_ERROR'));
+        }
+    };
+    /**
+     * Get interview summary
+     * GET /api/cati/interviews/summary
+     */
+    getInterviewSummary = async (req, res) => {
+        try {
+            const filters = req.query;
+            logger_1.logger.info('Getting interview summary request', {
+                query: req.query,
+                userId: req.user?.id
+            });
+            const summary = await this.service.getInterviewSummary(filters);
+            response_1.ResponseHelper.success(res, summary, 'Interview summary retrieved successfully');
+        }
+        catch (error) {
+            logger_1.logger.error('Error in getInterviewSummary:', {
+                error,
+                query: req.query,
+                userId: req.user?.id
+            });
+            response_1.ResponseHelper.internalError(res, messages_1.MessageHelper.getError('CATI', 'INTERNAL_ERROR'));
+        }
+    };
+    /**
+     * Search interviews
+     * GET /api/cati/interviews/search
+     */
+    searchInterviews = async (req, res) => {
+        try {
+            const { q: searchTerm, teleform_user_id, status, agency_id, supervisor_id, ac_code, ac_name, district_name, zone_name, phone, name, min_call_attempt, max_call_attempt, call_received, qc, qc_status, generate_date_from, generate_date_to, call_date_from, call_date_to, survey_complete_date_from, survey_complete_date_to, invalid_phone, reject_reason, recomplete, page = 1, limit = 10 } = req.query;
+            logger_1.logger.info('Searching interviews request', {
+                searchTerm,
+                query: req.query,
+                userId: req.user?.id
+            });
+            if (!searchTerm) {
+                response_1.ResponseHelper.badRequest(res, messages_1.MessageHelper.getError('CATI', 'SEARCH_TERM_REQUIRED'));
+                return;
+            }
+            // Build filters
+            const filters = {};
+            if (teleform_user_id)
+                filters.teleform_user_id = parseInt(teleform_user_id);
+            if (status !== undefined)
+                filters.status = parseInt(status);
+            if (agency_id)
+                filters.agency_id = parseInt(agency_id);
+            if (supervisor_id)
+                filters.supervisor_id = parseInt(supervisor_id);
+            if (ac_code)
+                filters.ac_code = parseInt(ac_code);
+            if (ac_name)
+                filters.ac_name = ac_name;
+            if (district_name)
+                filters.district_name = district_name;
+            if (zone_name)
+                filters.zone_name = zone_name;
+            if (phone)
+                filters.phone = phone;
+            if (name)
+                filters.name = name;
+            if (min_call_attempt)
+                filters.min_call_attempt = parseInt(min_call_attempt);
+            if (max_call_attempt)
+                filters.max_call_attempt = parseInt(max_call_attempt);
+            if (call_received !== undefined)
+                filters.call_received = parseInt(call_received);
+            if (qc !== undefined)
+                filters.qc = parseInt(qc);
+            if (qc_status !== undefined)
+                filters.qc_status = parseInt(qc_status);
+            if (generate_date_from)
+                filters.generate_date_from = new Date(generate_date_from);
+            if (generate_date_to)
+                filters.generate_date_to = new Date(generate_date_to);
+            if (call_date_from)
+                filters.call_date_from = new Date(call_date_from);
+            if (call_date_to)
+                filters.call_date_to = new Date(call_date_to);
+            if (survey_complete_date_from)
+                filters.survey_complete_date_from = new Date(survey_complete_date_from);
+            if (survey_complete_date_to)
+                filters.survey_complete_date_to = new Date(survey_complete_date_to);
+            if (invalid_phone !== undefined)
+                filters.invalid_phone = parseInt(invalid_phone);
+            if (reject_reason !== undefined)
+                filters.reject_reason = parseInt(reject_reason);
+            if (recomplete !== undefined)
+                filters.recomplete = parseInt(recomplete);
+            // Build pagination
+            const pagination = {
+                page: parseInt(page) || 1,
+                limit: parseInt(limit) || 10,
+                offset: 0
+            };
+            // Validate pagination
+            if (pagination.page < 1)
+                pagination.page = 1;
+            if (pagination.limit < 1 || pagination.limit > 100)
+                pagination.limit = 10;
+            pagination.offset = (pagination.page - 1) * pagination.limit;
+            const { data, total, totalPages } = await this.service.searchInterviews(searchTerm, filters, pagination);
+            const response = {
+                data,
+                pagination: {
+                    page: pagination.page,
+                    limit: pagination.limit,
+                    total,
+                    totalPages,
+                }
+            };
+            response_1.ResponseHelper.success(res, response, 'Interview search completed successfully');
+        }
+        catch (error) {
+            logger_1.logger.error('Error in searchInterviews:', {
+                error,
+                searchTerm: req.query.q,
+                query: req.query,
+                userId: req.user?.id
+            });
+            response_1.ResponseHelper.internalError(res, messages_1.MessageHelper.getError('CATI', 'INTERNAL_ERROR'));
+        }
+    };
+    /**
+     * Get interviews with call statistics
+     * GET /api/cati/interviews/call-stats
+     */
+    getInterviewsWithCallStats = async (req, res) => {
+        try {
+            const { teleform_user_id, status, agency_id, supervisor_id, ac_code, ac_name, district_name, zone_name, phone, name, min_call_attempt, max_call_attempt, call_received, qc, qc_status, generate_date_from, generate_date_to, call_date_from, call_date_to, survey_complete_date_from, survey_complete_date_to, invalid_phone, reject_reason, recomplete, page = 1, limit = 10 } = req.query;
+            logger_1.logger.info('Getting interviews with call stats request', {
+                query: req.query,
+                userId: req.user?.id
+            });
+            // Build filters
+            const filters = {};
+            if (teleform_user_id)
+                filters.teleform_user_id = parseInt(teleform_user_id);
+            if (status !== undefined)
+                filters.status = parseInt(status);
+            if (agency_id)
+                filters.agency_id = parseInt(agency_id);
+            if (supervisor_id)
+                filters.supervisor_id = parseInt(supervisor_id);
+            if (ac_code)
+                filters.ac_code = parseInt(ac_code);
+            if (ac_name)
+                filters.ac_name = ac_name;
+            if (district_name)
+                filters.district_name = district_name;
+            if (zone_name)
+                filters.zone_name = zone_name;
+            if (phone)
+                filters.phone = phone;
+            if (name)
+                filters.name = name;
+            if (min_call_attempt)
+                filters.min_call_attempt = parseInt(min_call_attempt);
+            if (max_call_attempt)
+                filters.max_call_attempt = parseInt(max_call_attempt);
+            if (call_received !== undefined)
+                filters.call_received = parseInt(call_received);
+            if (qc !== undefined)
+                filters.qc = parseInt(qc);
+            if (qc_status !== undefined)
+                filters.qc_status = parseInt(qc_status);
+            if (generate_date_from)
+                filters.generate_date_from = new Date(generate_date_from);
+            if (generate_date_to)
+                filters.generate_date_to = new Date(generate_date_to);
+            if (call_date_from)
+                filters.call_date_from = new Date(call_date_from);
+            if (call_date_to)
+                filters.call_date_to = new Date(call_date_to);
+            if (survey_complete_date_from)
+                filters.survey_complete_date_from = new Date(survey_complete_date_from);
+            if (survey_complete_date_to)
+                filters.survey_complete_date_to = new Date(survey_complete_date_to);
+            if (invalid_phone !== undefined)
+                filters.invalid_phone = parseInt(invalid_phone);
+            if (reject_reason !== undefined)
+                filters.reject_reason = parseInt(reject_reason);
+            if (recomplete !== undefined)
+                filters.recomplete = parseInt(recomplete);
+            // Build pagination
+            const pagination = {
+                page: parseInt(page) || 1,
+                limit: parseInt(limit) || 10,
+                offset: 0
+            };
+            // Validate pagination
+            if (pagination.page < 1)
+                pagination.page = 1;
+            if (pagination.limit < 1 || pagination.limit > 100)
+                pagination.limit = 10;
+            pagination.offset = (pagination.page - 1) * pagination.limit;
+            const result = await this.service.getInterviewsWithCallStats(filters, pagination);
+            const response = {
+                data: result.data,
+                callStats: result.callStats,
+                pagination: {
+                    page: pagination.page,
+                    limit: pagination.limit,
+                    total: result.total,
+                    totalPages: result.totalPages
+                }
+            };
+            response_1.ResponseHelper.success(res, response, 'Interviews with call statistics retrieved successfully');
+        }
+        catch (error) {
+            logger_1.logger.error('Error in getInterviewsWithCallStats:', {
+                error,
+                query: req.query,
+                userId: req.user?.id
+            });
+            response_1.ResponseHelper.internalError(res, messages_1.MessageHelper.getError('CATI', 'INTERNAL_ERROR'));
+        }
+    };
+    /**
+     * PUT /api/cati/interviews/:id
+     * Update interview by ID
+     */
+    updateInterview = async (req, res, next) => {
+        try {
+            const { id } = req.params;
+            const interviewId = parseInt(id, 10);
+            if (isNaN(interviewId) || interviewId <= 0) {
+                return response_1.ResponseHelper.badRequest(res, 'Invalid interview ID');
+            }
+            logger_1.logger.info('Updating CATI survey calling interview', {
+                interviewId,
+                userId: req.user?.id,
+                updates: Object.keys(req.body)
+            });
+            const updatedInterview = await this.service.updateInterview(interviewId, req.body, req.user?.id);
+            if (!updatedInterview) {
+                return response_1.ResponseHelper.notFound(res, `Interview with ID ${interviewId} not found`);
+            }
+            response_1.ResponseHelper.success(res, updatedInterview, 'Interview updated successfully');
+        }
+        catch (error) {
+            logger_1.logger.error('Error in updateInterview:', {
+                error,
+                interviewId: req.params.id,
+                userId: req.user?.id
+            });
+            response_1.ResponseHelper.internalError(res, messages_1.MessageHelper.getError('CATI', 'INTERNAL_ERROR'));
+        }
+    };
+    /**
+     * GET /api/cati/interviews/teleform-user/:teleformUserId/statistics
+     * Get statistics for a specific teleform user
+     */
+    getTeleformUserStatistics = async (req, res, next) => {
+        try {
+            const { teleformUserId } = req.params;
+            const parsedTeleformUserId = parseInt(teleformUserId, 10);
+            if (isNaN(parsedTeleformUserId) || parsedTeleformUserId <= 0) {
+                return response_1.ResponseHelper.badRequest(res, 'Invalid teleform user ID');
+            }
+            logger_1.logger.info('Getting teleform user statistics', {
+                teleformUserId: parsedTeleformUserId,
+                userId: req.user?.id
+            });
+            const statistics = await this.service.getTeleformUserStatistics(parsedTeleformUserId);
+            response_1.ResponseHelper.success(res, statistics, 'Teleform user statistics retrieved successfully');
+        }
+        catch (error) {
+            logger_1.logger.error('Error in getTeleformUserStatistics:', {
+                error,
+                teleformUserId: req.params.teleformUserId,
+                userId: req.user?.id
+            });
+            response_1.ResponseHelper.internalError(res, messages_1.MessageHelper.getError('CATI', 'INTERNAL_ERROR'));
+        }
+    };
+    /**
+     * GET /api/cati/interviews/ac-audio
+     * List AC-wise interview audio with pagination
+     */
+    getAcWiseAudio = async (req, res) => {
+        try {
+            const { ac_code, date, date_from, date_to, page = 1, limit = 100 } = req.query;
+            logger_1.logger.info('AC-wise audio request', { ac_code, date, date_from, date_to, page, limit });
+            const acCode = ac_code ? parseInt(ac_code, 10) : undefined;
+            const pageNum = Math.max(parseInt(String(page), 10) || 1, 1);
+            const lim = Math.min(Math.max(parseInt(String(limit), 10) || 100, 1), 1000);
+            const result = await this.service.getAcWiseAudio(acCode, date, date_from, date_to, pageNum, lim);
+            response_1.ResponseHelper.success(res, result, 'AC-wise interview audio retrieved successfully');
+        }
+        catch (error) {
+            logger_1.logger.error('Error in getAcWiseAudio:', { error, userId: req.user?.id });
+            response_1.ResponseHelper.internalError(res, messages_1.MessageHelper.getError('CATI', 'INTERNAL_ERROR'));
+        }
+    };
+    /**
+     * GET /api/cati/interviews/call-details
+     * Get call details with caller info and audio
+     */
+    getCallDetails = async (req, res, next) => {
+        try {
+            const { teleform_user_id, ac_code, call_received, duration, filter, date, date_from, date_to, page, limit } = req.query;
+            logger_1.logger.info('Getting call details', {
+                teleform_user_id,
+                ac_code,
+                call_received,
+                duration,
+                filter,
+                date,
+                date_from,
+                date_to,
+                page,
+                limit,
+                userId: req.user?.id
+            });
+            const result = await this.service.getCallDetails(teleform_user_id ? parseInt(String(teleform_user_id), 10) : undefined, ac_code ? parseInt(String(ac_code), 10) : undefined, call_received !== undefined ? parseInt(String(call_received), 10) : undefined, duration !== undefined ? parseInt(String(duration), 10) : undefined, filter, date, date_from, date_to, page ? parseInt(String(page), 10) : 1, limit ? parseInt(String(limit), 10) : 100);
+            response_1.ResponseHelper.success(res, result, 'Call details retrieved successfully');
+        }
+        catch (error) {
+            logger_1.logger.error('Error in getCallDetails:', {
+                error,
+                query: req.query,
+                userId: req.user?.id
+            });
+            next(error);
+        }
+    };
+}
+exports.CatiSurveyCallingInterviewController = CatiSurveyCallingInterviewController;
