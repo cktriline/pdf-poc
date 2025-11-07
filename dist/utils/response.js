@@ -6,7 +6,7 @@ exports.addRequestId = addRequestId;
 exports.asyncHandler = asyncHandler;
 exports.errorHandler = errorHandler;
 const uuid_1 = require("uuid");
-const messages_1 = require("../constants/messages");
+const messages_1 = require("@/constants/messages");
 /**
  * Generate request ID for tracking
  */

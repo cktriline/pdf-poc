@@ -1,8 +1,8 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.CatiDashboardService = void 0;
-const cati_dashboard_repository_1 = require("../repositories/cati-dashboard.repository");
-const logger_1 = require("../utils/logger");
+const cati_dashboard_repository_1 = require("@/repositories/cati-dashboard.repository");
+const logger_1 = require("@/utils/logger");
 class CatiDashboardService {
     repository;
     constructor() {

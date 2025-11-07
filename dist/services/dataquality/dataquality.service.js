@@ -5,7 +5,7 @@
  */
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.DataQualityService = void 0;
-const dataquality_repository_1 = require("../../repositories/dataquality/dataquality.repository");
+const dataquality_repository_1 = require("@/repositories/dataquality/dataquality.repository");
 const base_service_1 = require("../base.service");
 class DataQualityService extends base_service_1.BaseService {
     dataQualityRepository;

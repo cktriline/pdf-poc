@@ -5,10 +5,10 @@
  */
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.MasterACCasteController = void 0;
-const service_container_1 = require("../../container/service-container");
-const response_1 = require("../../utils/response");
-const async_handler_1 = require("../../utils/async-handler");
-const master_ac_caste_dto_1 = require("../../dto/master-ac-caste.dto");
+const service_container_1 = require("@/container/service-container");
+const response_1 = require("@/utils/response");
+const async_handler_1 = require("@/utils/async-handler");
+const master_ac_caste_dto_1 = require("@/dto/master-ac-caste.dto");
 const class_validator_1 = require("class-validator");
 const class_transformer_1 = require("class-transformer");
 class MasterACCasteController {

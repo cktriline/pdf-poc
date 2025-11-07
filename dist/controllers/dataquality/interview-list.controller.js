@@ -5,9 +5,9 @@
  */
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.getInterviewList = void 0;
-const interview_list_service_1 = require("../../services/dataquality/interview-list.service");
-const logger_1 = require("../../utils/logger");
-const response_1 = require("../../utils/response");
+const interview_list_service_1 = require("@/services/dataquality/interview-list.service");
+const logger_1 = require("@/utils/logger");
+const response_1 = require("@/utils/response");
 /**
  * @swagger
  * /api/progress/interview-list:

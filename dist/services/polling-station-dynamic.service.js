@@ -38,7 +38,7 @@ var __importStar = (this && this.__importStar) || (function () {
 })();
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.MasterPollingStationDynamicService = void 0;
-const polling_station_dynamic_repository_1 = require("../repositories/polling-station-dynamic.repository");
+const polling_station_dynamic_repository_1 = require("@/repositories/polling-station-dynamic.repository");
 const base_service_1 = require("./base.service");
 const fs = __importStar(require("fs"));
 const path = __importStar(require("path"));

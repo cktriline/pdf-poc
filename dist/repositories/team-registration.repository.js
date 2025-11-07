@@ -7,9 +7,9 @@
  */
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.TeamRegistrationRepository = void 0;
-const analytics_1 = require("../database/analytics");
-const logger_1 = require("../utils/logger");
-const team_registration_interfaces_1 = require("../interfaces/team-registration.interfaces");
+const analytics_1 = require("@/database/analytics");
+const logger_1 = require("@/utils/logger");
+const team_registration_interfaces_1 = require("@/interfaces/team-registration.interfaces");
 class TeamRegistrationRepository {
     async getTeamRegistrationList(searchParams) {
         try {

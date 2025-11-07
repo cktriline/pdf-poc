@@ -34,8 +34,8 @@ var __importStar = (this && this.__importStar) || (function () {
 })();
 Object.defineProperty(exports, "__esModule", { value: true });
 const express_1 = require("express");
-const systemController = __importStar(require("../controllers/system.controller"));
-const auth_1 = require("../middleware/auth");
+const systemController = __importStar(require("@/controllers/system.controller"));
+const auth_1 = require("@/middleware/auth");
 const router = (0, express_1.Router)();
 /**
  * @swagger

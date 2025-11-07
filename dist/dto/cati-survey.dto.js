@@ -9,7 +9,7 @@ var __metadata = (this && this.__metadata) || function (k, v) {
     if (typeof Reflect === "object" && typeof Reflect.metadata === "function") return Reflect.metadata(k, v);
 };
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.CatiAssignmentValidationDto = exports.CatiAssignmentStatsDto = exports.CatiSurveyAssignmentResponseDto = exports.CatiSurveyAssignmentDto = void 0;
+exports.CatiSurveyUnassignmentDto = exports.CatiAssignmentValidationDto = exports.CatiAssignmentStatsDto = exports.CatiSurveyAssignmentResponseDto = exports.CatiSurveyAssignmentDto = void 0;
 const class_validator_1 = require("class-validator");
 const class_transformer_1 = require("class-transformer");
 /**
@@ -116,3 +116,25 @@ class CatiAssignmentValidationDto {
     availableDataCount;
 }
 exports.CatiAssignmentValidationDto = CatiAssignmentValidationDto;
+/**
+ * DTO for CATI Survey Unassignment Request
+ */
+class CatiSurveyUnassignmentDto {
+    teleform_user_id;
+    ac_code;
+}
+exports.CatiSurveyUnassignmentDto = CatiSurveyUnassignmentDto;
+__decorate([
+    (0, class_validator_1.IsNumber)(),
+    (0, class_validator_1.IsInt)(),
+    (0, class_validator_1.IsPositive)(),
+    (0, class_transformer_1.Type)(() => Number),
+    __metadata("design:type", Number)
+], CatiSurveyUnassignmentDto.prototype, "teleform_user_id", void 0);
+__decorate([
+    (0, class_validator_1.IsNumber)(),
+    (0, class_validator_1.IsInt)(),
+    (0, class_validator_1.IsPositive)(),
+    (0, class_transformer_1.Type)(() => Number),
+    __metadata("design:type", Number)
+], CatiSurveyUnassignmentDto.prototype, "ac_code", void 0);

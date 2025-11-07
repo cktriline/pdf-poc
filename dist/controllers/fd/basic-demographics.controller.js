@@ -5,10 +5,10 @@
  */
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.getBasicDemographics = void 0;
-const error_handler_1 = require("../../utils/error-handler");
-const response_1 = require("../../utils/response");
-const logger_1 = require("../../utils/logger");
-const basic_demographics_service_1 = require("../../services/fd/basic-demographics.service");
+const error_handler_1 = require("@/utils/error-handler");
+const response_1 = require("@/utils/response");
+const logger_1 = require("@/utils/logger");
+const basic_demographics_service_1 = require("@/services/fd/basic-demographics.service");
 /**
  * @swagger
  * components:

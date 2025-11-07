@@ -1,10 +1,10 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.internalDashboardController = exports.InternalDashboardController = void 0;
-const internal_dashboard_service_1 = require("../../services/fd/internal-dashboard.service");
-const response_1 = require("../../utils/response");
-const error_handler_1 = require("../../utils/error-handler");
-const logger_1 = require("../../utils/logger");
+const internal_dashboard_service_1 = require("@/services/fd/internal-dashboard.service");
+const response_1 = require("@/utils/response");
+const error_handler_1 = require("@/utils/error-handler");
+const logger_1 = require("@/utils/logger");
 /**
  * Internal Dashboard Controller
  * Handles HTTP requests for the Internal Dashboard module

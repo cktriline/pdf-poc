@@ -1,10 +1,10 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.assignACInterviewer = exports.getQCAssignmentDropdownOptions = exports.createQCUser = exports.getQCUserById = exports.updateQCUser = exports.getQCUserRegistration = void 0;
-const response_1 = require("../../utils/response");
-const logger_1 = require("../../utils/logger");
-const qc_user_registration_service_1 = require("../../services/dataquality/qc-user-registration.service");
-const qc_user_registration_dto_1 = require("../../dto/dataquality/qc-user-registration.dto");
+exports.verifyQCUser = exports.assignACInterviewer = exports.getQCAssignmentDropdownOptions = exports.createQCUser = exports.getQCUserById = exports.updateQCUser = exports.getQCUserRegistration = void 0;
+const response_1 = require("@/utils/response");
+const logger_1 = require("@/utils/logger");
+const qc_user_registration_service_1 = require("@/services/dataquality/qc-user-registration.service");
+const qc_user_registration_dto_1 = require("@/dto/dataquality/qc-user-registration.dto");
 const class_validator_1 = require("class-validator");
 const qcUserRegistrationService = new qc_user_registration_service_1.QCUserRegistrationService();
 /**
@@ -84,6 +84,23 @@ const qcUserRegistrationService = new qc_user_registration_service_1.QCUserRegis
  *           enum: [0, 1]
  *         description: Filter by Re-checking access permission (1=Enabled, 0=Disabled)
  *         example: 1
+ *       - in: query
+ *         name: page
+ *         schema:
+ *           type: integer
+ *           minimum: 1
+ *           default: 1
+ *         description: Page number for pagination
+ *         example: 1
+ *       - in: query
+ *         name: limit
+ *         schema:
+ *           type: integer
+ *           minimum: 1
+ *           maximum: 100
+ *           default: 20
+ *         description: Number of records per page
+ *         example: 20
  *     responses:
  *       200:
  *         description: QC user registration data retrieved successfully
@@ -266,6 +283,8 @@ const getQCUserRegistration = async (req, res, next) => {
             gps: req.query.gps ? Number(req.query.gps) : undefined,
             audio: req.query.audio ? Number(req.query.audio) : undefined,
             clientaudiocheck: req.query.clientaudiocheck ? Number(req.query.clientaudiocheck) : undefined,
+            page: req.query.page ? Number(req.query.page) : 1,
+            limit: req.query.limit ? Number(req.query.limit) : 20,
         };
         const response = await qcUserRegistrationService.getQCUserRegistration(filters);
         logger_1.logger.info('QC user registration data retrieved successfully', {
@@ -1155,3 +1174,168 @@ const assignACInterviewer = async (req, res, next) => {
     }
 };
 exports.assignACInterviewer = assignACInterviewer;
+/**
+ * @swagger
+ * /api/qc-user-registration/verify:
+ *   post:
+ *     summary: Verify QC user by QC ID and mobile number combination
+ *     description: |
+ *       Verifies a Quality Control (QC) user by validating the combination of QC ID and mobile number.
+ *       This endpoint is typically used for authentication or verification purposes.
+ *
+ *       **Verification Logic:**
+ *       - Checks if the QC ID and mobile number combination exists
+ *       - Only returns active users (status = 1)
+ *       - Returns user details and access permissions if verification is successful
+ *
+ *       **Use Cases:**
+ *       - QC user login verification
+ *       - Mobile app authentication
+ *       - Access control validation
+ *       - User identity confirmation
+ *     tags: [QC User Registration]
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         application/json:
+ *           schema:
+ *             type: object
+ *             required:
+ *               - qc_id
+ *               - mobile_number
+ *             properties:
+ *               qc_id:
+ *                 type: integer
+ *                 description: QC user ID to verify
+ *                 example: 101
+ *               mobile_number:
+ *                 type: string
+ *                 description: Mobile number (exactly 10 digits)
+ *                 example: "9876543210"
+ *     responses:
+ *       200:
+ *         description: QC user verification result
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 success:
+ *                   type: boolean
+ *                   example: true
+ *                 data:
+ *                   type: object
+ *                   properties:
+ *                     success:
+ *                       type: boolean
+ *                       example: true
+ *                     message:
+ *                       type: string
+ *                       example: "QC user verified successfully"
+ *                     data:
+ *                       type: object
+ *                       properties:
+ *                         id:
+ *                           type: number
+ *                           example: 1
+ *                         qc_id:
+ *                           type: number
+ *                           example: 101
+ *                         name:
+ *                           type: string
+ *                           example: "John Doe"
+ *                         mobile_number:
+ *                           type: string
+ *                           example: "9876543210"
+ *                         status:
+ *                           type: string
+ *                           example: "Active"
+ *                         access_permissions:
+ *                           type: object
+ *                           properties:
+ *                             audio_qc:
+ *                               type: boolean
+ *                               example: true
+ *                             gps_qc:
+ *                               type: boolean
+ *                               example: true
+ *                             tele_qc:
+ *                               type: boolean
+ *                               example: false
+ *                             rechecking:
+ *                               type: boolean
+ *                               example: false
+ *                         agency_id:
+ *                           type: number
+ *                           example: 1
+ *                 message:
+ *                   type: string
+ *                   example: "QC user verification completed"
+ *                 timestamp:
+ *                   type: string
+ *                   format: date-time
+ *       400:
+ *         description: Bad request - Invalid input data
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 success:
+ *                   type: boolean
+ *                   example: false
+ *                 data:
+ *                   type: object
+ *                   properties:
+ *                     success:
+ *                       type: boolean
+ *                       example: false
+ *                     message:
+ *                       type: string
+ *                       example: "Invalid QC ID and mobile number combination or user is inactive"
+ *                 message:
+ *                   type: string
+ *                   example: "QC user verification failed"
+ *       422:
+ *         description: Validation errors
+ *       500:
+ *         description: Server error
+ */
+const verifyQCUser = async (req, res, next) => {
+    try {
+        logger_1.logger.info('Verifying QC user', { body: req.body });
+        // Create and validate DTO
+        const verifyDto = new qc_user_registration_dto_1.QCUserVerifyDto();
+        Object.assign(verifyDto, req.body);
+        const errors = await (0, class_validator_1.validate)(verifyDto);
+        if (errors.length > 0) {
+            const errorMessages = errors.map(error => Object.values(error.constraints || {}).join(', '));
+            return response_1.ResponseHelper.badRequest(res, `Validation failed: ${errorMessages.join('; ')}`);
+        }
+        const verifyData = {
+            qc_id: verifyDto.qc_id,
+            mobile_number: verifyDto.mobile_number
+        };
+        const result = await qcUserRegistrationService.verifyQCUser(verifyData);
+        if (result.success) {
+            logger_1.logger.info('QC user verification successful', {
+                qc_id: verifyData.qc_id,
+                user_id: result.data?.id,
+                name: result.data?.name
+            });
+            return response_1.ResponseHelper.success(res, result, 'QC user verification completed');
+        }
+        else {
+            logger_1.logger.warn('QC user verification failed', {
+                qc_id: verifyData.qc_id,
+                message: result.message
+            });
+            return response_1.ResponseHelper.success(res, result, 'QC user verification completed');
+        }
+    }
+    catch (error) {
+        logger_1.logger.error('Error verifying QC user:', { error, body: req.body });
+        next(error);
+    }
+};
+exports.verifyQCUser = verifyQCUser;

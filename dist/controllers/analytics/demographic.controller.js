@@ -1,10 +1,10 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.testDemographicQueries = exports.getCasteWiseDemographic = exports.getSocialCategoryWiseDemographic = exports.getReligionWiseDemographic = exports.getAgeWiseDemographic = exports.getGenderWiseDemographic = void 0;
-const response_1 = require("../../utils/response");
-const logger_1 = require("../../utils/logger");
-const analytics_service_1 = require("../../services/analytics.service");
-const agency_filter_service_1 = require("../../services/agency-filter.service");
+const response_1 = require("@/utils/response");
+const logger_1 = require("@/utils/logger");
+const analytics_service_1 = require("@/services/analytics.service");
+const agency_filter_service_1 = require("@/services/agency-filter.service");
 /**
  * Demographic Controller
  * PRIMARY USED IN PMT DASHBOARD - Demographic analytics by gender, age, religion, social category, caste

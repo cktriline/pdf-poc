@@ -1,11 +1,11 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.ClickToCallController = void 0;
-const click_to_call_service_1 = require("../services/click-to-call.service");
-const response_1 = require("../utils/response");
-const messages_1 = require("../constants/messages");
-const logger_1 = require("../utils/logger");
-const errors_1 = require("../utils/errors");
+const click_to_call_service_1 = require("@/services/click-to-call.service");
+const response_1 = require("@/utils/response");
+const messages_1 = require("@/constants/messages");
+const logger_1 = require("@/utils/logger");
+const errors_1 = require("@/utils/errors");
 /**
  * Click-to-Call Controller
  * Handles click-to-call API requests and integrates with Sarv API

@@ -5,9 +5,9 @@
  */
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.InterviewDateWiseRepository = void 0;
-const analytics_1 = require("../../database/analytics");
-const base_repository_1 = require("../../repositories/base.repository");
-const logger_1 = require("../../utils/logger");
+const analytics_1 = require("@/database/analytics");
+const base_repository_1 = require("@/repositories/base.repository");
+const logger_1 = require("@/utils/logger");
 class InterviewDateWiseRepository extends base_repository_1.BaseRepository {
     async getInterviewDateWiseReport(filters) {
         try {

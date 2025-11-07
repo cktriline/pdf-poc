@@ -8,9 +8,9 @@ var __importDefault = (this && this.__importDefault) || function (mod) {
 };
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.TeamRegistrationNewRepository = void 0;
-const analytics_1 = require("../database/analytics");
-const mysql_1 = require("../database/mysql");
-const logger_1 = require("../utils/logger");
+const analytics_1 = require("@/database/analytics");
+const mysql_1 = require("@/database/mysql");
+const logger_1 = require("@/utils/logger");
 const bcrypt_1 = __importDefault(require("bcrypt"));
 class TeamRegistrationNewRepository {
     /**

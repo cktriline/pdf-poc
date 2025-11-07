@@ -18,7 +18,7 @@ exports.healthCheckDatabases = exports.closeDatabases = exports.initializeDataba
 const mysql_1 = require("./mysql");
 const analytics_1 = require("./analytics");
 const cati_1 = require("./cati");
-const logger_1 = require("../utils/logger");
+const logger_1 = require("@/utils/logger");
 /**
  * Initialize all database connections
  */

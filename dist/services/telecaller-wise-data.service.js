@@ -1,8 +1,8 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.TelecallerWiseDataService = void 0;
-const telecaller_wise_data_repository_1 = require("../repositories/telecaller-wise-data.repository");
-const logger_1 = require("../utils/logger");
+const telecaller_wise_data_repository_1 = require("@/repositories/telecaller-wise-data.repository");
+const logger_1 = require("@/utils/logger");
 class TelecallerWiseDataService {
     repository;
     constructor() {

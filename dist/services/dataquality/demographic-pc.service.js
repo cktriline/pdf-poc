@@ -1,8 +1,8 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.DemographicPCService = void 0;
-const demographic_pc_repository_1 = require("../../repositories/dataquality/demographic-pc.repository");
-const logger_1 = require("../../utils/logger");
+const demographic_pc_repository_1 = require("@/repositories/dataquality/demographic-pc.repository");
+const logger_1 = require("@/utils/logger");
 class DemographicPCService {
     repository;
     constructor() {

@@ -6,8 +6,8 @@
  */
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.MasterACIndexController = void 0;
-const async_handler_1 = require("../../utils/async-handler");
-const master_ac_index_dto_1 = require("../../dto/master-ac-index.dto");
+const async_handler_1 = require("@/utils/async-handler");
+const master_ac_index_dto_1 = require("@/dto/master-ac-index.dto");
 const class_validator_1 = require("class-validator");
 const class_transformer_1 = require("class-transformer");
 class MasterACIndexController {

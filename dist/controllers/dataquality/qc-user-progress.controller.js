@@ -5,9 +5,9 @@
  */
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.getQCUserProgress = void 0;
-const qc_user_progress_service_1 = require("../../services/dataquality/qc-user-progress.service");
-const response_1 = require("../../utils/response");
-const logger_1 = require("../../utils/logger");
+const qc_user_progress_service_1 = require("@/services/dataquality/qc-user-progress.service");
+const response_1 = require("@/utils/response");
+const logger_1 = require("@/utils/logger");
 /**
  * @swagger
  * /api/progress/qc-user-progress:

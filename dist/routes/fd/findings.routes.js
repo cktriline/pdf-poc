@@ -6,11 +6,11 @@
  */
 Object.defineProperty(exports, "__esModule", { value: true });
 const express_1 = require("express");
-const error_handler_1 = require("../../utils/error-handler");
-const validation_1 = require("../../middleware/validation");
-const auth_1 = require("../../middleware/auth");
-const findings_controller_1 = require("../../controllers/fd/findings.controller");
-const findings_dto_1 = require("../../dto/fd/findings.dto");
+const error_handler_1 = require("@/utils/error-handler");
+const validation_1 = require("@/middleware/validation");
+const auth_1 = require("@/middleware/auth");
+const findings_controller_1 = require("@/controllers/fd/findings.controller");
+const findings_dto_1 = require("@/dto/fd/findings.dto");
 const router = (0, express_1.Router)();
 /**
  * @swagger

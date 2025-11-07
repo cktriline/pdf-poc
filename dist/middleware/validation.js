@@ -12,8 +12,8 @@ exports.validateBusinessRules = validateBusinessRules;
 exports.sanitizeInput = sanitizeInput;
 const class_transformer_1 = require("class-transformer");
 const class_validator_1 = require("class-validator");
-const response_1 = require("../utils/response");
-const logger_1 = require("../utils/logger");
+const response_1 = require("@/utils/response");
+const logger_1 = require("@/utils/logger");
 /**
  * Validation middleware factory that creates middleware for specific DTO classes
  */

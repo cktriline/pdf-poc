@@ -1,9 +1,9 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.InternalDashboardRepository = void 0;
-const analytics_1 = require("../../database/analytics");
-const cati_1 = require("../../database/cati");
-const mysql_1 = require("../../database/mysql");
+const analytics_1 = require("@/database/analytics");
+const cati_1 = require("@/database/cati");
+const mysql_1 = require("@/database/mysql");
 /**
  * Internal Dashboard Repository
  * Handles all database operations for the Internal Dashboard module

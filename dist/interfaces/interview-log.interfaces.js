@@ -4,7 +4,7 @@
  * Based on interview_log_api.md specifications
  */
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.AUDIO_QC_OPTIONS = exports.QC_STATUS = exports.INTERVIEW_STATUS = void 0;
+exports.STATUS_REJECT_REASONS = exports.AUDIO_QC_OPTIONS = exports.QC_STATUS = exports.INTERVIEW_STATUS = void 0;
 // Status constants
 exports.INTERVIEW_STATUS = {
     INVALID: 0, // Terminated
@@ -33,4 +33,25 @@ exports.AUDIO_QC_OPTIONS = {
     6: "Only Background voice",
     7: "Inconclusive",
     8: "Pre Recorded Audios"
+};
+exports.STATUS_REJECT_REASONS = {
+    21: "Short Interview",
+    22: "Duplicate Mobile",
+    23: "Less Gap",
+    24: "No Audio",
+    25: "Audio reject",
+    26: "GPS out of range",
+    27: "GPS out of range- bulk",
+    31: "Wrong Number",
+    32: "Wrong Name",
+    33: "NO_INTERVIEW",
+    34: "NO_INTERVIEW",
+    35: "NO_INTERVIEW",
+    36: "Audio reject",
+    39: "N+W+RTA",
+    50: "Out of Range from PS",
+    51: "Rejection due to more than 50% cancellation",
+    61: "No response (ringing not attended/out of network, switched off etc)",
+    62: "Refused",
+    63: "NO_INTERVIEW"
 };

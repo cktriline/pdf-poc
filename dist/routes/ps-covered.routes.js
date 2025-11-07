@@ -6,10 +6,10 @@
  */
 Object.defineProperty(exports, "__esModule", { value: true });
 const express_1 = require("express");
-const ps_covered_controller_1 = require("../controllers/ps-covered.controller");
-const auth_1 = require("../middleware/auth");
-const validation_1 = require("../middleware/validation");
-const ps_covered_dto_1 = require("../dto/ps-covered.dto");
+const ps_covered_controller_1 = require("@/controllers/ps-covered.controller");
+const auth_1 = require("@/middleware/auth");
+const validation_1 = require("@/middleware/validation");
+const ps_covered_dto_1 = require("@/dto/ps-covered.dto");
 const router = (0, express_1.Router)();
 /**
  * @swagger

@@ -4,13 +4,13 @@ var __importDefault = (this && this.__importDefault) || function (mod) {
 };
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.me = exports.changePassword = exports.logoutUser = exports.refreshToken = exports.loginUser = exports.registerUser = void 0;
-const graphql_errors_1 = require("../utils/graphql-errors");
+const graphql_errors_1 = require("@/utils/graphql-errors");
 const bcryptjs_1 = __importDefault(require("bcryptjs"));
 const jsonwebtoken_1 = __importDefault(require("jsonwebtoken"));
-const environment_1 = require("../config/environment");
-const auth_1 = require("../schemas/auth");
-const logger_1 = require("../utils/logger");
-const mysql_1 = require("../database/mysql");
+const environment_1 = require("@/config/environment");
+const auth_1 = require("@/schemas/auth");
+const logger_1 = require("@/utils/logger");
+const mysql_1 = require("@/database/mysql");
 /**
  * Generate JWT token
  */

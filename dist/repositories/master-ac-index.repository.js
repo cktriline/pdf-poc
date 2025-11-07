@@ -6,8 +6,8 @@
  */
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.MasterACIndexRepository = void 0;
-const analytics_1 = require("../database/analytics");
-const logger_1 = require("../utils/logger");
+const analytics_1 = require("@/database/analytics");
+const logger_1 = require("@/utils/logger");
 class MasterACIndexRepository {
     async getMasterACIndexList(searchParams) {
         try {

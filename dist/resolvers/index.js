@@ -1,8 +1,8 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.resolvers = exports.health = void 0;
-const database_1 = require("../database");
-const logger_1 = require("../utils/logger");
+const database_1 = require("@/database");
+const logger_1 = require("@/utils/logger");
 /**
  * Health check resolver
  */

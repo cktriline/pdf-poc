@@ -5,8 +5,8 @@
  */
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.InterviewDateWiseService = void 0;
-const interview_date_wise_repository_1 = require("../../repositories/dataquality/interview-date-wise.repository");
-const logger_1 = require("../../utils/logger");
+const interview_date_wise_repository_1 = require("@/repositories/dataquality/interview-date-wise.repository");
+const logger_1 = require("@/utils/logger");
 class InterviewDateWiseService {
     interviewDateWiseRepository;
     constructor() {

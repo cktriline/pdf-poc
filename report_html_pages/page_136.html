@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>West Bengal Survey Report - Page 131</title>
+    <title>West Bengal Survey Report - Page 136</title>
     <style>
         html { margin: 0; padding: 0; width: 100%; height: 100%; }
         @page { margin: 0; size: A4 landscape; }
@@ -19,14 +19,194 @@
         .head-ps { background: #cfe6a3; }
         .head-pu { background: #f6b3a3; }
         .head-tu { background: #d9534f; color: #fff; }
-        .pty-aitc { background: #00b050; color: #000; text-align: center; }
+        .pty-aitc { background: #00b050; color: #fff; text-align: center; }
         .pty-bjp { background: #ff9900; color: #000; text-align: center; }
         .pty-cpim { background: #ff0000; color: #fff; text-align: center; }
         .pty-inc { background: #0070c0; color: #fff; text-align: center; }
         .pty-ind { background: #cccccc; color: #000; text-align: center; }
-        .pty-rsmpa { background: #ffc000; color: #000; text-align: center; }
         .footer { position: absolute; bottom: 20px; right: 40px; color: #808080; font-size: 14px; }
     </style>
+    <script>
+        // Get page number from footer or URL
+        function getPageNumber() {
+            const footer = document.querySelector('.footer');
+            if (footer) {
+                const pageNum = parseInt(footer.textContent.trim());
+                if (!isNaN(pageNum)) return pageNum;
+            }
+            // Fallback: try to extract from URL or default to 127
+            const urlMatch = window.location.href.match(/page[_-]?(\d+)/i);
+            if (urlMatch) {
+                return parseInt(urlMatch[1]);
+            }
+            return 136; // Default
+        }
+
+        function renderACData(result) {
+            const pageNum = getPageNumber();
+            console.log(`📊 Rendering page ${pageNum} data:`, result);
+            console.log('📊 ACs count:', result.acs ? result.acs.length : 0);
+            
+            const table = document.querySelector('table');
+            if (!table) {
+                console.error('❌ Table not found');
+                return;
+            }
+            
+            const tbody = table.querySelector('tbody');
+            if (!tbody) {
+                console.error('❌ Table body not found');
+                return;
+            }
+            
+            if (!result.acs || result.acs.length === 0) {
+                console.warn('⚠️ No AC data to render');
+                tbody.innerHTML = '<tr><td colspan="10" style="text-align: center; padding: 20px;">No AC data available</td></tr>';
+                return;
+            }
+            
+            // Clear existing rows
+            tbody.innerHTML = '';
+            
+            console.log('📊 Available ACs from API:', result.acs.map(a => a.ac_name).join(', '));
+            
+            // Calculate starting AC number for this page
+            const acNoStart = (pageNum - 127) * 30 + 1;
+            
+            // Render all ACs dynamically (max 30 rows per page)
+            const maxRows = 30;
+            const acsToRender = result.acs.slice(0, maxRows);
+            
+            acsToRender.forEach((acData, index) => {
+                // Create a new row
+                const row = document.createElement('tr');
+                
+                // AC.No
+                const acNoCell = document.createElement('td');
+                acNoCell.textContent = (acNoStart + index).toString();
+                row.appendChild(acNoCell);
+                
+                // AC Name
+                const acNameCell = document.createElement('td');
+                acNameCell.textContent = acData.ac_name || '';
+                row.appendChild(acNameCell);
+                
+                // Incumbent MLA
+                const mlaCell = document.createElement('td');
+                mlaCell.textContent = acData.mla_name || '';
+                row.appendChild(mlaCell);
+                
+                // Party
+                const partyCell = document.createElement('td');
+                const partyName = acData.party || '';
+                partyCell.textContent = partyName;
+                // Add party class for styling
+                if (partyName) {
+                    const partyClassMap = {
+                        'AITC': 'pty-aitc',
+                        'BJP': 'pty-bjp',
+                        'CPI(M)': 'pty-cpim',
+                        'INC': 'pty-inc',
+                        'IND': 'pty-ind'
+                    };
+                    const partyClass = partyClassMap[partyName] || '';
+                    if (partyClass) {
+                        partyCell.className = partyClass;
+                    }
+                }
+                row.appendChild(partyCell);
+                
+                // Samples
+                const sampleCell = document.createElement('td');
+                sampleCell.textContent = Math.round(acData.samples || 0).toString();
+                row.appendChild(sampleCell);
+                
+                // Neutral
+                const neutralCell = document.createElement('td');
+                neutralCell.textContent = acData.ratings?.neutral || '0.00';
+                row.appendChild(neutralCell);
+                
+                // Totally satisfied
+                const totallySatisfiedCell = document.createElement('td');
+                totallySatisfiedCell.textContent = acData.ratings?.totally_satisfied || '0.00';
+                row.appendChild(totallySatisfiedCell);
+                
+                // Partially satisfied
+                const partiallySatisfiedCell = document.createElement('td');
+                partiallySatisfiedCell.textContent = acData.ratings?.partially_satisfied || '0.00';
+                row.appendChild(partiallySatisfiedCell);
+                
+                // Partially unsatisfied
+                const partiallyUnsatisfiedCell = document.createElement('td');
+                partiallyUnsatisfiedCell.textContent = acData.ratings?.partially_unsatisfied || '0.00';
+                row.appendChild(partiallyUnsatisfiedCell);
+                
+                // Totally unsatisfied
+                const totallyUnsatisfiedCell = document.createElement('td');
+                totallyUnsatisfiedCell.textContent = acData.ratings?.totally_unsatisfied || '0.00';
+                row.appendChild(totallyUnsatisfiedCell);
+                
+                // Append row to tbody
+                tbody.appendChild(row);
+            });
+            
+            console.log(`✅ Page ${pageNum} data rendered successfully. Added ${acsToRender.length} AC rows.`);
+        }
+
+        async function loadPageData() {
+            try {
+                const pageNum = getPageNumber();
+                console.log(`🔄 Loading page ${pageNum} data...`);
+                
+                // Determine base URL
+                let baseUrl = 'http://localhost:4001';
+                if (window.location.protocol === 'file:') {
+                    baseUrl = 'http://localhost:4001';
+                } else if (window.location.hostname) {
+                    baseUrl = `${window.location.protocol}//${window.location.hostname}:${window.location.port || 4001}`;
+                }
+                
+                const url = `${baseUrl}/api/report/page/${pageNum}/data`;
+                console.log('📡 Fetching from:', url);
+                
+                const response = await fetch(url);
+                
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+                
+                const result = await response.json();
+                console.log('✅ Data received:', result);
+                
+                if (result.success && result.data) {
+                    // Check if data is in AC format
+                    if (result.data.acs && Array.isArray(result.data.acs)) {
+                        console.log('✅ AC-based format detected');
+                        renderACData(result.data);
+                    } else {
+                        console.error('❌ Wrong data format! Expected AC-based format (acs array)');
+                        console.error('❌ Received format:', Object.keys(result.data));
+                    }
+                } else {
+                    console.error('❌ Invalid response format:', result);
+                }
+            } catch (error) {
+                console.error('❌ Error loading page data:', error);
+            }
+        }
+
+        function initPage() {
+            if (document.readyState === 'loading') {
+                document.addEventListener('DOMContentLoaded', () => {
+                    setTimeout(loadPageData, 100);
+                });
+            } else {
+                setTimeout(loadPageData, 100);
+            }
+        }
+
+        initPage();
+    </script>
 </head>
 <body>
     <h1>MLA Rating : AC Level</h1>
@@ -37,8 +217,7 @@
             <col style="width: 22%"> <!-- Incumbent MLA wider -->
             <col style="width: 6%">  <!-- Party -->
             <col style="width: 6%">  <!-- Samples -->
-            <col style="width: 7%">  <!-- Overall Satisfied -->
-            <col style="width: 8%">  <!-- Overall Unsatisfied -->
+            <col style="width: 15%">  <!-- Neutral -->
             <col style="width: 7%">  <!-- Totally satisfied -->
             <col style="width: 7%">  <!-- Partially satisfied -->
             <col style="width: 8%">  <!-- Partially unsatisfied -->
@@ -51,8 +230,7 @@
                 <th class="head-basic">Incumbent MLA</th>
                 <th class="head-basic">Party</th>
                 <th class="head-basic">Samples</th>
-                <th class="head-os">Overall<br/>Satisfied</th>
-                <th class="head-ou">Overall<br/>Unsatisfied</th>
+                <th class="head-os">Neutral</th>
                 <th class="head-ts">Totally<br/>satisfied</th>
                 <th class="head-ps">Partially<br/>satisfied</th>
                 <th class="head-pu">Partially<br/>unsatisfied</th>
@@ -60,33 +238,7 @@
             </tr>
         </thead>
         <tbody>
-            <tr><td>271</td><td>Ketugram</td><td>Sekh Sahonawez</td><td class="pty-aitc">AITC</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
-            <tr><td>272</td><td>Mangalkot</td><td>Apurba Chowdhury (Achal)</td><td class="pty-aitc">AITC</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
-            <tr><td>273</td><td>Ausgram</td><td>Abhedananda Thander</td><td class="pty-aitc">AITC</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
-            <tr><td>274</td><td>Galsi</td><td>Nepal Ghorui</td><td class="pty-aitc">AITC</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
-            <tr><td>275</td><td>Pandabeswar</td><td>Narendranath Chakraborty</td><td class="pty-aitc">AITC</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
-            <tr><td>276</td><td>Durgapur Purba</td><td>Pradip Mazumdar</td><td class="pty-aitc">AITC</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
-            <tr><td>277</td><td>Durgapur Paschim</td><td>Lakshman Chandra Ghorui</td><td class="pty-bjp">BJP</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
-            <tr><td>278</td><td>Raniganj</td><td>Tapas Banerjee</td><td class="pty-aitc">AITC</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
-            <tr><td>279</td><td>Jamuria</td><td>Hareram Singh</td><td class="pty-aitc">AITC</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
-            <tr><td>280</td><td>Asansol Dakshin</td><td>Agnimitra Paul</td><td class="pty-bjp">BJP</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
-            <tr><td>281</td><td>Asansol Uttar</td><td>Ghatak Moloy</td><td class="pty-aitc">AITC</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
-            <tr><td>282</td><td>Kulti</td><td>Ajay Kumar Poddar</td><td class="pty-bjp">BJP</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
-            <tr><td>283</td><td>Barbani</td><td>Bidhan Upadhyay</td><td class="pty-aitc">AITC</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
-            <tr><td>284</td><td>Dubrajpur</td><td>Anup Kumar Saha</td><td class="pty-bjp">BJP</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
-            <tr><td>285</td><td>Suri</td><td>Bikash Roychoudhury</td><td class="pty-aitc">AITC</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
-            <tr><td>286</td><td>Bolpur</td><td>Sinha Chandranath</td><td class="pty-aitc">AITC</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
-            <tr><td>287</td><td>Nanoor</td><td>Bidhan Chandra Majhi</td><td class="pty-aitc">AITC</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
-            <tr><td>288</td><td>Labpur</td><td>Abhijit Sinha (Rana)</td><td class="pty-aitc">AITC</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
-            <tr><td>289</td><td>Sainthia</td><td>Nilabati Saha</td><td class="pty-aitc">AITC</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
-            <tr><td>290</td><td>Mayureswar</td><td>Abhijit Roy</td><td class="pty-aitc">AITC</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
-            <tr><td>291</td><td>Rampurhat</td><td>Asish Banerjee</td><td class="pty-aitc">AITC</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
-            <tr><td>292</td><td>Hansan</td><td>Dr. Asok Kumar Chattopadhyay</td><td class="pty-aitc">AITC</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
-            <tr><td>293</td><td>Nalhati</td><td>Rajendra Prasad Singh (Raju Singh)</td><td class="pty-aitc">AITC</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
-            <tr><td>294</td><td>Murarai</td><td>Dr. Mosarraf Hossain</td><td class="pty-aitc">AITC</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
-
-
-        
+            <!-- ACs will be loaded dynamically from database -->
         </tbody>
     </table>
     <div class="footer">136</div>

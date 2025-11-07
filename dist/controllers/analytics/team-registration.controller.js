@@ -6,8 +6,8 @@
  */
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.TeamRegistrationController = void 0;
-const async_handler_1 = require("../../utils/async-handler");
-const team_registration_dto_1 = require("../../dto/team-registration.dto");
+const async_handler_1 = require("@/utils/async-handler");
+const team_registration_dto_1 = require("@/dto/team-registration.dto");
 const class_validator_1 = require("class-validator");
 const class_transformer_1 = require("class-transformer");
 class TeamRegistrationController {

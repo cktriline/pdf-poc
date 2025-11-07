@@ -6,8 +6,8 @@
  */
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.PSCoveredRepository = void 0;
-const ps_covered_interfaces_1 = require("../interfaces/ps-covered.interfaces");
-const analytics_1 = require("../database/analytics");
+const ps_covered_interfaces_1 = require("@/interfaces/ps-covered.interfaces");
+const analytics_1 = require("@/database/analytics");
 const base_repository_1 = require("./base.repository");
 class PSCoveredRepository extends base_repository_1.BaseRepository {
     async getPSCoveredReport(filters) {

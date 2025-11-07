@@ -1,10 +1,10 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 const express_1 = require("express");
-const teleform_user_controller_1 = require("../controllers/teleform-user.controller");
-const auth_1 = require("../middleware/auth");
-const validation_1 = require("../middleware/validation");
-const teleform_user_dto_1 = require("../dto/teleform-user.dto");
+const teleform_user_controller_1 = require("@/controllers/teleform-user.controller");
+const auth_1 = require("@/middleware/auth");
+const validation_1 = require("@/middleware/validation");
+const teleform_user_dto_1 = require("@/dto/teleform-user.dto");
 const router = (0, express_1.Router)();
 const teleformUserController = new teleform_user_controller_1.TeleformUserController();
 /**
@@ -177,6 +177,16 @@ router.post('/', auth_1.requireAuthMiddleware, (0, validation_1.validateBody)(te
  *         schema:
  *           type: integer
  *         description: Filter by form ID
+ *       - in: query
+ *         name: fill_form
+ *         schema:
+ *           type: integer
+ *         description: Filter by fill_form status
+ *       - in: query
+ *         name: qc
+ *         schema:
+ *           type: integer
+ *         description: Filter by QC status
  *       - in: query
  *         name: supervisor_id
  *         schema:

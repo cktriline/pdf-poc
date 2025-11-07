@@ -5,7 +5,7 @@
  */
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.QCTeamRegistrationService = void 0;
-const qc_team_registration_repository_1 = require("../../repositories/dataquality/qc-team-registration.repository");
+const qc_team_registration_repository_1 = require("@/repositories/dataquality/qc-team-registration.repository");
 const base_service_1 = require("../base.service");
 class QCTeamRegistrationService extends base_service_1.BaseService {
     qcTeamRegistrationRepository;

@@ -1,10 +1,10 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.dropdownController = exports.DropdownController = void 0;
-const dropdown_service_1 = require("../services/dropdown.service");
-const error_handler_1 = require("../utils/error-handler");
-const response_1 = require("../utils/response");
-const logger_1 = require("../utils/logger");
+const dropdown_service_1 = require("@/services/dropdown.service");
+const error_handler_1 = require("@/utils/error-handler");
+const response_1 = require("@/utils/response");
+const logger_1 = require("@/utils/logger");
 /**
  * Dropdown Controller
  * Handles HTTP requests for dropdown data
@@ -119,12 +119,19 @@ class DropdownController {
      * @swagger
      * /api/dropdown/polling-stations:
      *   get:
-     *     summary: Get all polling stations
-     *     description: Retrieve all polling stations without any filtering
+     *     summary: Get polling stations
+     *     description: Retrieve polling stations, optionally filtered by AC code
      *     tags:
      *       - Dropdown APIs
      *     security:
      *       - bearerAuth: []
+     *     parameters:
+     *       - in: query
+     *         name: ac_code
+     *         schema:
+     *           type: integer
+     *           minimum: 1
+     *         description: "Assembly Constituency code to filter polling stations"
      *     responses:
      *       200:
      *         description: Polling stations retrieved successfully
@@ -145,22 +152,30 @@ class DropdownController {
      *                     "2": "Community Center"
      *                     "3": "Municipal Office"
      *                     "4": "Primary Health Center"
+     *       400:
+     *         description: Bad request - Invalid ac_code parameter
      *       500:
      *         description: Internal server error
      */
     getPollingStations = (0, error_handler_1.asyncHandler)(async (req, res) => {
         const userId = req.user?.id || 'unknown';
+        const acCode = req.query.ac_code ? Number(req.query.ac_code) : undefined;
+        // Validate ac_code if provided
+        if (acCode !== undefined && (isNaN(acCode) || acCode < 1)) {
+            return response_1.ResponseHelper.badRequest(res, 'Invalid ac_code parameter. Must be a positive integer.');
+        }
         try {
-            logger_1.logger.info('DropdownController: Getting all polling stations', { userId });
-            const result = await this.service.getPollingStations();
-            logger_1.logger.info('DropdownController: Successfully retrieved all polling stations', {
+            logger_1.logger.info('DropdownController: Getting polling stations', { userId, acCode });
+            const result = await this.service.getPollingStations(acCode);
+            logger_1.logger.info('DropdownController: Successfully retrieved polling stations', {
                 userId,
+                acCode,
                 count: Object.keys(result.data).length
             });
             res.json(result);
         }
         catch (error) {
-            logger_1.logger.error('DropdownController: Error getting polling stations', { error, userId });
+            logger_1.logger.error('DropdownController: Error getting polling stations', { error, userId, acCode });
             response_1.ResponseHelper.internalError(res, 'Failed to retrieve polling stations');
         }
     });

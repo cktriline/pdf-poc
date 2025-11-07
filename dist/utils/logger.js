@@ -1,7 +1,7 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.logger = void 0;
-const environment_1 = require("../config/environment");
+const environment_1 = require("@/config/environment");
 /**
  * Log levels enum
  */

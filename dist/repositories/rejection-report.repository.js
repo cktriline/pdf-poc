@@ -1,8 +1,8 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.RejectionReportRepository = void 0;
-const analytics_1 = require("../database/analytics");
-const rejection_report_interfaces_1 = require("../interfaces/rejection-report.interfaces");
+const analytics_1 = require("@/database/analytics");
+const rejection_report_interfaces_1 = require("@/interfaces/rejection-report.interfaces");
 /**
  * Rejection Report Repository
  * Handles database operations for rejection report data
@@ -44,11 +44,14 @@ class RejectionReportRepository {
         ac.district_name,
         ac.pc_name,
         ps.polling_station_name as ps_name,
-        a.agency_name
+        a.agency_name,
+        -- Audio data from instance table
+        inst.audio1
       FROM interview i
       LEFT JOIN master_ac ac ON i.ac_code = ac.ac_code
       LEFT JOIN master_polling_station ps ON i.ac_code = ps.ac_code AND i.ps_code = ps.polling_station_no
       LEFT JOIN agency a ON i.agency_id = a.id
+      LEFT JOIN instance inst ON i.server_id = inst.server_id
       WHERE i.status = ?
     `;
         const queryParams = [rejection_report_interfaces_1.REJECTION_STATUS.REJECT];
@@ -177,6 +180,8 @@ class RejectionReportRepository {
     }
     /**
      * Apply level-based filters to the query
+     * Note: Level filters are optional - if report_level is specified but no specific
+     * ac_code or interviewer_id is provided, all data at that level will be shown
      */
     applyLevelFilters(filters, whereConditions, queryParams) {
         if (!filters.report_level || filters.report_level === '0') {
@@ -185,22 +190,31 @@ class RejectionReportRepository {
         }
         switch (filters.report_level) {
             case 'ac':
+                // If ac_code is provided, filter by specific AC
+                // If not provided, show all ACs (no additional filter applied)
                 if (filters.ac_code) {
                     whereConditions.push('i.ac_code = ?');
                     queryParams.push(filters.ac_code);
                 }
+                // No ac_code means show all ACs - no filter applied
                 break;
             case 'polingstation':
+                // If ac_code is provided, filter by specific AC for polling station level
+                // If not provided, show all polling stations across all ACs
                 if (filters.ac_code) {
                     whereConditions.push('i.ac_code = ?');
                     queryParams.push(filters.ac_code);
                 }
+                // No ac_code means show all polling stations - no filter applied
                 break;
             case 'interviewer':
+                // If interviewer_id is provided, filter by specific interviewer
+                // If not provided, show all interviewers
                 if (filters.interviewer_id) {
                     whereConditions.push('i.interviewer_id = ?');
                     queryParams.push(filters.interviewer_id);
                 }
+                // No interviewer_id means show all interviewers - no filter applied
                 break;
         }
     }
@@ -284,7 +298,9 @@ class RejectionReportRepository {
             // Availability flags
             audio_available: !!row.audio_qc_id,
             gps_available: row.status_reason_reject !== undefined &&
-                [rejection_report_interfaces_1.REJECTION_REASONS.GPS, rejection_report_interfaces_1.REJECTION_REASONS.GPS_BULK, rejection_report_interfaces_1.REJECTION_REASONS.OUT_OF_RANGE_POLING_STATION].includes(row.status_reason_reject)
+                [rejection_report_interfaces_1.REJECTION_REASONS.GPS, rejection_report_interfaces_1.REJECTION_REASONS.GPS_BULK, rejection_report_interfaces_1.REJECTION_REASONS.OUT_OF_RANGE_POLING_STATION].includes(row.status_reason_reject),
+            // Audio data
+            audio1: row.audio1
         };
     }
     /**
@@ -331,19 +347,25 @@ class RejectionReportRepository {
     getLevelFilterInfo(filters) {
         const levelType = filters.report_level || 'all';
         let levelId;
+        let description;
         switch (levelType) {
             case 'ac':
                 levelId = filters.ac_code;
+                description = filters.ac_code ? `AC Level (AC Code: ${filters.ac_code})` : 'AC Level (All ACs)';
                 break;
             case 'interviewer':
                 levelId = filters.interviewer_id;
+                description = filters.interviewer_id ? `Interviewer Level (ID: ${filters.interviewer_id})` : 'Interviewer Level (All Interviewers)';
                 break;
             case 'polingstation':
                 levelId = filters.ac_code;
+                description = filters.ac_code ? `Polling Station Level (AC Code: ${filters.ac_code})` : 'Polling Station Level (All Polling Stations)';
                 break;
+            default:
+                description = 'All Levels';
         }
         return {
-            type: `${levelType.charAt(0).toUpperCase() + levelType.slice(1)} Level`,
+            type: description,
             level_id: levelId,
             total_rejections: 0 // This would be calculated from the actual results
         };

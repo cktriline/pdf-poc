@@ -6,9 +6,9 @@
  */
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.FindingsRepository = void 0;
-const analytics_1 = require("../../database/analytics");
-const logger_1 = require("../../utils/logger");
-const findings_interfaces_1 = require("../../interfaces/fd/findings.interfaces");
+const analytics_1 = require("@/database/analytics");
+const logger_1 = require("@/utils/logger");
+const findings_interfaces_1 = require("@/interfaces/fd/findings.interfaces");
 class FindingsRepository {
     /**
      * Get chart data for specific question and chart

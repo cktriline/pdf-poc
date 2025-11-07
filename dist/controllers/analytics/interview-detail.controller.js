@@ -5,10 +5,10 @@
  */
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.InterviewDetailController = void 0;
-const service_container_1 = require("../../container/service-container");
-const response_1 = require("../../utils/response");
-const async_handler_1 = require("../../utils/async-handler");
-const interview_detail_dto_1 = require("../../dto/interview-detail.dto");
+const service_container_1 = require("@/container/service-container");
+const response_1 = require("@/utils/response");
+const async_handler_1 = require("@/utils/async-handler");
+const interview_detail_dto_1 = require("@/dto/interview-detail.dto");
 const class_validator_1 = require("class-validator");
 const class_transformer_1 = require("class-transformer");
 class InterviewDetailController {

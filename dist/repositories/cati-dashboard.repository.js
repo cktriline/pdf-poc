@@ -1,8 +1,8 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.CatiDashboardRepository = void 0;
-const cati_1 = require("../database/cati");
-const logger_1 = require("../utils/logger");
+const cati_1 = require("@/database/cati");
+const logger_1 = require("@/utils/logger");
 class CatiDashboardRepository {
     TABLE_NAME = 'cati_survey_calling_interview';
     CALL_REPORTS_TABLE = 'call_reports';
@@ -24,7 +24,7 @@ class CatiDashboardRepository {
                 conditions.push('ac_code = ?');
                 params.push(acCode);
             }
-            // Date filtering
+            // Date filtering - only apply if date filters are provided
             if (date) {
                 conditions.push('DATE(FROM_UNIXTIME(updated_at)) = ?');
                 params.push(date);
@@ -41,10 +41,7 @@ class CatiDashboardRepository {
                 conditions.push('DATE(FROM_UNIXTIME(updated_at)) <= ?');
                 params.push(endDate);
             }
-            else {
-                // Default to today if no date filter provided
-                conditions.push('DATE(FROM_UNIXTIME(updated_at)) = CURDATE()');
-            }
+            // No default date filter - show all data if no date filter provided
             const whereClause = conditions.length > 0 ? `WHERE ${conditions.join(' AND ')}` : '';
             // Main query for cati_survey_calling_interview metrics
             const mainQuery = `
@@ -57,13 +54,20 @@ class CatiDashboardRepository {
           SUM(CASE WHEN call_ring_status = 2 THEN 1 ELSE 0 END) as respondent_did_not_pick,
           SUM(CASE WHEN call_ring_status = 1 THEN 1 ELSE 0 END) as respondent_picked_call,
           SUM(CASE WHEN q_call_status = 5 THEN 1 ELSE 0 END) as picked_and_refused,
-          SUM(CASE WHEN status > 1 THEN 1 ELSE 0 END) as total_number_exhausted
+          SUM(CASE WHEN status > 1 THEN 1 ELSE 0 END) as total_number_exhausted,
+          SUM(CASE WHEN call_not_ring = 1 THEN 1 ELSE 0 END) as switched_off,
+          SUM(CASE WHEN call_ring_status = 1 THEN 1 ELSE 0 END) as picked_up,
+          SUM(CASE WHEN status = 2 THEN 1 ELSE 0 END) as completed_interview,
+          SUM(CASE WHEN call_received = 1 AND final_submit = 0 THEN 1 ELSE 0 END) as incomplete_interview,
+          SUM(CASE WHEN status = 2 AND q_call_status = 1 AND consent = 1 AND resp_registered_voter = 1 THEN 1 ELSE 0 END) as successful_interview,
+          SUM(CASE WHEN call_ring_status = 1 AND q_call_status = 0 THEN 1 ELSE 0 END) as ringing_no_response,
+          SUM(CASE WHEN call_not_ring = 2 THEN 1 ELSE 0 END) as number_not_reachable
         FROM ${this.TABLE_NAME}
         ${whereClause}
       `;
             const mainResult = await (0, cati_1.executeCatiQueryOne)(mainQuery, params);
             // Build date condition for call_reports queries
-            let callReportsDateCondition = 'DATE(created_at) = CURDATE()'; // Default to today
+            let callReportsDateCondition = '1=1'; // Show all data by default
             const callReportsParams = [];
             if (date) {
                 callReportsDateCondition = 'DATE(created_at) = ?';
@@ -105,6 +109,14 @@ class CatiDashboardRepository {
           AND ${callReportsDateCondition}
       `;
             const pickedContinueResult = await (0, cati_1.executeCatiQueryOne)(pickedContinueQuery, callReportsParams);
+            // Get rejected (talk_duration < 180 from call_reports)
+            const rejectedQuery = `
+        SELECT COUNT(id) as rejected
+        FROM ${this.CALL_REPORTS_TABLE}
+        WHERE talk_duration < 180 
+          AND ${callReportsDateCondition}
+      `;
+            const rejectedResult = await (0, cati_1.executeCatiQueryOne)(rejectedQuery, callReportsParams);
             const metrics = {
                 total_callers: parseInt(mainResult?.total_callers) || 0,
                 days_till_now: parseInt(mainResult?.days_till_now) || 0,
@@ -117,7 +129,15 @@ class CatiDashboardRepository {
                 respondent_picked_call: parseInt(mainResult?.respondent_picked_call) || 0,
                 picked_and_refused: parseInt(mainResult?.picked_and_refused) || 0,
                 total_number_exhausted: parseInt(mainResult?.total_number_exhausted) || 0,
-                picked_and_call_continue: pickedContinueResult?.picked_and_call_continue || 0
+                picked_and_call_continue: pickedContinueResult?.picked_and_call_continue || 0,
+                switched_off: parseInt(mainResult?.switched_off) || 0,
+                picked_up: parseInt(mainResult?.picked_up) || 0,
+                completed_interview: parseInt(mainResult?.completed_interview) || 0,
+                incomplete_interview: parseInt(mainResult?.incomplete_interview) || 0,
+                successful_interview: parseInt(mainResult?.successful_interview) || 0,
+                ringing_no_response: parseInt(mainResult?.ringing_no_response) || 0,
+                rejected: rejectedResult?.rejected || 0,
+                number_not_reachable: parseInt(mainResult?.number_not_reachable) || 0
             };
             logger_1.logger.debug('Today\'s dashboard metrics calculated successfully', {
                 total_callers: metrics.total_callers,

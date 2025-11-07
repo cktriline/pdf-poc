@@ -5,8 +5,8 @@
  */
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.InterviewMastersService = void 0;
-const logger_1 = require("../utils/logger");
-const interview_masters_repository_1 = require("../repositories/interview-masters.repository");
+const logger_1 = require("@/utils/logger");
+const interview_masters_repository_1 = require("@/repositories/interview-masters.repository");
 class InterviewMastersService {
     interviewMastersRepository;
     constructor() {
@@ -24,7 +24,8 @@ class InterviewMastersService {
                 limit: Math.min(100, Math.max(1, query.limit || 20)),
                 search: query.search?.trim() || undefined,
                 is_active: query.is_active,
-                login_id: query.login_id?.trim() || undefined
+                login_id: query.login_id?.trim() || undefined,
+                fullname: query.fullname?.trim() || undefined
             };
             const result = await this.interviewMastersRepository.getInterviewMasters(sanitizedQuery);
             logger_1.logger.info('InterviewMastersService.getInterviewMasters: Success', {
@@ -265,14 +266,15 @@ class InterviewMastersService {
     /**
      * Get interview assigned list with AC assignments filtered by agency or user ID
      */
-    async getInterviewAssignedList(agencyId, userId, isPpmUser) {
+    async getInterviewAssignedList(agencyId, userId, isPpmUser, searchParams) {
         try {
-            logger_1.logger.info('InterviewMastersService.getInterviewAssignedList: Starting', { agencyId, userId, isPpmUser });
-            const result = await this.interviewMastersRepository.getInterviewAssignedList(agencyId, userId, isPpmUser);
+            logger_1.logger.info('InterviewMastersService.getInterviewAssignedList: Starting', { agencyId, userId, isPpmUser, searchParams });
+            const result = await this.interviewMastersRepository.getInterviewAssignedList(agencyId, userId, isPpmUser, searchParams);
             logger_1.logger.info('InterviewMastersService.getInterviewAssignedList: Success', {
                 agencyId,
                 userId,
                 isPpmUser,
+                searchParams,
                 total_users_with_assignments: result.total
             });
             return result;
@@ -282,6 +284,7 @@ class InterviewMastersService {
                 agencyId,
                 userId,
                 isPpmUser,
+                searchParams,
                 error: error instanceof Error ? error.message : error
             });
             throw error;

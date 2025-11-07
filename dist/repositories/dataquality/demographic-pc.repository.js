@@ -1,7 +1,7 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.DemographicPCRepository = void 0;
-const analytics_1 = require("../../database/analytics");
+const analytics_1 = require("@/database/analytics");
 class DemographicPCRepository {
     // Get all PCs for analysis from master_pc table
     async getAllPCs() {

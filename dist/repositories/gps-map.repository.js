@@ -5,7 +5,7 @@
  */
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.GPSMapRepository = void 0;
-const analytics_1 = require("../database/analytics");
+const analytics_1 = require("@/database/analytics");
 class GPSMapRepository {
     async getGPSMapData(searchParams) {
         const { server_id, agency_id, over_achievement, ac_code, status, status_reason_reject, photo_ps, photo_selfie, interviewer_id, user_id, ps_code, interview_date, server_date, collect_device_id, device_id, page = 1, limit = 2000 } = searchParams;

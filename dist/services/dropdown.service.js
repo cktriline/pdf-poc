@@ -1,8 +1,8 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.DropdownService = void 0;
-const dropdown_repository_1 = require("../repositories/dropdown.repository");
-const logger_1 = require("../utils/logger");
+const dropdown_repository_1 = require("@/repositories/dropdown.repository");
+const logger_1 = require("@/utils/logger");
 /**
  * Dropdown Service
  * Business logic for dropdown operations
@@ -47,19 +47,20 @@ class DropdownService {
         }
     }
     /**
-     * Get all polling stations
+     * Get polling stations (filtered by ac_code if provided)
      */
-    async getPollingStations() {
+    async getPollingStations(acCode) {
         try {
-            logger_1.logger.info('DropdownService: Getting all polling stations');
-            const result = await this.repository.getPollingStations();
-            logger_1.logger.info('DropdownService: Successfully retrieved all polling stations', {
+            logger_1.logger.info('DropdownService: Getting polling stations', { acCode });
+            const result = await this.repository.getPollingStations(acCode);
+            logger_1.logger.info('DropdownService: Successfully retrieved polling stations', {
+                acCode,
                 count: Object.keys(result.data).length
             });
             return result;
         }
         catch (error) {
-            logger_1.logger.error('DropdownService: Error getting polling stations', { error });
+            logger_1.logger.error('DropdownService: Error getting polling stations', { error, acCode });
             throw error;
         }
     }

@@ -1,12 +1,12 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.demographicsCasteController = exports.DemographicsCasteController = void 0;
-const demographics_caste_service_1 = require("../../services/fd/demographics-caste.service");
-const error_handler_1 = require("../../utils/error-handler");
+const demographics_caste_service_1 = require("@/services/fd/demographics-caste.service");
+const error_handler_1 = require("@/utils/error-handler");
 const class_transformer_1 = require("class-transformer");
 const class_validator_1 = require("class-validator");
-const demographics_caste_dto_1 = require("../../dto/fd/demographics-caste.dto");
-const response_1 = require("../../utils/response");
+const demographics_caste_dto_1 = require("@/dto/fd/demographics-caste.dto");
+const response_1 = require("@/utils/response");
 /**
  * Demographics Caste Controller
  * Handles HTTP requests for caste-wise demographic analysis

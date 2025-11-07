@@ -1,9 +1,9 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.getBroadcastLog = exports.getBroadcastLogDetail = exports.getSupervisorList = exports.getInterviewersList = exports.getQualityReportStatusList = exports.getReportLevel = exports.getReportDays = exports.getQuestionTypeSetting = exports.getProjectThemeSetting = exports.getSurveyDatesSetting = exports.getSampleSizeSetting = void 0;
-const response_1 = require("../../utils/response");
-const logger_1 = require("../../utils/logger");
-const settings_service_1 = require("../../services/settings.service");
+const response_1 = require("@/utils/response");
+const logger_1 = require("@/utils/logger");
+const settings_service_1 = require("@/services/settings.service");
 /**
  * Settings Controller
  * PRIMARY USED IN PMT DASHBOARD - Settings, configuration, and utility endpoints

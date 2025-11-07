@@ -2,6 +2,7 @@ import 'reflect-metadata';
 import express from 'express';
 import cors from 'cors';
 import swaggerUi from 'swagger-ui-express';
+import path from 'path';
 import { ApolloServer } from '@apollo/server';
 import { expressMiddleware } from '@apollo/server/express4';
 import { ApolloServerPluginDrainHttpServer } from '@apollo/server/plugin/drainHttpServer';
@@ -44,6 +45,7 @@ import qcAssignAcRoutes from '@/routes/qc-assign-ac.routes';
 import acDetailsRoutes from '@/routes/ac-details.routes';
 import instanceRoutes from '@/routes/instance.routes';
 import qcUserWiseDataRoutes from '@/routes/qc-user-wise-data.routes';
+import reportPageDataRoutes from '@/routes/wbpdf/report-page-data.routes';
 
 /**
  * Create Express app
@@ -100,6 +102,10 @@ const startServer = async (): Promise<void> => {
     app.use(cors(corsConfig));
     app.use(express.json({ limit: '10mb' }));
     app.use(express.urlencoded({ extended: true, limit: '10mb' }));
+    
+    // Serve report HTML pages statically
+    const reportPagesPath = path.join(process.cwd(), 'report_html_pages');
+    app.use('/report-pages', express.static(reportPagesPath));
 
     // Custom JSON parsing error handler
     app.use((error: any, req: any, res: any, next: any) => {
@@ -149,6 +155,7 @@ const startServer = async (): Promise<void> => {
     app.use('/api/capi', acDetailsRoutes); // AC Details - AC list with QC statistics
     app.use('/api/capi', instanceRoutes); // Instance - Survey Instance Data Management
     app.use('/api/capi', qcUserWiseDataRoutes); // QC User Wise Data - QC Performance Metrics
+    app.use('/api/report', reportPageDataRoutes); // PDF Report Pages - Dynamic data for HTML pages
     app.use('/api/debug', debugRoutes); // Debug routes for testing
     app.use('/', systemRoutes);
 

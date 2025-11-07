@@ -2,8 +2,8 @@
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.TeleformUserService = void 0;
 const base_service_1 = require("./base.service");
-const teleform_user_repository_1 = require("../repositories/teleform-user.repository");
-const errors_1 = require("../utils/errors");
+const teleform_user_repository_1 = require("@/repositories/teleform-user.repository");
+const errors_1 = require("@/utils/errors");
 class TeleformUserService extends base_service_1.BaseService {
     teleformUserRepository;
     constructor() {

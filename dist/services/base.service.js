@@ -5,7 +5,7 @@
  */
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.BaseService = void 0;
-const logger_1 = require("../utils/logger");
+const logger_1 = require("@/utils/logger");
 class BaseService {
     logError(method, error, context) {
         logger_1.logger.error(`Service Error in ${method}:`, {

@@ -5,9 +5,9 @@
  */
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.getACWisePendingData = void 0;
-const ac_wise_pending_data_service_1 = require("../../services/dataquality/ac-wise-pending-data.service");
-const logger_1 = require("../../utils/logger");
-const response_1 = require("../../utils/response");
+const ac_wise_pending_data_service_1 = require("@/services/dataquality/ac-wise-pending-data.service");
+const logger_1 = require("@/utils/logger");
+const response_1 = require("@/utils/response");
 /**
  * @swagger
  * /api/ac-wise-pending-data:

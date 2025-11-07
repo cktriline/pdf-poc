@@ -1,10 +1,10 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 const express_1 = require("express");
-const click_to_call_controller_1 = require("../controllers/click-to-call.controller");
-const auth_1 = require("../middleware/auth");
-const validation_1 = require("../middleware/validation");
-const click_to_call_dto_1 = require("../dto/click-to-call.dto");
+const click_to_call_controller_1 = require("@/controllers/click-to-call.controller");
+const auth_1 = require("@/middleware/auth");
+const validation_1 = require("@/middleware/validation");
+const click_to_call_dto_1 = require("@/dto/click-to-call.dto");
 const router = (0, express_1.Router)();
 const clickToCallController = new click_to_call_controller_1.ClickToCallController();
 /**

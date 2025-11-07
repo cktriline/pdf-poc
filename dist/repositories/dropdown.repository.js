@@ -1,7 +1,7 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.DropdownRepository = void 0;
-const analytics_1 = require("../database/analytics");
+const analytics_1 = require("@/database/analytics");
 /**
  * Dropdown Repository
  * Handles database operations for dropdown data
@@ -68,16 +68,23 @@ class DropdownRepository {
         }
     }
     /**
-     * Get all polling stations
+     * Get polling stations (filtered by ac_code if provided)
      */
-    async getPollingStations() {
+    async getPollingStations(acCode) {
         try {
-            const query = `
+            let query = `
         SELECT DISTINCT polling_station_no, polling_station_name
         FROM master_polling_station
-        ORDER BY polling_station_no ASC
+        WHERE 1=1
       `;
-            const results = await (0, analytics_1.executeAnalyticsQuery)(query, []);
+            const params = [];
+            // Filter by ac_code if provided
+            if (acCode !== undefined && acCode !== null) {
+                query += ` AND ac_code = ?`;
+                params.push(acCode);
+            }
+            query += ` ORDER BY polling_station_no ASC`;
+            const results = await (0, analytics_1.executeAnalyticsQuery)(query, params);
             // Transform to key-value object
             const data = {};
             results.forEach(row => {

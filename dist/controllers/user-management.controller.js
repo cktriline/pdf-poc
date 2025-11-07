@@ -5,10 +5,10 @@
  */
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.deleteUser = exports.updateUser = exports.createUser = exports.getUserByUniqueId = exports.getUserById = exports.getAllUsers = exports.userManagementController = exports.UserManagementController = void 0;
-const response_1 = require("../utils/response");
-const messages_1 = require("../constants/messages");
-const service_container_1 = require("../container/service-container");
-const service_container_2 = require("../container/service-container");
+const response_1 = require("@/utils/response");
+const messages_1 = require("@/constants/messages");
+const service_container_1 = require("@/container/service-container");
+const service_container_2 = require("@/container/service-container");
 /**
  * User Management Controller with proper enterprise architecture
  */

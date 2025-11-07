@@ -1,13 +1,13 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.gpsMapController = exports.GpsMapController = void 0;
-const gps_map_service_1 = require("../../services/dataquality/gps-map.service");
-const error_handler_1 = require("../../utils/error-handler");
+const gps_map_service_1 = require("@/services/dataquality/gps-map.service");
+const error_handler_1 = require("@/utils/error-handler");
 const class_transformer_1 = require("class-transformer");
 const class_validator_1 = require("class-validator");
 const gps_map_dto_1 = require("../../dto/dataquality/gps-map.dto");
-const response_1 = require("../../utils/response");
-const logger_1 = require("../../utils/logger");
+const response_1 = require("@/utils/response");
+const logger_1 = require("@/utils/logger");
 /**
  * GPS Map Controller
  * Handles HTTP requests for GPS mapping functionality

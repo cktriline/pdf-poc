@@ -1,10 +1,10 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.getQCTeamRegistrationById = exports.updateQCTeamRegistration = exports.createQCTeamRegistration = exports.getQCTeamRegistration = void 0;
-const response_1 = require("../../utils/response");
-const logger_1 = require("../../utils/logger");
-const qc_team_registration_service_1 = require("../../services/dataquality/qc-team-registration.service");
-const qc_team_registration_dto_1 = require("../../dto/dataquality/qc-team-registration.dto");
+const response_1 = require("@/utils/response");
+const logger_1 = require("@/utils/logger");
+const qc_team_registration_service_1 = require("@/services/dataquality/qc-team-registration.service");
+const qc_team_registration_dto_1 = require("@/dto/dataquality/qc-team-registration.dto");
 const class_validator_1 = require("class-validator");
 /**
  * QC Team Registration Controller

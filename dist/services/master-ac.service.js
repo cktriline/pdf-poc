@@ -5,8 +5,8 @@
  */
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.MasterACService = void 0;
-const master_ac_repository_1 = require("../repositories/master-ac.repository");
-const logger_1 = require("../utils/logger");
+const master_ac_repository_1 = require("@/repositories/master-ac.repository");
+const logger_1 = require("@/utils/logger");
 class MasterACService {
     masterACRepository;
     constructor() {

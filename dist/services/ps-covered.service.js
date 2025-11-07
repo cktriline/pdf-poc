@@ -6,7 +6,7 @@
  */
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.PSCoveredService = void 0;
-const ps_covered_repository_1 = require("../repositories/ps-covered.repository");
+const ps_covered_repository_1 = require("@/repositories/ps-covered.repository");
 const base_service_1 = require("./base.service");
 class PSCoveredService extends base_service_1.BaseService {
     psCoveredRepository;

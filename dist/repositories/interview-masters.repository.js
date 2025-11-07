@@ -7,14 +7,14 @@
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.InterviewMastersRepository = void 0;
 const base_repository_1 = require("./base.repository");
-const analytics_1 = require("../database/analytics");
+const analytics_1 = require("@/database/analytics");
 class InterviewMastersRepository extends base_repository_1.BaseRepository {
     /**
      * Get all interview masters with pagination and filters
      */
     async getInterviewMasters(query) {
         try {
-            const { page = 1, limit = 20, search, is_active, login_id } = query;
+            const { page = 1, limit = 20, search, is_active, login_id, fullname } = query;
             const offset = (page - 1) * limit;
             // Build WHERE conditions
             const whereConditions = [];
@@ -31,6 +31,10 @@ class InterviewMastersRepository extends base_repository_1.BaseRepository {
             if (login_id) {
                 whereConditions.push('login_id = ?');
                 params.push(login_id);
+            }
+            if (fullname) {
+                whereConditions.push('fullname LIKE ?');
+                params.push(`%${fullname}%`);
             }
             const whereClause = this.buildWhereClause(whereConditions, []);
             // Get all users first (without pagination to get accurate count)
@@ -489,7 +493,7 @@ class InterviewMastersRepository extends base_repository_1.BaseRepository {
     /**
      * Get interview assigned list with AC assignments filtered by agency or user ID
      */
-    async getInterviewAssignedList(agencyId, userId, isPpmUser) {
+    async getInterviewAssignedList(agencyId, userId, isPpmUser, searchParams) {
         try {
             this.logInfo('getInterviewAssignedList', 'Starting to fetch interview assigned list', { agencyId, userId, isPpmUser });
             // Get all active interviewers from main database
@@ -617,7 +621,7 @@ class InterviewMastersRepository extends base_repository_1.BaseRepository {
                 }
             }
             // Build the response data - only include users with assigned ACs
-            const data = users
+            let data = users
                 .map(user => {
                 const baseItem = {
                     user_id: user.id,
@@ -640,6 +644,24 @@ class InterviewMastersRepository extends base_repository_1.BaseRepository {
                 return baseItem;
             })
                 .filter(user => user.assigned_ac.length > 0); // Only users with assigned ACs
+            // Apply search filters if provided
+            if (searchParams) {
+                data = data.filter(item => {
+                    // Filter by fullname
+                    if (searchParams.fullname && !item.fullname.toLowerCase().includes(searchParams.fullname.toLowerCase())) {
+                        return false;
+                    }
+                    // Filter by login_id
+                    if (searchParams.login_id && !item.login_id.toLowerCase().includes(searchParams.login_id.toLowerCase())) {
+                        return false;
+                    }
+                    // Filter by agency_name (only for PPM users)
+                    if (searchParams.agency_name && item.agency_name && !item.agency_name.toLowerCase().includes(searchParams.agency_name.toLowerCase())) {
+                        return false;
+                    }
+                    return true;
+                });
+            }
             const response = {
                 total: data.length,
                 data

@@ -7,8 +7,8 @@ Object.defineProperty(exports, "__esModule", { value: true });
 exports.AuthService = void 0;
 const base_service_1 = require("./base.service");
 const jwt_service_1 = require("./jwt.service");
-const user_repository_1 = require("../repositories/user.repository");
-const errors_1 = require("../utils/errors");
+const user_repository_1 = require("@/repositories/user.repository");
+const errors_1 = require("@/utils/errors");
 class AuthService extends base_service_1.BaseService {
     jwtService;
     userRepository;

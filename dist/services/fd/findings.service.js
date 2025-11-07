@@ -6,9 +6,9 @@
  */
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.FindingsService = void 0;
-const logger_1 = require("../../utils/logger");
-const findings_repository_1 = require("../../repositories/fd/findings.repository");
-const findings_interfaces_1 = require("../../interfaces/fd/findings.interfaces");
+const logger_1 = require("@/utils/logger");
+const findings_repository_1 = require("@/repositories/fd/findings.repository");
+const findings_interfaces_1 = require("@/interfaces/fd/findings.interfaces");
 class FindingsService {
     findingsRepository;
     constructor() {

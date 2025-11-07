@@ -5,8 +5,8 @@
  */
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.MasterPollingStationRepository = void 0;
-const analytics_1 = require("../database/analytics");
-const logger_1 = require("../utils/logger");
+const analytics_1 = require("@/database/analytics");
+const logger_1 = require("@/utils/logger");
 class MasterPollingStationRepository {
     async getMasterPollingStationList(searchParams) {
         const { id, ac_code, polling_station_no, polling_station_name, district_name, zone_name, pc_name, agency_id, page = 1, limit = 20 } = searchParams;

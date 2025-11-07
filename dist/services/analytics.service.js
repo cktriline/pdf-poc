@@ -5,7 +5,7 @@
  */
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.AnalyticsService = void 0;
-const analytics_repository_1 = require("../repositories/analytics.repository");
+const analytics_repository_1 = require("@/repositories/analytics.repository");
 const base_service_1 = require("./base.service");
 class AnalyticsService extends base_service_1.BaseService {
     analyticsRepository;

@@ -3,10 +3,10 @@ var __importDefault = (this && this.__importDefault) || function (mod) {
     return (mod && mod.__esModule) ? mod : { "default": mod };
 };
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.closeCatiConnection = exports.executeCatiTransaction = exports.executeCatiInsert = exports.executeCatiQueryOne = exports.executeCatiQuery = exports.testCatiConnection = exports.catiPool = void 0;
+exports.closeCatiConnection = exports.executeCatiTransaction = exports.executeCatiDelete = exports.executeCatiUpdate = exports.executeCatiInsert = exports.executeCatiQueryOne = exports.executeCatiQuery = exports.testCatiConnection = exports.catiPool = void 0;
 const promise_1 = __importDefault(require("mysql2/promise"));
-const environment_1 = require("../config/environment");
-const logger_1 = require("../utils/logger");
+const environment_1 = require("@/config/environment");
+const logger_1 = require("@/utils/logger");
 /**
  * CATI database connection pool configuration
  */
@@ -92,6 +92,39 @@ const executeCatiInsert = async (query, params = []) => {
     }
 };
 exports.executeCatiInsert = executeCatiInsert;
+/**
+ * Execute an update query and return affected rows
+ */
+const executeCatiUpdate = async (query, params = []) => {
+    try {
+        const [result] = await exports.catiPool.query(query, params);
+        return {
+            affectedRows: result.affectedRows,
+            changedRows: result.changedRows
+        };
+    }
+    catch (error) {
+        logger_1.logger.error('CATI update execution failed:', { query, params, error });
+        throw error;
+    }
+};
+exports.executeCatiUpdate = executeCatiUpdate;
+/**
+ * Execute a delete query and return affected rows
+ */
+const executeCatiDelete = async (query, params = []) => {
+    try {
+        const [result] = await exports.catiPool.query(query, params);
+        return {
+            affectedRows: result.affectedRows
+        };
+    }
+    catch (error) {
+        logger_1.logger.error('CATI delete execution failed:', { query, params, error });
+        throw error;
+    }
+};
+exports.executeCatiDelete = executeCatiDelete;
 /**
  * Execute a transaction
  */

@@ -1,8 +1,8 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.CatiAcProgressReportRepository = void 0;
-const cati_1 = require("../database/cati");
-const logger_1 = require("../utils/logger");
+const cati_1 = require("@/database/cati");
+const logger_1 = require("@/utils/logger");
 class CatiAcProgressReportRepository {
     CATI_TABLE = 'cati_survey_calling_interview';
     CALL_REPORTS_TABLE = 'call_reports';

@@ -5,9 +5,9 @@
  */
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.deleteRole = exports.updateRole = exports.createRole = exports.getRoleById = exports.getAllRoles = exports.roleManagementController = exports.RoleManagementController = void 0;
-const response_1 = require("../utils/response");
-const messages_1 = require("../constants/messages");
-const service_container_1 = require("../container/service-container");
+const response_1 = require("@/utils/response");
+const messages_1 = require("@/constants/messages");
+const service_container_1 = require("@/container/service-container");
 /**
  * Role Management Controller with proper enterprise architecture
  */

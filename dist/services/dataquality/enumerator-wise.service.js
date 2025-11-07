@@ -1,8 +1,8 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.EnumeratorWiseService = void 0;
-const enumerator_wise_repository_1 = require("../../repositories/dataquality/enumerator-wise.repository");
-const logger_1 = require("../../utils/logger");
+const enumerator_wise_repository_1 = require("@/repositories/dataquality/enumerator-wise.repository");
+const logger_1 = require("@/utils/logger");
 class EnumeratorWiseService {
     enumeratorWiseRepository;
     constructor() {

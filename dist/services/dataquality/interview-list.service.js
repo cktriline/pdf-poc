@@ -5,8 +5,8 @@
  */
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.InterviewListService = void 0;
-const interview_list_repository_1 = require("../../repositories/dataquality/interview-list.repository");
-const logger_1 = require("../../utils/logger");
+const interview_list_repository_1 = require("@/repositories/dataquality/interview-list.repository");
+const logger_1 = require("@/utils/logger");
 class InterviewListService {
     interviewListRepository;
     constructor() {

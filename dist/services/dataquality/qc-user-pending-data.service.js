@@ -5,8 +5,8 @@
  */
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.QCUserPendingDataService = void 0;
-const qc_user_pending_data_repository_1 = require("../../repositories/dataquality/qc-user-pending-data.repository");
-const logger_1 = require("../../utils/logger");
+const qc_user_pending_data_repository_1 = require("@/repositories/dataquality/qc-user-pending-data.repository");
+const logger_1 = require("@/utils/logger");
 class QCUserPendingDataService {
     qcUserPendingDataRepository;
     constructor() {

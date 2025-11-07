@@ -1,10 +1,10 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.TelecallerPerformanceController = void 0;
-const telecaller_performance_service_1 = require("../services/telecaller-performance.service");
-const response_1 = require("../utils/response");
-const messages_1 = require("../constants/messages");
-const logger_1 = require("../utils/logger");
+const telecaller_performance_service_1 = require("@/services/telecaller-performance.service");
+const response_1 = require("@/utils/response");
+const messages_1 = require("@/constants/messages");
+const logger_1 = require("@/utils/logger");
 class TelecallerPerformanceController {
     service;
     constructor() {

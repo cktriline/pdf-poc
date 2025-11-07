@@ -5,10 +5,10 @@
  */
 Object.defineProperty(exports, "__esModule", { value: true });
 const express_1 = require("express");
-const fieldwork_progress_controller_1 = require("../../controllers/fd/fieldwork-progress.controller");
-const fieldwork_progress_dto_1 = require("../../dto/fd/fieldwork-progress.dto");
-const auth_1 = require("../../middleware/auth");
-const validation_1 = require("../../middleware/validation");
+const fieldwork_progress_controller_1 = require("@/controllers/fd/fieldwork-progress.controller");
+const fieldwork_progress_dto_1 = require("@/dto/fd/fieldwork-progress.dto");
+const auth_1 = require("@/middleware/auth");
+const validation_1 = require("@/middleware/validation");
 const router = (0, express_1.Router)();
 const fieldworkProgressController = new fieldwork_progress_controller_1.FieldworkProgressController();
 /**

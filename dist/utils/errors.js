@@ -3,7 +3,7 @@ Object.defineProperty(exports, "__esModule", { value: true });
 exports.ExternalServiceError = exports.CacheConnectionError = exports.DatabaseConnectionError = exports.DatabaseError = exports.InvalidFileTypeError = exports.FileSizeExceededError = exports.FileUploadError = exports.FileNotFoundError = exports.FeatureAlreadyExistsError = exports.FeatureNotFoundError = exports.CannotDeleteRoleInUseError = exports.RoleAlreadyExistsError = exports.RoleNotFoundError = exports.CannotCreateHigherRoleError = exports.CannotDeleteSelfError = exports.InsufficientPermissionsError = exports.UserAlreadyExistsError = exports.UserNotFoundError = exports.InvalidTokenError = exports.TokenExpiredError = exports.InvalidCredentialsError = exports.AuthenticationError = exports.ServiceUnavailableError = exports.RateLimitError = exports.ConflictError = exports.NotFoundError = exports.ForbiddenError = exports.UnauthorizedError = exports.ValidationError = exports.AppError = void 0;
 exports.isOperationalError = isOperationalError;
 exports.toAppError = toAppError;
-const messages_1 = require("../constants/messages");
+const messages_1 = require("@/constants/messages");
 /**
  * Custom Error Classes
  *

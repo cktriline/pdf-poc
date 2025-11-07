@@ -5,8 +5,8 @@
  */
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.BaseRepository = void 0;
-const logger_1 = require("../utils/logger");
-const mysql_1 = require("../database/mysql");
+const logger_1 = require("@/utils/logger");
+const mysql_1 = require("@/database/mysql");
 class BaseRepository {
     logError(method, error, context) {
         logger_1.logger.error(`Repository Error in ${method}:`, {

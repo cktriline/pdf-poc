@@ -1,9 +1,9 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.CatiDashboardController = void 0;
-const cati_dashboard_service_1 = require("../services/cati-dashboard.service");
-const response_1 = require("../utils/response");
-const logger_1 = require("../utils/logger");
+const cati_dashboard_service_1 = require("@/services/cati-dashboard.service");
+const response_1 = require("@/utils/response");
+const logger_1 = require("@/utils/logger");
 class CatiDashboardController {
     service;
     constructor() {

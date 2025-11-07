@@ -34,8 +34,8 @@ var __importStar = (this && this.__importStar) || (function () {
 })();
 Object.defineProperty(exports, "__esModule", { value: true });
 const express_1 = require("express");
-const auth_1 = require("../middleware/auth");
-const userController = __importStar(require("../controllers/user-management.controller"));
+const auth_1 = require("@/middleware/auth");
+const userController = __importStar(require("@/controllers/user-management.controller"));
 /**
  * User Management Routes
  * Handles user CRUD operations and user management

@@ -1,8 +1,8 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.WebhookRepository = void 0;
-const cati_1 = require("../database/cati");
-const logger_1 = require("../utils/logger");
+const cati_1 = require("@/database/cati");
+const logger_1 = require("@/utils/logger");
 class WebhookRepository {
     TABLE_NAME = 'call_reports';
     /**

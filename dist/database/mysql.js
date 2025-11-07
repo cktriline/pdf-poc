@@ -5,8 +5,8 @@ var __importDefault = (this && this.__importDefault) || function (mod) {
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.closeMySQLConnection = exports.executeTransaction = exports.executeDelete = exports.executeUpdate = exports.executeInsert = exports.executeQueryOne = exports.executeQuery = exports.testMySQLConnection = exports.mysqlPool = void 0;
 const promise_1 = __importDefault(require("mysql2/promise"));
-const environment_1 = require("../config/environment");
-const logger_1 = require("../utils/logger");
+const environment_1 = require("@/config/environment");
+const logger_1 = require("@/utils/logger");
 /**
  * MySQL connection pool configuration
  */

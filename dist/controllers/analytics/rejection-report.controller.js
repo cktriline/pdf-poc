@@ -1,13 +1,13 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.rejectionReportController = exports.RejectionReportController = void 0;
-const rejection_report_service_1 = require("../../services/rejection-report.service");
-const error_handler_1 = require("../../utils/error-handler");
-const response_1 = require("../../utils/response");
-const rejection_report_dto_1 = require("../../dto/rejection-report.dto");
+const rejection_report_service_1 = require("@/services/rejection-report.service");
+const error_handler_1 = require("@/utils/error-handler");
+const response_1 = require("@/utils/response");
+const rejection_report_dto_1 = require("@/dto/rejection-report.dto");
 const class_transformer_1 = require("class-transformer");
 const class_validator_1 = require("class-validator");
-const agency_filter_service_1 = require("../../services/agency-filter.service");
+const agency_filter_service_1 = require("@/services/agency-filter.service");
 /**
  * Rejection Report Controller
  * Handles HTTP requests for rejection report data
@@ -228,6 +228,9 @@ class RejectionReportController {
      *                           audio_fail_reason:
      *                             type: string
      *                             nullable: true
+     *                           audio1:
+     *                             type: string
+     *                             example: "consent_1759985014456.mp3"
      *                           outcome_color:
      *                             type: string
      *                             example: "red"

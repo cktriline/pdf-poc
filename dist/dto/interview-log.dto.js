@@ -55,23 +55,23 @@ class InterviewLogQueryDto {
      */
     mobile_no;
     /**
-     * Audio QC status (0=NA, 1=Pending, 2=Completed)
+     * Audio QC status (0=NA, 1=Pending, 2=Completed) - supports multiple selection
      */
     audio_qc;
     /**
-     * Audio QC result (0=NA, 1=Pass, 2=Fail, 3=Pending)
+     * Audio QC result (0=NA, 1=Pass, 2=Fail, 3=Pending) - supports multiple selection
      */
     audio_qc_status;
     /**
-     * Audio QC fail reason (1-8)
+     * Audio QC fail reason (1-8) - supports multiple selection
      */
     audio1_status;
     /**
-     * Audio Re-QC status (0=NA, 1=Pass, 2=Fail, 3=Pending)
+     * Audio Re-QC status (0=NA, 1=Pass, 2=Fail, 3=Pending) - supports multiple selection
      */
     qc_recheck_status_audio;
     /**
-     * Interview status (0,10,20,30,40,50,60,70,80,90)
+     * Interview status (0,10,20,30,40,50,60,70,80,90) - supports multiple selection
      */
     status;
     /**
@@ -184,40 +184,121 @@ __decorate([
 ], InterviewLogQueryDto.prototype, "mobile_no", void 0);
 __decorate([
     (0, class_validator_1.IsOptional)(),
-    (0, class_transformer_1.Type)(() => Number),
-    (0, class_validator_1.IsInt)({ message: 'Audio QC must be an integer' }),
-    (0, class_validator_1.IsIn)([0, 1, 2], { message: 'Audio QC must be 0 (NA), 1 (Pending), or 2 (Completed)' }),
-    __metadata("design:type", Number)
+    (0, class_transformer_1.Transform)(({ value }) => {
+        if (!value)
+            return undefined;
+        if (typeof value === 'string') {
+            const values = value.split(',').map(v => parseInt(v.trim())).filter(v => !isNaN(v));
+            return values.length > 0 ? values : undefined;
+        }
+        if (Array.isArray(value)) {
+            const values = value.map(v => parseInt(v)).filter(v => !isNaN(v));
+            return values.length > 0 ? values : undefined;
+        }
+        const parsed = parseInt(value);
+        return !isNaN(parsed) ? [parsed] : undefined;
+    }),
+    (0, class_validator_1.IsArray)({ message: 'Audio QC must be an array of integers' }),
+    (0, class_validator_1.ArrayMinSize)(1, { message: 'Audio QC array must have at least one value' }),
+    (0, class_validator_1.ArrayMaxSize)(3, { message: 'Audio QC array cannot have more than 3 values' }),
+    (0, class_validator_1.IsInt)({ each: true, message: 'Each Audio QC value must be an integer' }),
+    (0, class_validator_1.IsIn)([0, 1, 2], { each: true, message: 'Each Audio QC value must be 0 (NA), 1 (Pending), or 2 (Completed)' }),
+    __metadata("design:type", Array)
 ], InterviewLogQueryDto.prototype, "audio_qc", void 0);
 __decorate([
     (0, class_validator_1.IsOptional)(),
-    (0, class_transformer_1.Type)(() => Number),
-    (0, class_validator_1.IsInt)({ message: 'Audio QC status must be an integer' }),
-    (0, class_validator_1.IsIn)([0, 1, 2, 3], { message: 'Audio QC status must be 0 (NA), 1 (Pass), 2 (Fail), or 3 (Pending)' }),
-    __metadata("design:type", Number)
+    (0, class_transformer_1.Transform)(({ value }) => {
+        if (!value)
+            return undefined;
+        if (typeof value === 'string') {
+            const values = value.split(',').map(v => parseInt(v.trim())).filter(v => !isNaN(v));
+            return values.length > 0 ? values : undefined;
+        }
+        if (Array.isArray(value)) {
+            const values = value.map(v => parseInt(v)).filter(v => !isNaN(v));
+            return values.length > 0 ? values : undefined;
+        }
+        const parsed = parseInt(value);
+        return !isNaN(parsed) ? [parsed] : undefined;
+    }),
+    (0, class_validator_1.IsArray)({ message: 'Audio QC status must be an array of integers' }),
+    (0, class_validator_1.ArrayMinSize)(1, { message: 'Audio QC status array must have at least one value' }),
+    (0, class_validator_1.ArrayMaxSize)(4, { message: 'Audio QC status array cannot have more than 4 values' }),
+    (0, class_validator_1.IsInt)({ each: true, message: 'Each Audio QC status value must be an integer' }),
+    (0, class_validator_1.IsIn)([0, 1, 2, 3], { each: true, message: 'Each Audio QC status value must be 0 (NA), 1 (Pass), 2 (Fail), or 3 (Pending)' }),
+    __metadata("design:type", Array)
 ], InterviewLogQueryDto.prototype, "audio_qc_status", void 0);
 __decorate([
     (0, class_validator_1.IsOptional)(),
-    (0, class_transformer_1.Type)(() => Number),
-    (0, class_validator_1.IsInt)({ message: 'Audio1 status must be an integer' }),
-    (0, class_validator_1.IsIn)([1, 2, 3, 4, 5, 6, 7, 8], { message: 'Audio1 status must be between 1 and 8' }),
-    __metadata("design:type", Number)
+    (0, class_transformer_1.Transform)(({ value }) => {
+        if (!value)
+            return undefined;
+        if (typeof value === 'string') {
+            const values = value.split(',').map(v => parseInt(v.trim())).filter(v => !isNaN(v));
+            return values.length > 0 ? values : undefined;
+        }
+        if (Array.isArray(value)) {
+            const values = value.map(v => parseInt(v)).filter(v => !isNaN(v));
+            return values.length > 0 ? values : undefined;
+        }
+        const parsed = parseInt(value);
+        return !isNaN(parsed) ? [parsed] : undefined;
+    }),
+    (0, class_validator_1.IsArray)({ message: 'Audio1 status must be an array of integers' }),
+    (0, class_validator_1.ArrayMinSize)(1, { message: 'Audio1 status array must have at least one value' }),
+    (0, class_validator_1.ArrayMaxSize)(8, { message: 'Audio1 status array cannot have more than 8 values' }),
+    (0, class_validator_1.IsInt)({ each: true, message: 'Each Audio1 status value must be an integer' }),
+    (0, class_validator_1.IsIn)([1, 2, 3, 4, 5, 6, 7, 8], { each: true, message: 'Each Audio1 status value must be between 1 and 8' }),
+    __metadata("design:type", Array)
 ], InterviewLogQueryDto.prototype, "audio1_status", void 0);
 __decorate([
     (0, class_validator_1.IsOptional)(),
-    (0, class_transformer_1.Type)(() => Number),
-    (0, class_validator_1.IsInt)({ message: 'QC recheck status audio must be an integer' }),
-    (0, class_validator_1.IsIn)([0, 1, 2, 3], { message: 'QC recheck status audio must be 0 (NA), 1 (Pass), 2 (Fail), or 3 (Pending)' }),
-    __metadata("design:type", Number)
+    (0, class_transformer_1.Transform)(({ value }) => {
+        if (!value)
+            return undefined;
+        if (typeof value === 'string') {
+            const values = value.split(',').map(v => parseInt(v.trim())).filter(v => !isNaN(v));
+            return values.length > 0 ? values : undefined;
+        }
+        if (Array.isArray(value)) {
+            const values = value.map(v => parseInt(v)).filter(v => !isNaN(v));
+            return values.length > 0 ? values : undefined;
+        }
+        const parsed = parseInt(value);
+        return !isNaN(parsed) ? [parsed] : undefined;
+    }),
+    (0, class_validator_1.IsArray)({ message: 'QC recheck status audio must be an array of integers' }),
+    (0, class_validator_1.ArrayMinSize)(1, { message: 'QC recheck status audio array must have at least one value' }),
+    (0, class_validator_1.ArrayMaxSize)(4, { message: 'QC recheck status audio array cannot have more than 4 values' }),
+    (0, class_validator_1.IsInt)({ each: true, message: 'Each QC recheck status audio value must be an integer' }),
+    (0, class_validator_1.IsIn)([0, 1, 2, 3], { each: true, message: 'Each QC recheck status audio value must be 0 (NA), 1 (Pass), 2 (Fail), or 3 (Pending)' }),
+    __metadata("design:type", Array)
 ], InterviewLogQueryDto.prototype, "qc_recheck_status_audio", void 0);
 __decorate([
     (0, class_validator_1.IsOptional)(),
-    (0, class_transformer_1.Type)(() => Number),
-    (0, class_validator_1.IsInt)({ message: 'Status must be an integer' }),
-    (0, class_validator_1.IsIn)([0, 10, 20, 30, 40, 50, 60, 70, 80, 90], {
-        message: 'Status must be one of: 0, 10, 20, 30, 40, 50, 60, 70, 80, 90'
+    (0, class_transformer_1.Transform)(({ value }) => {
+        if (!value)
+            return undefined;
+        if (typeof value === 'string') {
+            const values = value.split(',').map(v => parseInt(v.trim())).filter(v => !isNaN(v));
+            return values.length > 0 ? values : undefined;
+        }
+        if (Array.isArray(value)) {
+            const values = value.map(v => parseInt(v)).filter(v => !isNaN(v));
+            return values.length > 0 ? values : undefined;
+        }
+        const parsed = parseInt(value);
+        return !isNaN(parsed) ? [parsed] : undefined;
     }),
-    __metadata("design:type", Number)
+    (0, class_validator_1.IsArray)({ message: 'Status must be an array of integers' }),
+    (0, class_validator_1.ArrayMinSize)(1, { message: 'Status array must have at least one value' }),
+    (0, class_validator_1.ArrayMaxSize)(10, { message: 'Status array cannot have more than 10 values' }),
+    (0, class_validator_1.IsInt)({ each: true, message: 'Each status value must be an integer' }),
+    (0, class_validator_1.IsIn)([0, 10, 20, 30, 40, 50, 60, 70, 80, 90], {
+        each: true,
+        message: 'Each status value must be one of: 0, 10, 20, 30, 40, 50, 60, 70, 80, 90'
+    }),
+    __metadata("design:type", Array)
 ], InterviewLogQueryDto.prototype, "status", void 0);
 __decorate([
     (0, class_validator_1.IsOptional)(),

@@ -1,11 +1,11 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 const express_1 = require("express");
-const cati_survey_calling_interview_controller_1 = require("../controllers/cati-survey-calling-interview.controller");
-const auth_1 = require("../middleware/auth");
-const validation_1 = require("../middleware/validation");
-const cati_survey_calling_interview_dto_1 = require("../dto/cati-survey-calling-interview.dto");
-const cati_survey_calling_interview_update_dto_1 = require("../dto/cati-survey-calling-interview-update.dto");
+const cati_survey_calling_interview_controller_1 = require("@/controllers/cati-survey-calling-interview.controller");
+const auth_1 = require("@/middleware/auth");
+const validation_1 = require("@/middleware/validation");
+const cati_survey_calling_interview_dto_1 = require("@/dto/cati-survey-calling-interview.dto");
+const cati_survey_calling_interview_update_dto_1 = require("@/dto/cati-survey-calling-interview-update.dto");
 const router = (0, express_1.Router)();
 const catiSurveyCallingInterviewController = new cati_survey_calling_interview_controller_1.CatiSurveyCallingInterviewController();
 /**

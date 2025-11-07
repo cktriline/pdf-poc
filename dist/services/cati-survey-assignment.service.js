@@ -1,9 +1,9 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.CatiSurveyAssignmentService = void 0;
-const cati_survey_assignment_repository_1 = require("../repositories/cati-survey-assignment.repository");
-const logger_1 = require("../utils/logger");
-const errors_1 = require("../utils/errors");
+const cati_survey_assignment_repository_1 = require("@/repositories/cati-survey-assignment.repository");
+const logger_1 = require("@/utils/logger");
+const errors_1 = require("@/utils/errors");
 /**
  * Service for CATI Survey Assignment operations
  */
@@ -200,6 +200,33 @@ class CatiSurveyAssignmentService {
         }
         catch (error) {
             logger_1.logger.error('Error checking available data for AC:', { acCode, error });
+            throw error;
+        }
+    }
+    /**
+     * Unassign data from telecaller
+     */
+    async unassignDataFromTelecaller(request) {
+        try {
+            logger_1.logger.info('Starting data unassignment from telecaller', { request });
+            // Validate the request
+            if (!request.teleform_user_id || request.teleform_user_id <= 0) {
+                throw new errors_1.ValidationError('Valid telecaller user ID is required');
+            }
+            if (!request.ac_code || request.ac_code <= 0) {
+                throw new errors_1.ValidationError('Valid AC code is required');
+            }
+            // Perform unassignment
+            const result = await this.repository.unassignDataFromTelecaller(request);
+            logger_1.logger.info('Data unassignment completed successfully', {
+                teleformUserId: request.teleform_user_id,
+                acCode: request.ac_code,
+                unassignedCount: result.unassigned_count
+            });
+            return result;
+        }
+        catch (error) {
+            logger_1.logger.error('Error in unassignDataFromTelecaller:', { request, error });
             throw error;
         }
     }

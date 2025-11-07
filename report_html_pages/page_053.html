@@ -61,6 +61,153 @@
         .party-others { background-color: #E6E6E6; color: #000; }
         .footer { position: absolute; bottom: 20px; right: 40px; color: #808080; font-size: 14px; }
     </style>
+    <script>
+        function renderDistrictData(result) {
+            console.log('📊 Rendering page 53 data:', result);
+            console.log('📊 Districts count:', result.districts ? result.districts.length : 0);
+            
+            const table = document.querySelector('table');
+            if (!table) {
+                console.error('❌ Table not found');
+                return;
+            }
+            
+            const tbody = table.querySelector('tbody');
+            if (!tbody) {
+                console.error('❌ Table body not found');
+                return;
+            }
+            
+            if (!result.districts || result.districts.length === 0) {
+                console.warn('⚠️ No district data to render');
+                tbody.innerHTML = '<tr><td colspan="14" style="text-align: center; padding: 20px;">No district data available</td></tr>';
+                return;
+            }
+            
+            // Clear existing rows
+            tbody.innerHTML = '';
+            
+            console.log('📊 Available districts from API:', result.districts.map(d => d.district_name).join(', '));
+            
+            // Render all districts dynamically
+            result.districts.forEach((districtData, index) => {
+                // Create a new row
+                const row = document.createElement('tr');
+                
+                // AC.No (sequential number starting from 1)
+                const acNoCell = document.createElement('td');
+                acNoCell.textContent = (index + 1).toString();
+                row.appendChild(acNoCell);
+                
+                // District Name
+                const districtCell = document.createElement('td');
+                districtCell.textContent = districtData.district_name || '';
+                row.appendChild(districtCell);
+                
+                // Sample
+                const sampleCell = document.createElement('td');
+                sampleCell.textContent = Math.round(districtData.samples || 0).toString();
+                row.appendChild(sampleCell);
+                
+                // Party columns: AITC, BJP, CPI(M), INC, Others
+                const partyOrder = ['AITC', 'BJP', 'CPI(M)', 'INC', 'Others'];
+                partyOrder.forEach((party) => {
+                    const partyCell = document.createElement('td');
+                    partyCell.textContent = districtData.parties[party] || '0.00';
+                    row.appendChild(partyCell);
+                });
+                
+                // Winner column
+                const winnerCell = document.createElement('td');
+                winnerCell.textContent = districtData.winner || '';
+                row.appendChild(winnerCell);
+                
+                // AITC Margin column
+                const marginCell = document.createElement('td');
+                marginCell.textContent = districtData.aitc_margin || '0.00';
+                row.appendChild(marginCell);
+                
+                // GE 2024 Winner (empty for now)
+                const geWinnerCell = document.createElement('td');
+                geWinnerCell.textContent = '';
+                row.appendChild(geWinnerCell);
+                
+                // GE 2024 AITC Margin (empty for now)
+                const geMarginCell = document.createElement('td');
+                geMarginCell.textContent = '';
+                row.appendChild(geMarginCell);
+                
+                // AE 2021 Winner (empty for now)
+                const aeWinnerCell = document.createElement('td');
+                aeWinnerCell.textContent = '';
+                row.appendChild(aeWinnerCell);
+                
+                // AE 2021 AITC Margin (empty for now)
+                const aeMarginCell = document.createElement('td');
+                aeMarginCell.textContent = '';
+                row.appendChild(aeMarginCell);
+                
+                // Append row to tbody
+                tbody.appendChild(row);
+            });
+            
+            console.log(`✅ Page 53 data rendered successfully. Added ${result.districts.length} district rows.`);
+        }
+
+        async function loadPageData() {
+            try {
+                console.log('🔄 Loading page 53 data...');
+                
+                // Determine base URL
+                let baseUrl = 'http://localhost:4001';
+                if (window.location.protocol === 'file:') {
+                    baseUrl = 'http://localhost:4001';
+                } else if (window.location.hostname) {
+                    baseUrl = `${window.location.protocol}//${window.location.hostname}:${window.location.port || 4001}`;
+                }
+                
+                const url = `${baseUrl}/api/report/page/53/data`;
+                console.log('📡 Fetching from:', url);
+                
+                const response = await fetch(url);
+                
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+                
+                const result = await response.json();
+                console.log('✅ Data received:', result);
+                
+                if (result.success && result.data) {
+                    // Check if data is in district format
+                    if (result.data.districts && Array.isArray(result.data.districts)) {
+                        console.log('✅ District-based format detected');
+                        renderDistrictData(result.data);
+                    } else {
+                        console.error('❌ Wrong data format! Expected district-based format (districts array)');
+                        console.error('❌ This means processDataForPage53 is not being called. Server may need restart.');
+                        console.error('❌ Received format:', Object.keys(result.data));
+                    }
+                } else {
+                    console.error('❌ Invalid response format:', result);
+                }
+            } catch (error) {
+                console.error('❌ Error loading page data:', error);
+            }
+        }
+
+        function initPage() {
+            if (document.readyState === 'loading') {
+                document.addEventListener('DOMContentLoaded', () => {
+                    setTimeout(loadPageData, 100);
+                });
+            } else {
+                setTimeout(loadPageData, 100);
+            }
+        }
+
+        initPage();
+    </script>
 </head>
 <body>
     <h1>Party Vote Share: AC Normalised (Overall)</h1>
@@ -102,31 +249,7 @@
             </tr>
         </thead>
         <tbody>
-            <tr><td>1</td><td>Alipurduar</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
-<tr><td>2</td><td>Bankura</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
-<tr><td>3</td><td>Birbhum</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
-<tr><td>4</td><td>Coochbehar</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
-<tr><td>5</td><td>Dakshin Dinajpur</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
-<tr><td>6</td><td>Darjeeling</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
-<tr><td>7</td><td>Hooghly</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
-<tr><td>8</td><td>Howrah</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
-<tr><td>9</td><td>Jalpaiguri</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
-<tr><td>10</td><td>Jhargram</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
-<tr><td>11</td><td>Kolkata Corporation</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
-<tr><td>12</td><td>Malda</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
-<tr><td>13</td><td>Murshidabad</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
-<tr><td>14</td><td>Nadia</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
-<tr><td>15</td><td>North 24-Parganas</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
-<tr><td>16</td><td>Paschim Bardhaman</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
-<tr><td>17</td><td>Pashchim Medinipur</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
-<tr><td>18</td><td>Purba Bardhaman</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
-<tr><td>19</td><td>Purbo Medinipur</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
-<tr><td>20</td><td>Purulia</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
-<tr><td>21</td><td>South 24-Parganas</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
-<tr><td>22</td><td>Uttar Dinajpur</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
-<tr><td>23</td><td>Kalimpong</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
-
-            
+            <!-- Districts will be loaded dynamically from database -->
         </tbody>
     </table>
 

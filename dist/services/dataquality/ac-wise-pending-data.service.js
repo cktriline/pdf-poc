@@ -5,8 +5,8 @@
  */
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.ACWisePendingDataService = void 0;
-const ac_wise_pending_data_repository_1 = require("../../repositories/dataquality/ac-wise-pending-data.repository");
-const logger_1 = require("../../utils/logger");
+const ac_wise_pending_data_repository_1 = require("@/repositories/dataquality/ac-wise-pending-data.repository");
+const logger_1 = require("@/utils/logger");
 class ACWisePendingDataService {
     acWisePendingDataRepository;
     constructor() {

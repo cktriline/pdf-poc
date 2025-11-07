@@ -4,11 +4,11 @@ var __importDefault = (this && this.__importDefault) || function (mod) {
 };
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.requireRoleDirective = exports.requireRole = exports.createGraphQLContext = exports.requireAuthMiddleware = exports.authenticateMiddleware = void 0;
-const graphql_errors_1 = require("../utils/graphql-errors");
+const graphql_errors_1 = require("@/utils/graphql-errors");
 const jsonwebtoken_1 = __importDefault(require("jsonwebtoken"));
-const environment_1 = require("../config/environment");
-const logger_1 = require("../utils/logger");
-const mysql_1 = require("../database/mysql");
+const environment_1 = require("@/config/environment");
+const logger_1 = require("@/utils/logger");
+const mysql_1 = require("@/database/mysql");
 /**
  * Extract token from Authorization header
  */

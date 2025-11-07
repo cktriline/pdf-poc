@@ -5,7 +5,7 @@
  */
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.InterviewDetailRepository = void 0;
-const analytics_1 = require("../database/analytics");
+const analytics_1 = require("@/database/analytics");
 class InterviewDetailRepository {
     async getInterviewList(searchParams) {
         const { server_id, agency_id, interview_date, ac_code, ps_code, interviewer_id, device_id, audio_qc_status, status, mobile_no, color_key, page = 1, limit = 50 } = searchParams;

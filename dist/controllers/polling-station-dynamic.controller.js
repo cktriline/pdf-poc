@@ -5,9 +5,9 @@
  */
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.pollingStationDynamicController = exports.MasterPollingStationDynamicController = void 0;
-const polling_station_dynamic_service_1 = require("../services/polling-station-dynamic.service");
-const response_1 = require("../utils/response");
-const messages_1 = require("../constants/messages");
+const polling_station_dynamic_service_1 = require("@/services/polling-station-dynamic.service");
+const response_1 = require("@/utils/response");
+const messages_1 = require("@/constants/messages");
 class MasterPollingStationDynamicController {
     pollingStationDynamicService;
     constructor() {

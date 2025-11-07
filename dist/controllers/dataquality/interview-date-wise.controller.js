@@ -5,9 +5,9 @@
  */
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.getInterviewDateWiseReport = void 0;
-const interview_date_wise_service_1 = require("../../services/dataquality/interview-date-wise.service");
-const logger_1 = require("../../utils/logger");
-const response_1 = require("../../utils/response");
+const interview_date_wise_service_1 = require("@/services/dataquality/interview-date-wise.service");
+const logger_1 = require("@/utils/logger");
+const response_1 = require("@/utils/response");
 /**
  * @swagger
  * /api/report/interview-date-wise:

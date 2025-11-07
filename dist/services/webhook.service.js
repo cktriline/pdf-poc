@@ -1,9 +1,9 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.WebhookService = void 0;
-const webhook_repository_1 = require("../repositories/webhook.repository");
-const logger_1 = require("../utils/logger");
-const errors_1 = require("../utils/errors");
+const webhook_repository_1 = require("@/repositories/webhook.repository");
+const logger_1 = require("@/utils/logger");
+const errors_1 = require("@/utils/errors");
 class WebhookService {
     repository;
     constructor() {

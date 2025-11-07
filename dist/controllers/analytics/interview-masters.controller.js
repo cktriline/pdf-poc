@@ -7,9 +7,9 @@
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.InterviewMastersController = void 0;
 exports.getInterviewMastersController = getInterviewMastersController;
-const response_1 = require("../../utils/response");
-const interview_masters_service_1 = require("../../services/interview-masters.service");
-const interview_masters_dto_1 = require("../../dto/interview-masters.dto");
+const response_1 = require("@/utils/response");
+const interview_masters_service_1 = require("@/services/interview-masters.service");
+const interview_masters_dto_1 = require("@/dto/interview-masters.dto");
 const class_validator_1 = require("class-validator");
 const class_transformer_1 = require("class-transformer");
 /**
@@ -59,6 +59,11 @@ class InterviewMastersController {
      *         schema:
      *           type: string
      *         description: Filter by specific login ID
+     *       - in: query
+     *         name: fullname
+     *         schema:
+     *           type: string
+     *         description: Filter by fullname (partial match)
      *     responses:
      *       200:
      *         description: Interview masters retrieved successfully
@@ -741,6 +746,22 @@ class InterviewMastersController {
      *       - Interview Masters
      *     security:
      *       - bearerAuth: []
+     *     parameters:
+     *       - in: query
+     *         name: fullname
+     *         schema:
+     *           type: string
+     *         description: Filter by fullname (partial match)
+     *       - in: query
+     *         name: login_id
+     *         schema:
+     *           type: string
+     *         description: Filter by login_id (partial match)
+     *       - in: query
+     *         name: agency_name
+     *         schema:
+     *           type: string
+     *         description: Filter by agency_name (partial match, only for PPM users)
      *     responses:
      *       200:
      *         description: Interview assigned list retrieved successfully
@@ -777,6 +798,10 @@ class InterviewMastersController {
      *                             items:
      *                               type: integer
      *                             example: [101, 102, 103]
+     *                           agency_name:
+     *                             type: string
+     *                             description: Agency name (only included for PPM users)
+     *                             example: "ABC Agency"
      *                 message:
      *                   type: string
      *                   example: "Interview assigned list retrieved successfully"
@@ -792,6 +817,14 @@ class InterviewMastersController {
      */
     async getInterviewAssignedList(req, res, next) {
         try {
+            // Validate query parameters
+            const queryDto = (0, class_transformer_1.plainToClass)(interview_masters_dto_1.InterviewAssignedListQueryDto, req.query);
+            const validationErrors = await (0, class_validator_1.validate)(queryDto);
+            if (validationErrors.length > 0) {
+                const errorMessages = validationErrors.map(error => Object.values(error.constraints || {}).join(', ')).join('; ');
+                response_1.ResponseHelper.badRequest(res, `Invalid query parameters: ${errorMessages}`);
+                return;
+            }
             // Get the logged-in user's agency ID, user ID, and role
             const userAgencyId = req.user?.agency;
             const userId = req.user?.id;
@@ -799,8 +832,14 @@ class InterviewMastersController {
             const userRoleName = req.user?.role?.name;
             // Check if user has ppm role - if yes, show all records
             const isPpmUser = userRoleId === 3 || userRoleName === 'ppm';
-            // Pass agency ID, user ID, and ppm flag for filtering
-            const result = await this.interviewMastersService.getInterviewAssignedList(userAgencyId, userId, isPpmUser);
+            // Prepare search parameters
+            const searchParams = {
+                fullname: queryDto.fullname?.trim() || undefined,
+                login_id: queryDto.login_id?.trim() || undefined,
+                agency_name: queryDto.agency_name?.trim() || undefined
+            };
+            // Pass agency ID, user ID, ppm flag, and search parameters for filtering
+            const result = await this.interviewMastersService.getInterviewAssignedList(userAgencyId, userId, isPpmUser, searchParams);
             response_1.ResponseHelper.success(res, result, 'Interview assigned list retrieved successfully');
         }
         catch (error) {

@@ -1,7 +1,7 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.InterviewAudioService = void 0;
-const interviewaudio_repository_1 = require("../../repositories/fd/interviewaudio.repository");
+const interviewaudio_repository_1 = require("@/repositories/fd/interviewaudio.repository");
 /**
  * Interview Audio Service
  * Business logic for the Interview Audio module

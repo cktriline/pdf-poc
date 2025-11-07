@@ -5,9 +5,9 @@
  */
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.getCurrentUser = exports.logout = exports.refreshToken = exports.registerUser = exports.mobileLogin = exports.login = exports.authController = exports.AuthController = void 0;
-const response_1 = require("../utils/response");
-const messages_1 = require("../constants/messages");
-const service_container_1 = require("../container/service-container");
+const response_1 = require("@/utils/response");
+const messages_1 = require("@/constants/messages");
+const service_container_1 = require("@/container/service-container");
 /**
  * Authentication Controller with proper enterprise architecture
  */

@@ -5,8 +5,8 @@
  */
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.QCUserProgressService = void 0;
-const qc_user_progress_repository_1 = require("../../repositories/dataquality/qc-user-progress.repository");
-const logger_1 = require("../../utils/logger");
+const qc_user_progress_repository_1 = require("@/repositories/dataquality/qc-user-progress.repository");
+const logger_1 = require("@/utils/logger");
 class QCUserProgressService {
     qcUserProgressRepository;
     constructor() {

@@ -34,8 +34,8 @@ var __importStar = (this && this.__importStar) || (function () {
 })();
 Object.defineProperty(exports, "__esModule", { value: true });
 const express_1 = require("express");
-const auth_1 = require("../middleware/auth");
-const roleController = __importStar(require("../controllers/role-management.controller"));
+const auth_1 = require("@/middleware/auth");
+const roleController = __importStar(require("@/controllers/role-management.controller"));
 /**
  * Role Management Routes
  * Handles role CRUD operations and role-based access control

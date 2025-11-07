@@ -5,7 +5,7 @@
  */
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.FieldworkProgressRepository = void 0;
-const analytics_1 = require("../../database/analytics");
+const analytics_1 = require("@/database/analytics");
 class FieldworkProgressRepository {
     /**
      * Get state-level progress (AC with code 0)

@@ -5,9 +5,9 @@
  */
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.getSampleStatistics = exports.getSurveyDates = exports.getPollingStationsProgress = exports.getACProgress = exports.getStatusBreakdown = exports.getDashboardOverview = exports.dashboardController = exports.DashboardController = void 0;
-const response_1 = require("../../utils/response");
-const messages_1 = require("../../constants/messages");
-const service_container_1 = require("../../container/service-container");
+const response_1 = require("@/utils/response");
+const messages_1 = require("@/constants/messages");
+const service_container_1 = require("@/container/service-container");
 /**
  * Dashboard Controller with proper enterprise architecture
  */

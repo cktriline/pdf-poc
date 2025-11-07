@@ -5,11 +5,11 @@
  */
 Object.defineProperty(exports, "__esModule", { value: true });
 const express_1 = require("express");
-const auth_1 = require("../middleware/auth");
-const validation_1 = require("../middleware/validation");
-const error_handler_1 = require("../utils/error-handler");
-const polling_station_dynamic_dto_1 = require("../dto/polling-station-dynamic.dto");
-const polling_station_dynamic_controller_1 = require("../controllers/polling-station-dynamic.controller");
+const auth_1 = require("@/middleware/auth");
+const validation_1 = require("@/middleware/validation");
+const error_handler_1 = require("@/utils/error-handler");
+const polling_station_dynamic_dto_1 = require("@/dto/polling-station-dynamic.dto");
+const polling_station_dynamic_controller_1 = require("@/controllers/polling-station-dynamic.controller");
 const router = (0, express_1.Router)();
 /**
  * @swagger

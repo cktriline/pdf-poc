@@ -5,8 +5,8 @@
  */
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.BasicDemographicsService = void 0;
-const logger_1 = require("../../utils/logger");
-const basic_demographics_repository_1 = require("../../repositories/fd/basic-demographics.repository");
+const logger_1 = require("@/utils/logger");
+const basic_demographics_repository_1 = require("@/repositories/fd/basic-demographics.repository");
 class BasicDemographicsService {
     repository;
     constructor() {

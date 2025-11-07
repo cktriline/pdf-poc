@@ -6,9 +6,9 @@
  */
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.findingsController = exports.FindingsController = void 0;
-const error_handler_1 = require("../../utils/error-handler");
-const response_1 = require("../../utils/response");
-const logger_1 = require("../../utils/logger");
+const error_handler_1 = require("@/utils/error-handler");
+const response_1 = require("@/utils/response");
+const logger_1 = require("@/utils/logger");
 const findings_service_1 = require("../../services/fd/findings.service");
 /**
  * @swagger

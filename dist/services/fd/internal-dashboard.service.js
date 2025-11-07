@@ -1,7 +1,7 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.InternalDashboardService = void 0;
-const internal_dashboard_repository_1 = require("../../repositories/fd/internal-dashboard.repository");
+const internal_dashboard_repository_1 = require("@/repositories/fd/internal-dashboard.repository");
 /**
  * Internal Dashboard Service
  * Business logic for the Internal Dashboard module

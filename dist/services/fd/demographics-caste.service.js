@@ -1,7 +1,7 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.DemographicsCasteService = void 0;
-const demographics_caste_repository_1 = require("../../repositories/fd/demographics-caste.repository");
+const demographics_caste_repository_1 = require("@/repositories/fd/demographics-caste.repository");
 /**
  * Demographics Caste Service
  * Business logic for caste-wise demographic analysis

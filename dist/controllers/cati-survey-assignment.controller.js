@@ -1,12 +1,13 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.CatiSurveyAssignmentController = void 0;
-const cati_survey_assignment_service_1 = require("../services/cati-survey-assignment.service");
-const response_1 = require("../utils/response");
-const logger_1 = require("../utils/logger");
-const cati_survey_dto_1 = require("../dto/cati-survey.dto");
+const cati_survey_assignment_service_1 = require("@/services/cati-survey-assignment.service");
+const response_1 = require("@/utils/response");
+const logger_1 = require("@/utils/logger");
+const cati_survey_dto_1 = require("@/dto/cati-survey.dto");
 const class_validator_1 = require("class-validator");
 const class_transformer_1 = require("class-transformer");
+const errors_1 = require("@/utils/errors");
 /**
  * Controller for CATI Survey Assignment operations
  */
@@ -213,6 +214,61 @@ class CatiSurveyAssignmentController {
                 userId: req.user?.id
             });
             response_1.ResponseHelper.internalError(res, error instanceof Error ? error.message : 'Internal server error');
+        }
+    };
+    /**
+     * Unassign data from telecaller
+     * POST /api/cati/unassign-data
+     */
+    unassignDataFromTelecaller = async (req, res) => {
+        try {
+            logger_1.logger.info('CATI survey unassignment request received', {
+                body: req.body,
+                userId: req.user?.id
+            });
+            // Validate request body
+            const dto = (0, class_transformer_1.plainToInstance)(cati_survey_dto_1.CatiSurveyUnassignmentDto, req.body);
+            const errors = await (0, class_validator_1.validate)(dto);
+            if (errors.length > 0) {
+                logger_1.logger.error('DTO validation failed in unassignDataFromTelecaller', {
+                    body: req.body,
+                    dto,
+                    errors: errors.map(e => ({
+                        property: e.property,
+                        value: e.value,
+                        constraints: e.constraints
+                    }))
+                });
+                response_1.ResponseHelper.validationError(res, 'Validation failed', errors);
+                return;
+            }
+            // Perform unassignment
+            const unassignmentResult = await this.service.unassignDataFromTelecaller({
+                teleform_user_id: dto.teleform_user_id,
+                ac_code: dto.ac_code
+            });
+            logger_1.logger.info('CATI survey unassignment completed successfully', {
+                teleformUserId: dto.teleform_user_id,
+                acCode: dto.ac_code,
+                unassignedCount: unassignmentResult.unassigned_count,
+                userId: req.user?.id
+            });
+            response_1.ResponseHelper.success(res, unassignmentResult, 'Data unassigned from telecaller successfully');
+        }
+        catch (error) {
+            logger_1.logger.error('Error in unassignDataFromTelecaller:', {
+                error: error.message,
+                stack: error.stack,
+                body: req.body,
+                userId: req.user?.id
+            });
+            if (error instanceof errors_1.ValidationError) {
+                return response_1.ResponseHelper.badRequest(res, error.message);
+            }
+            if (error instanceof errors_1.NotFoundError) {
+                return response_1.ResponseHelper.notFound(res, error.message);
+            }
+            response_1.ResponseHelper.internalError(res, error.message || 'Failed to unassign data from telecaller');
         }
     };
 }

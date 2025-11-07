@@ -5,8 +5,8 @@
  */
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.MasterACCasteRepository = void 0;
-const analytics_1 = require("../database/analytics");
-const logger_1 = require("../utils/logger");
+const analytics_1 = require("@/database/analytics");
+const logger_1 = require("@/utils/logger");
 class MasterACCasteRepository {
     async getMasterACCasteList(searchParams) {
         const { id, ac_code, caste_name, absoulte_caste, caste, rank, caste_code, castecode, minsample, page = 1, limit = 20 } = searchParams;

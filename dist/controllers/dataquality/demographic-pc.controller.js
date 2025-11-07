@@ -1,10 +1,10 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.DemographicPCController = void 0;
-const demographic_pc_service_1 = require("../../services/dataquality/demographic-pc.service");
-const response_1 = require("../../utils/response");
-const error_handler_1 = require("../../utils/error-handler");
-const logger_1 = require("../../utils/logger");
+const demographic_pc_service_1 = require("@/services/dataquality/demographic-pc.service");
+const response_1 = require("@/utils/response");
+const error_handler_1 = require("@/utils/error-handler");
+const logger_1 = require("@/utils/logger");
 class DemographicPCController {
     service;
     constructor() {

@@ -5,8 +5,8 @@
  */
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.ProjectSettingController = void 0;
-const async_handler_1 = require("../utils/async-handler");
-const project_setting_dto_1 = require("../dto/project-setting.dto");
+const async_handler_1 = require("@/utils/async-handler");
+const project_setting_dto_1 = require("@/dto/project-setting.dto");
 const class_validator_1 = require("class-validator");
 const class_transformer_1 = require("class-transformer");
 class ProjectSettingController {

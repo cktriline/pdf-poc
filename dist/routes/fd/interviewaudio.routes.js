@@ -1,10 +1,10 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 const express_1 = require("express");
-const interviewaudio_controller_1 = require("../../controllers/fd/interviewaudio.controller");
-const validation_1 = require("../../middleware/validation");
-const interviewaudio_dto_1 = require("../../dto/fd/interviewaudio.dto");
-const auth_1 = require("../../middleware/auth");
+const interviewaudio_controller_1 = require("@/controllers/fd/interviewaudio.controller");
+const validation_1 = require("@/middleware/validation");
+const interviewaudio_dto_1 = require("@/dto/fd/interviewaudio.dto");
+const auth_1 = require("@/middleware/auth");
 const router = (0, express_1.Router)();
 const controller = new interviewaudio_controller_1.InterviewAudioController();
 /**

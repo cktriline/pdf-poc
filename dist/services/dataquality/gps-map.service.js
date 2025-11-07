@@ -1,9 +1,9 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.GpsMapService = void 0;
-const gps_map_repository_1 = require("../../repositories/dataquality/gps-map.repository");
-const gps_map_interfaces_1 = require("../../interfaces/dataquality/gps-map.interfaces");
-const logger_1 = require("../../utils/logger");
+const gps_map_repository_1 = require("@/repositories/dataquality/gps-map.repository");
+const gps_map_interfaces_1 = require("@/interfaces/dataquality/gps-map.interfaces");
+const logger_1 = require("@/utils/logger");
 /**
  * GPS Map Service
  * Business logic for GPS mapping functionality

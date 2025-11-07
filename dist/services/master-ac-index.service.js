@@ -6,7 +6,7 @@
  */
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.MasterACIndexService = void 0;
-const logger_1 = require("../utils/logger");
+const logger_1 = require("@/utils/logger");
 class MasterACIndexService {
     masterACIndexRepository;
     constructor(masterACIndexRepository) {

@@ -7,8 +7,8 @@
  */
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.MasterPollingStationDynamicRepository = void 0;
-const analytics_1 = require("../database/analytics");
-const logger_1 = require("../utils/logger");
+const analytics_1 = require("@/database/analytics");
+const logger_1 = require("@/utils/logger");
 class MasterPollingStationDynamicRepository {
     async getMasterPollingStationDynamicList(searchParams) {
         try {

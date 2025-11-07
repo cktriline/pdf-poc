@@ -5,10 +5,10 @@
  */
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.MasterACController = void 0;
-const master_ac_service_1 = require("../../services/master-ac.service");
-const master_ac_dto_1 = require("../../dto/master-ac.dto");
-const async_handler_1 = require("../../utils/async-handler");
-const logger_1 = require("../../utils/logger");
+const master_ac_service_1 = require("@/services/master-ac.service");
+const master_ac_dto_1 = require("@/dto/master-ac.dto");
+const async_handler_1 = require("@/utils/async-handler");
+const logger_1 = require("@/utils/logger");
 const class_validator_1 = require("class-validator");
 const class_transformer_1 = require("class-transformer");
 class MasterACController {

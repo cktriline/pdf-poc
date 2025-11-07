@@ -213,6 +213,8 @@ class TeleformUserQueryDto {
     mobile_number;
     name;
     form_id;
+    fill_form;
+    qc;
     supervisor_id;
     agency_id;
     telecalling_group_id;
@@ -245,6 +247,18 @@ __decorate([
     (0, class_validator_1.IsInt)({ message: 'Form ID must be an integer' }),
     __metadata("design:type", Number)
 ], TeleformUserQueryDto.prototype, "form_id", void 0);
+__decorate([
+    (0, class_validator_1.IsOptional)(),
+    (0, class_transformer_1.Transform)(({ value }) => value ? parseInt(value) : undefined),
+    (0, class_validator_1.IsInt)({ message: 'Fill form must be an integer' }),
+    __metadata("design:type", Number)
+], TeleformUserQueryDto.prototype, "fill_form", void 0);
+__decorate([
+    (0, class_validator_1.IsOptional)(),
+    (0, class_transformer_1.Transform)(({ value }) => value ? parseInt(value) : undefined),
+    (0, class_validator_1.IsInt)({ message: 'QC must be an integer' }),
+    __metadata("design:type", Number)
+], TeleformUserQueryDto.prototype, "qc", void 0);
 __decorate([
     (0, class_validator_1.IsOptional)(),
     (0, class_transformer_1.Transform)(({ value }) => value ? parseInt(value) : undefined),

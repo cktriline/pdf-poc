@@ -4,10 +4,10 @@ var __importDefault = (this && this.__importDefault) || function (mod) {
 };
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.InterviewAudioController = void 0;
-const interviewaudio_service_1 = require("../../services/fd/interviewaudio.service");
-const response_1 = require("../../utils/response");
-const logger_1 = require("../../utils/logger");
-const async_handler_1 = require("../../utils/async-handler");
+const interviewaudio_service_1 = require("@/services/fd/interviewaudio.service");
+const response_1 = require("@/utils/response");
+const logger_1 = require("@/utils/logger");
+const async_handler_1 = require("@/utils/async-handler");
 const fs_1 = __importDefault(require("fs"));
 /**
  * Interview Audio Controller

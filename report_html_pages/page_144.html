@@ -27,6 +27,173 @@
         .pty-rsmpa { background: #ffc000; color: #000; text-align: center; }
         .footer { position: absolute; bottom: 20px; right: 40px; color: #808080; font-size: 14px; }
     </style>
+    <script>
+        // Get page number from footer or URL
+        function getPageNumber() {
+            const footer = document.querySelector('.footer');
+            if (footer) {
+                const pageNum = parseInt(footer.textContent.trim());
+                if (!isNaN(pageNum)) return pageNum;
+            }
+            // Fallback: try to extract from URL or default to 140
+            const urlMatch = window.location.href.match(/page[_-]?(\d+)/i);
+            if (urlMatch) {
+                return parseInt(urlMatch[1]);
+            }
+            return 144; // Default
+        }
+
+        function renderACData(result) {
+            const pageNum = getPageNumber();
+            console.log(`📊 Rendering page ${pageNum} data:`, result);
+            console.log('📊 ACs count:', result.acs ? result.acs.length : 0);
+            
+            const table = document.querySelector('table');
+            if (!table) {
+                console.error('❌ Table not found');
+                return;
+            }
+            
+            const tbody = table.querySelector('tbody');
+            if (!tbody) {
+                console.error('❌ Table body not found');
+                return;
+            }
+            
+            if (!result.acs || result.acs.length === 0) {
+                console.warn('⚠️ No AC data to render');
+                tbody.innerHTML = '<tr><td colspan="7" style="text-align: center; padding: 20px;">No AC data available</td></tr>';
+                return;
+            }
+            
+            // Clear existing rows
+            tbody.innerHTML = '';
+            
+            console.log('📊 Available ACs from API:', result.acs.map(a => a.ac_name).join(', '));
+            
+            // Calculate starting AC number for this page
+            const acNoStart = (pageNum - 140) * 30 + 1;
+            
+            // Render all ACs dynamically (max 30 rows per page)
+            const maxRows = 30;
+            const acsToRender = result.acs.slice(0, maxRows);
+            
+            acsToRender.forEach((acData, index) => {
+                // Create a new row
+                const row = document.createElement('tr');
+                
+                // AC.No
+                const acNoCell = document.createElement('td');
+                acNoCell.textContent = (acNoStart + index).toString();
+                row.appendChild(acNoCell);
+                
+                // AC Name
+                const acNameCell = document.createElement('td');
+                acNameCell.textContent = acData.ac_name || '';
+                row.appendChild(acNameCell);
+                
+                // Incumbent MLA
+                const mlaCell = document.createElement('td');
+                mlaCell.textContent = acData.mla_name || '';
+                row.appendChild(mlaCell);
+                
+                // Party
+                const partyCell = document.createElement('td');
+                const partyName = acData.party || '';
+                partyCell.textContent = partyName;
+                // Add party class for styling
+                if (partyName) {
+                    const partyClassMap = {
+                        'AITC': 'pty-aitc',
+                        'BJP': 'pty-bjp',
+                        'CPI(M)': 'pty-cpim',
+                        'INC': 'pty-inc',
+                        'IND': 'pty-ind'
+                    };
+                    const partyClass = partyClassMap[partyName] || '';
+                    if (partyClass) {
+                        partyCell.className = partyClass;
+                    }
+                }
+                row.appendChild(partyCell);
+                
+                // Samples
+                const sampleCell = document.createElement('td');
+                sampleCell.textContent = Math.round(acData.samples || 0).toString();
+                row.appendChild(sampleCell);
+                
+                // Yes (q16_b = 1, 2)
+                const yesCell = document.createElement('td');
+                yesCell.textContent = Math.round(acData.yes || 0).toString();
+                row.appendChild(yesCell);
+                
+                // No (q16_b = 4, 5)
+                const noCell = document.createElement('td');
+                noCell.textContent = Math.round(acData.no || 0).toString();
+                row.appendChild(noCell);
+                
+                // Append row to tbody
+                tbody.appendChild(row);
+            });
+            
+            console.log(`✅ Page ${pageNum} data rendered successfully. Added ${acsToRender.length} AC rows.`);
+        }
+
+        async function loadPageData() {
+            try {
+                const pageNum = getPageNumber();
+                console.log(`🔄 Loading page ${pageNum} data...`);
+                
+                // Determine base URL
+                let baseUrl = 'http://localhost:4001';
+                if (window.location.protocol === 'file:') {
+                    baseUrl = 'http://localhost:4001';
+                } else if (window.location.hostname) {
+                    baseUrl = `${window.location.protocol}//${window.location.hostname}:${window.location.port || 4001}`;
+                }
+                
+                const url = `${baseUrl}/api/report/page/${pageNum}/data`;
+                console.log('📡 Fetching from:', url);
+                
+                const response = await fetch(url);
+                
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+                
+                const result = await response.json();
+                console.log('✅ Data received:', result);
+                
+                if (result.success && result.data) {
+                    // Check if data is in AC format
+                    if (result.data.acs && Array.isArray(result.data.acs)) {
+                        console.log('✅ AC-based format detected');
+                        renderACData(result.data);
+                    } else {
+                        console.error('❌ Wrong data format! Expected AC-based format (acs array)');
+                        console.error('❌ Received format:', Object.keys(result.data));
+                    }
+                } else {
+                    console.error('❌ Invalid response format:', result);
+                }
+            } catch (error) {
+                console.error('❌ Error loading page data:', error);
+            }
+        }
+
+        function initPage() {
+            if (document.readyState === 'loading') {
+                document.addEventListener('DOMContentLoaded', () => {
+                    setTimeout(loadPageData, 100);
+                });
+            } else {
+                setTimeout(loadPageData, 100);
+            }
+        }
+
+        initPage();
+    
+    </script>
 </head>
 <body>
     <h1>MLA Voting Preference : AC Level</h1>
@@ -52,49 +219,11 @@
             </tr>
         </thead>
         <tbody>
-            
-            <tr><td>121</td><td>Haroa</td><td>Islam Sk Nurul (Haji)</td><td class="pty-aitc">AITC</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
-<tr><td>122</td><td>Minakhan</td><td>Usha Rani Mondal</td><td class="pty-aitc">AITC</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
-<tr><td>123</td><td>Sandeshkhali</td><td>Sukumar Mahata</td><td class="pty-aitc">AITC</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
-<tr><td>124</td><td>Basirhat Dakshin</td><td>Dr. Saptarshi Banerjee</td><td class="pty-aitc">AITC</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
-<tr><td>125</td><td>Basirhat Uttar</td><td>Rafikul Islam Mondal</td><td class="pty-aitc">AITC</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
-<tr><td>126</td><td>Hingalganj</td><td>Debes Mandal</td><td class="pty-aitc">AITC</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
-<tr><td>127</td><td>Gosaba</td><td>Subrata Mondal</td><td class="pty-aitc">AITC</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
-<tr><td>128</td><td>Basanti (S.C.)</td><td>Shyamal Mondal</td><td class="pty-aitc">AITC</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
-<tr><td>129</td><td>Kultali (S.C)</td><td>Ganesh Chandra Mondal</td><td class="pty-aitc">AITC</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
-<tr><td>130</td><td>Patharpratima</td><td>Samir Kumar Jana</td><td class="pty-aitc">AITC</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
-<tr><td>131</td><td>Kakdwip</td><td>Manturam Pakhira</td><td class="pty-aitc">AITC</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
-<tr><td>132</td><td>Sagar</td><td>Bankim Chandra Hazra</td><td class="pty-aitc">AITC</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
-<tr><td>133</td><td>Kulpi</td><td>Jogaranjan Halder</td><td class="pty-aitc">AITC</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
-<tr><td>134</td><td>Raidighi</td><td>Aloke Jaldata</td><td class="pty-aitc">AITC</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
-<tr><td>135</td><td>Mandirbazar</td><td>Joydeb Halder</td><td class="pty-aitc">AITC</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
-<tr><td>136</td><td>Jaynagar</td><td>Biswanath Das</td><td class="pty-aitc">AITC</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
-<tr><td>137</td><td>Baruipur Purba</td><td>Bivas Sardar (Vobo)</td><td class="pty-aitc">AITC</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
-<tr><td>138</td><td>Canning Paschim</td><td>Paresh Ram Das</td><td class="pty-aitc">AITC</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
-<tr><td>139</td><td>Canning Purba</td><td>Saokat Molla</td><td class="pty-aitc">AITC</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
-<tr><td>140</td><td>Baruipur Paschim</td><td>Biman Banerjee</td><td class="pty-aitc">AITC</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
-<tr><td>141</td><td>Magrahat Purba</td><td>Namita Saha</td><td class="pty-aitc">AITC</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
-<tr><td>142</td><td>Magrahat Paschim</td><td>Gias Uddin Molla</td><td class="pty-aitc">AITC</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
-<tr><td>143</td><td>Diamond Harbour</td><td>Pannalal Halder</td><td class="pty-aitc">AITC</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
-<tr><td>144</td><td>Falta</td><td>Sankar Kumar Naskar</td><td class="pty-aitc">AITC</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
-<tr><td>145</td><td>Satgachia</td><td>Mohan Chandra Naskar</td><td class="pty-aitc">AITC</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
-<tr><td>146</td><td>Bishnupur</td><td>Dilip Mondal</td><td class="pty-aitc">AITC</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
-<tr><td>147</td><td>Sonarpur Dakshin</td><td>Arundhuti Maitra (Lovely)</td><td class="pty-aitc">AITC</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
-<tr><td>148</td><td>Bhangore</td><td>Md. Nawsad Siddique</td><td class="pty-rsmpa">RSMPA</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
-<tr><td>149</td><td>Kasba</td><td>Ahmed Javed Khan</td><td class="pty-aitc">AITC</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
-<tr><td>150</td><td>Jadavpur</td><td>Debabrata Majumdar (Malay)</td><td class="pty-aitc">AITC</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
-
-
-
-
-
-
-
-        
+            <!-- ACs will be loaded dynamically from database -->
         </tbody>
     </table>
     <div class="footer">144</div>
-</body>
+    </body>
 </html>
 
 

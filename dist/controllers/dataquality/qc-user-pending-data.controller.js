@@ -5,9 +5,9 @@
  */
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.getQCUserPendingData = void 0;
-const qc_user_pending_data_service_1 = require("../../services/dataquality/qc-user-pending-data.service");
-const logger_1 = require("../../utils/logger");
-const response_1 = require("../../utils/response");
+const qc_user_pending_data_service_1 = require("@/services/dataquality/qc-user-pending-data.service");
+const logger_1 = require("@/utils/logger");
+const response_1 = require("@/utils/response");
 /**
  * @swagger
  * /api/progress/qc-user-pending-data:

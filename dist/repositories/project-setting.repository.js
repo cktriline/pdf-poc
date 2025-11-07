@@ -5,8 +5,8 @@
  */
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.ProjectSettingRepository = void 0;
-const analytics_1 = require("../database/analytics");
-const logger_1 = require("../utils/logger");
+const analytics_1 = require("@/database/analytics");
+const logger_1 = require("@/utils/logger");
 class ProjectSettingRepository {
     /**
      * Get current project settings from survey_setting table

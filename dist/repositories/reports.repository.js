@@ -6,7 +6,7 @@
  */
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.ReportsRepository = void 0;
-const analytics_1 = require("../database/analytics");
+const analytics_1 = require("@/database/analytics");
 const base_repository_1 = require("./base.repository");
 class ReportsRepository extends base_repository_1.BaseRepository {
     async getPerformanceReport(filters) {

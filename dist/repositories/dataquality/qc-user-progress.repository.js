@@ -5,7 +5,7 @@
  */
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.QCUserProgressRepository = void 0;
-const analytics_1 = require("../../database/analytics");
+const analytics_1 = require("@/database/analytics");
 const base_repository_1 = require("../base.repository");
 class QCUserProgressRepository extends base_repository_1.BaseRepository {
     async getQCUserProgress(filters) {

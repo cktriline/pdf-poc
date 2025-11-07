@@ -5,30 +5,30 @@
  */
 Object.defineProperty(exports, "__esModule", { value: true });
 const express_1 = require("express");
-const auth_1 = require("../../middleware/auth");
-const validation_1 = require("../../middleware/validation");
-const error_handler_1 = require("../../utils/error-handler");
-const dataquality_controller_1 = require("../../controllers/dataquality/dataquality.controller");
-const qc_team_registration_controller_1 = require("../../controllers/dataquality/qc-team-registration.controller");
-const qc_user_registration_controller_1 = require("../../controllers/dataquality/qc-user-registration.controller");
-const qc_user_progress_controller_1 = require("../../controllers/dataquality/qc-user-progress.controller");
-const interview_list_controller_1 = require("../../controllers/dataquality/interview-list.controller");
-const qc_user_pending_data_controller_1 = require("../../controllers/dataquality/qc-user-pending-data.controller");
-const ac_wise_pending_data_controller_1 = require("../../controllers/dataquality/ac-wise-pending-data.controller");
-const interview_date_wise_controller_1 = require("../../controllers/dataquality/interview-date-wise.controller");
-const enumerator_wise_controller_1 = require("../../controllers/dataquality/enumerator-wise.controller");
-const ac_wise_report_controller_1 = require("../../controllers/dataquality/ac-wise-report.controller");
-const assigned_ac_report_controller_1 = require("../../controllers/dataquality/assigned-ac-report.controller");
-const demographic_pc_controller_1 = require("../../controllers/dataquality/demographic-pc.controller");
-const qc_user_registration_dto_1 = require("../../dto/dataquality/qc-user-registration.dto");
-const qc_user_progress_dto_1 = require("../../dto/dataquality/qc-user-progress.dto");
-const interview_list_dto_1 = require("../../dto/dataquality/interview-list.dto");
-const qc_user_pending_data_dto_1 = require("../../dto/dataquality/qc-user-pending-data.dto");
-const ac_wise_pending_data_dto_1 = require("../../dto/dataquality/ac-wise-pending-data.dto");
-const interview_date_wise_dto_1 = require("../../dto/dataquality/interview-date-wise.dto");
-const enumerator_wise_dto_1 = require("../../dto/dataquality/enumerator-wise.dto");
-const assigned_ac_report_dto_1 = require("../../dto/dataquality/assigned-ac-report.dto");
-const demographic_pc_dto_1 = require("../../dto/dataquality/demographic-pc.dto");
+const auth_1 = require("@/middleware/auth");
+const validation_1 = require("@/middleware/validation");
+const error_handler_1 = require("@/utils/error-handler");
+const dataquality_controller_1 = require("@/controllers/dataquality/dataquality.controller");
+const qc_team_registration_controller_1 = require("@/controllers/dataquality/qc-team-registration.controller");
+const qc_user_registration_controller_1 = require("@/controllers/dataquality/qc-user-registration.controller");
+const qc_user_progress_controller_1 = require("@/controllers/dataquality/qc-user-progress.controller");
+const interview_list_controller_1 = require("@/controllers/dataquality/interview-list.controller");
+const qc_user_pending_data_controller_1 = require("@/controllers/dataquality/qc-user-pending-data.controller");
+const ac_wise_pending_data_controller_1 = require("@/controllers/dataquality/ac-wise-pending-data.controller");
+const interview_date_wise_controller_1 = require("@/controllers/dataquality/interview-date-wise.controller");
+const enumerator_wise_controller_1 = require("@/controllers/dataquality/enumerator-wise.controller");
+const ac_wise_report_controller_1 = require("@/controllers/dataquality/ac-wise-report.controller");
+const assigned_ac_report_controller_1 = require("@/controllers/dataquality/assigned-ac-report.controller");
+const demographic_pc_controller_1 = require("@/controllers/dataquality/demographic-pc.controller");
+const qc_user_registration_dto_1 = require("@/dto/dataquality/qc-user-registration.dto");
+const qc_user_progress_dto_1 = require("@/dto/dataquality/qc-user-progress.dto");
+const interview_list_dto_1 = require("@/dto/dataquality/interview-list.dto");
+const qc_user_pending_data_dto_1 = require("@/dto/dataquality/qc-user-pending-data.dto");
+const ac_wise_pending_data_dto_1 = require("@/dto/dataquality/ac-wise-pending-data.dto");
+const interview_date_wise_dto_1 = require("@/dto/dataquality/interview-date-wise.dto");
+const enumerator_wise_dto_1 = require("@/dto/dataquality/enumerator-wise.dto");
+const assigned_ac_report_dto_1 = require("@/dto/dataquality/assigned-ac-report.dto");
+const demographic_pc_dto_1 = require("@/dto/dataquality/demographic-pc.dto");
 const router = (0, express_1.Router)();
 const demographicPCController = new demographic_pc_controller_1.DemographicPCController();
 /**
@@ -370,6 +370,112 @@ router.get('/qc-user-registration/:qcUserId/assignment-options', auth_1.requireA
  *                   example: "Internal server error occurred while assigning AC and interviewer"
  */
 router.put('/qc-user-registration/assignacinterviewer', auth_1.requireAuthMiddleware, (0, error_handler_1.asyncHandler)(qc_user_registration_controller_1.assignACInterviewer));
+/**
+ * @swagger
+ * /api/qc-user-registration/verify:
+ *   post:
+ *     summary: Verify QC user by QC ID and mobile number combination
+ *     description: |
+ *       Verifies a Quality Control (QC) user by validating the combination of QC ID and mobile number.
+ *       This endpoint is typically used for authentication or verification purposes.
+ *
+ *       **Verification Logic:**
+ *       - Checks if the QC ID and mobile number combination exists
+ *       - Only returns active users (status = 1)
+ *       - Returns user details and access permissions if verification is successful
+ *
+ *       **Use Cases:**
+ *       - QC user login verification
+ *       - Mobile app authentication
+ *       - Access control validation
+ *       - User identity confirmation
+ *     tags:
+ *       - QC User Registration
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         application/json:
+ *           schema:
+ *             type: object
+ *             required:
+ *               - qc_id
+ *               - mobile_number
+ *             properties:
+ *               qc_id:
+ *                 type: integer
+ *                 description: QC user ID to verify
+ *                 example: 101
+ *               mobile_number:
+ *                 type: string
+ *                 description: Mobile number (exactly 10 digits)
+ *                 example: "9876543210"
+ *     responses:
+ *       200:
+ *         description: QC user verification result (success or failure)
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 success:
+ *                   type: boolean
+ *                   example: true
+ *                 data:
+ *                   type: object
+ *                   properties:
+ *                     success:
+ *                       type: boolean
+ *                       example: true
+ *                     message:
+ *                       type: string
+ *                       example: "QC user verified successfully"
+ *                     data:
+ *                       type: object
+ *                       nullable: true
+ *                       description: User data (only present if verification successful)
+ *                       properties:
+ *                         id:
+ *                           type: number
+ *                           example: 1
+ *                         qc_id:
+ *                           type: number
+ *                           example: 101
+ *                         name:
+ *                           type: string
+ *                           example: "John Doe"
+ *                         mobile_number:
+ *                           type: string
+ *                           example: "9876543210"
+ *                         status:
+ *                           type: string
+ *                           example: "Active"
+ *                         access_permissions:
+ *                           type: object
+ *                           properties:
+ *                             audio_qc:
+ *                               type: boolean
+ *                               example: true
+ *                             gps_qc:
+ *                               type: boolean
+ *                               example: true
+ *                             tele_qc:
+ *                               type: boolean
+ *                               example: false
+ *                             rechecking:
+ *                               type: boolean
+ *                               example: false
+ *                         agency_id:
+ *                           type: number
+ *                           example: 1
+ *                 message:
+ *                   type: string
+ *                   example: "QC user verification completed"
+ *       400:
+ *         description: Bad request - Validation errors
+ *       500:
+ *         description: Server error
+ */
+router.post('/qc-user-registration/verify', (0, error_handler_1.asyncHandler)(qc_user_registration_controller_1.verifyQCUser));
 /**
  * GET /api/progress/qc-user-progress
  * Get QC user progress and performance tracking data

@@ -1,10 +1,10 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 const express_1 = require("express");
-const telecaller_wise_data_controller_1 = require("../controllers/telecaller-wise-data.controller");
-const auth_1 = require("../middleware/auth");
-const validation_1 = require("../middleware/validation");
-const cati_dto_1 = require("../dto/cati.dto");
+const telecaller_wise_data_controller_1 = require("@/controllers/telecaller-wise-data.controller");
+const auth_1 = require("@/middleware/auth");
+const validation_1 = require("@/middleware/validation");
+const cati_dto_1 = require("@/dto/cati.dto");
 const router = (0, express_1.Router)();
 const telecallerWiseDataController = new telecaller_wise_data_controller_1.TelecallerWiseDataController();
 /**

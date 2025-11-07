@@ -1,7 +1,7 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.DemographicsCasteRepository = void 0;
-const analytics_1 = require("../../database/analytics");
+const analytics_1 = require("@/database/analytics");
 /**
  * Demographics Caste Repository
  * Handles data access for caste-wise demographic analysis across all administrative levels

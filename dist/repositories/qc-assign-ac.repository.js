@@ -1,0 +1,416 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.QcAssignAcRepository = void 0;
+const analytics_1 = require("@/database/analytics");
+const logger_1 = require("@/utils/logger");
+class QcAssignAcRepository {
+    /**
+     * Assign AC interviews to QC user
+     * Finds interviews with status=40, matching ac_code, and qc_id=null
+     * Randomly assigns 150 rows and updates qc_id
+     */
+    async assignAcToQc(assignData) {
+        logger_1.logger.debug('Assigning AC to QC user', { assignData });
+        try {
+            // Step 1: Check how many interviews are available for assignment
+            const countQuery = `
+        SELECT COUNT(*) as available_count
+        FROM interview
+        WHERE status = 40
+        AND ac_code = ?
+        AND (qc_id IS NULL OR qc_id = 0)
+      `;
+            const countResult = await (0, analytics_1.executeAnalyticsQueryOne)(countQuery, [assignData.ac_code]);
+            const availableCount = countResult?.available_count || 0;
+            if (availableCount === 0) {
+                return {
+                    success: false,
+                    message: 'No interviews available for assignment with the specified criteria'
+                };
+            }
+            // Step 2: Get 150 random interview server_ids (or less if not enough available)
+            const limitCount = Math.min(150, availableCount);
+            const selectQuery = `
+        SELECT server_id
+        FROM interview
+        WHERE status = 40
+        AND ac_code = ?
+        AND (qc_id IS NULL OR qc_id = 0)
+        ORDER BY RAND()
+        LIMIT ?
+      `;
+            const selectedInterviews = await (0, analytics_1.executeAnalyticsQueryNonPrepared)(selectQuery, [assignData.ac_code, limitCount]);
+            if (selectedInterviews.length === 0) {
+                return {
+                    success: false,
+                    message: 'No interviews found to assign'
+                };
+            }
+            // Step 3: Update the selected interviews with qc_id and audio_qc_assigned_date
+            const interviewIds = selectedInterviews.map(row => row.server_id);
+            const placeholders = interviewIds.map(() => '?').join(',');
+            const assignedDate = new Date().toISOString().split('T')[0]; // Today's date in YYYY-MM-DD format
+            const updateQuery = `
+        UPDATE interview
+        SET qc_id = ?, 
+            audio_qc_assigned_date = ?
+        WHERE server_id IN (${placeholders})
+      `;
+            const updateResult = await (0, analytics_1.executeAnalyticsUpdate)(updateQuery, [assignData.qc_id, assignedDate, ...interviewIds]);
+            logger_1.logger.info('AC interviews assigned to QC user successfully', {
+                qc_id: assignData.qc_id,
+                ac_code: assignData.ac_code,
+                assigned_count: updateResult.affectedRows,
+                available_count: availableCount,
+                audio_qc_assigned_date: assignedDate
+            });
+            return {
+                success: true,
+                message: `Successfully assigned ${updateResult.affectedRows} interviews to QC user`,
+                data: {
+                    qc_id: assignData.qc_id,
+                    ac_code: assignData.ac_code,
+                    assigned_count: updateResult.affectedRows,
+                    available_count: availableCount,
+                    audio_qc_assigned_date: assignedDate
+                }
+            };
+        }
+        catch (error) {
+            logger_1.logger.error('Error assigning AC to QC user', { assignData, error });
+            throw error;
+        }
+    }
+    /**
+     * Unassign AC interviews from QC user
+     * Finds interviews with audio_qc_status=3, matching qc_id and ac_code
+     * Sets qc_id and audio_qc_assigned_date to NULL
+     */
+    async unassignAcFromQc(unassignData) {
+        logger_1.logger.debug('Unassigning AC from QC user', { unassignData });
+        try {
+            // Step 1: Check how many interviews match the criteria
+            const countQuery = `
+        SELECT COUNT(*) as unassign_count
+        FROM interview
+        WHERE audio_qc_status = 3
+        AND qc_id = ?
+        AND ac_code = ?
+      `;
+            const countResult = await (0, analytics_1.executeAnalyticsQueryOne)(countQuery, [unassignData.qc_id, unassignData.ac_code]);
+            const unassignCount = countResult?.unassign_count || 0;
+            if (unassignCount === 0) {
+                return {
+                    success: false,
+                    message: 'No interviews found with audio_qc_status=3 for the specified QC user and AC code'
+                };
+            }
+            // Step 2: Update interviews - set qc_id and audio_qc_assigned_date to NULL
+            const updateQuery = `
+        UPDATE interview
+        SET qc_id = NULL, 
+            audio_qc_assigned_date = NULL
+        WHERE audio_qc_status = 3
+        AND qc_id = ?
+        AND ac_code = ?
+      `;
+            const updateResult = await (0, analytics_1.executeAnalyticsUpdate)(updateQuery, [unassignData.qc_id, unassignData.ac_code]);
+            logger_1.logger.info('AC interviews unassigned from QC user successfully', {
+                qc_id: unassignData.qc_id,
+                ac_code: unassignData.ac_code,
+                unassigned_count: updateResult.affectedRows
+            });
+            return {
+                success: true,
+                message: `Successfully unassigned ${updateResult.affectedRows} interviews from QC user`,
+                data: {
+                    qc_id: unassignData.qc_id,
+                    ac_code: unassignData.ac_code,
+                    unassigned_count: updateResult.affectedRows
+                }
+            };
+        }
+        catch (error) {
+            logger_1.logger.error('Error unassigning AC from QC user', { unassignData, error });
+            throw error;
+        }
+    }
+    /**
+     * Get assignment statistics for a QC user and AC code
+     */
+    async getAssignmentStats(qc_id, ac_code) {
+        try {
+            const statsQuery = `
+        SELECT 
+          COUNT(*) as total_assigned,
+          SUM(CASE WHEN status = 40 THEN 1 ELSE 0 END) as pending_count,
+          SUM(CASE WHEN status > 40 THEN 1 ELSE 0 END) as completed_count
+        FROM interview
+        WHERE qc_id = ? AND ac_code = ?
+      `;
+            const stats = await (0, analytics_1.executeAnalyticsQueryOne)(statsQuery, [qc_id, ac_code]);
+            return stats;
+        }
+        catch (error) {
+            logger_1.logger.error('Error getting assignment stats', { qc_id, ac_code, error });
+            throw error;
+        }
+    }
+    /**
+     * Get QC user interview statistics grouped by AC code
+     * Gets statistics for interviews assigned to a QC user, broken down by AC
+     */
+    async getQcUserInterviewStatistics(qc_id) {
+        try {
+            logger_1.logger.debug('Getting QC user interview statistics', { qc_id });
+            const statsQuery = `
+        SELECT 
+          i.ac_code,
+          COALESCE(ma.ac_name, '') as ac_name,
+          COUNT(*) as total_assigned,
+          SUM(CASE WHEN i.audio_qc_status = 1 THEN 1 ELSE 0 END) as total_pass,
+          SUM(CASE WHEN i.audio_qc_status = 2 THEN 1 ELSE 0 END) as total_fail,
+          SUM(CASE WHEN i.audio_qc_status = 3 THEN 1 ELSE 0 END) as total_pending
+        FROM interview i
+        LEFT JOIN master_ac ma ON i.ac_code = ma.ac_code
+        WHERE i.status = 40 AND i.qc_id = ?
+        GROUP BY i.ac_code, ma.ac_name
+        ORDER BY i.ac_code ASC
+      `;
+            const results = await (0, analytics_1.executeAnalyticsQuery)(statsQuery, [qc_id]);
+            const statisticsData = results.map((row) => ({
+                ac_code: row.ac_code,
+                ac_name: row.ac_name || '',
+                total_assigned: row.total_assigned || 0,
+                total_pass: row.total_pass || 0,
+                total_fail: row.total_fail || 0,
+                total_pending: row.total_pending || 0
+            }));
+            const statistics = {
+                qc_id,
+                data: statisticsData
+            };
+            logger_1.logger.info('QC user interview statistics retrieved successfully', {
+                qc_id,
+                total_acs: statisticsData.length,
+                total_assigned: statisticsData.reduce((sum, item) => sum + item.total_assigned, 0)
+            });
+            return statistics;
+        }
+        catch (error) {
+            logger_1.logger.error('Error getting QC user interview statistics', { qc_id, error });
+            throw error;
+        }
+    }
+    /**
+     * Get interview list for QC user with filters and pagination
+     */
+    async getQcInterviewList(filters) {
+        try {
+            logger_1.logger.debug('Getting QC interview list', { filters });
+            // Build WHERE clause
+            const conditions = ['i.qc_id = ?'];
+            const params = [filters.qc_id];
+            if (filters.audio_qc_status !== undefined) {
+                conditions.push('i.audio_qc_status = ?');
+                params.push(filters.audio_qc_status);
+            }
+            if (filters.gps_qc_status !== undefined) {
+                conditions.push('i.gps_qc_status = ?');
+                params.push(filters.gps_qc_status);
+            }
+            const whereClause = `WHERE ${conditions.join(' AND ')}`;
+            // Get total count
+            const countQuery = `
+        SELECT COUNT(*) as total
+        FROM interview i
+        ${whereClause}
+      `;
+            const countResult = await (0, analytics_1.executeAnalyticsQueryOne)(countQuery, params);
+            const total = countResult?.total || 0;
+            // Get paginated results
+            const page = filters.page || 1;
+            const limit = filters.limit || 10;
+            const offset = (page - 1) * limit;
+            const listQuery = `
+        SELECT 
+          i.ac_code,
+          COALESCE(ma.ac_name, '') as ac_name,
+          i.server_id
+        FROM interview i
+        LEFT JOIN master_ac ma ON i.ac_code = ma.ac_code
+        ${whereClause}
+        ORDER BY i.server_id ASC
+        LIMIT ? OFFSET ?
+      `;
+            const results = await (0, analytics_1.executeAnalyticsQueryNonPrepared)(listQuery, [...params, limit, offset]);
+            const interviews = results.map((row) => ({
+                ac_code: row.ac_code,
+                ac_name: row.ac_name || '',
+                server_id: row.server_id
+            }));
+            logger_1.logger.info('QC interview list retrieved successfully', {
+                qc_id: filters.qc_id,
+                total,
+                page,
+                limit,
+                results_count: interviews.length
+            });
+            return {
+                data: interviews,
+                pagination: {
+                    page,
+                    limit,
+                    total,
+                    totalPages: Math.ceil(total / limit)
+                }
+            };
+        }
+        catch (error) {
+            logger_1.logger.error('Error getting QC interview list', { filters, error });
+            throw error;
+        }
+    }
+    /**
+     * Update interview QC status
+     */
+    async updateInterviewQcStatus(serverId, updateData) {
+        try {
+            logger_1.logger.debug('Updating interview QC status', { serverId, updateData });
+            // Check if interview exists
+            const checkQuery = `
+        SELECT server_id, audio_qc_status, gps_qc_status
+        FROM interview
+        WHERE server_id = ?
+      `;
+            const existingInterview = await (0, analytics_1.executeAnalyticsQueryOne)(checkQuery, [serverId]);
+            if (!existingInterview) {
+                return {
+                    success: false,
+                    message: `Interview with server_id ${serverId} not found`
+                };
+            }
+            // Build update query dynamically
+            const updateFields = [];
+            const updateParams = [];
+            if (updateData.audio_qc_status !== undefined) {
+                updateFields.push('audio_qc_status = ?');
+                updateParams.push(updateData.audio_qc_status);
+            }
+            if (updateData.gps_qc_status !== undefined) {
+                updateFields.push('gps_qc_status = ?');
+                updateParams.push(updateData.gps_qc_status);
+            }
+            if (updateData.audio_qc_rejection_level !== undefined) {
+                updateFields.push('audio_qc_rejection_level = ?');
+                updateParams.push(updateData.audio_qc_rejection_level);
+            }
+            if (updateData.audio_qc_assigned_date !== undefined) {
+                updateFields.push('audio_qc_assigned_date = ?');
+                updateParams.push(updateData.audio_qc_assigned_date);
+            }
+            if (updateData.qc_audio_status !== undefined) {
+                updateFields.push('qc_audio_status = ?');
+                updateParams.push(updateData.qc_audio_status);
+            }
+            if (updateData.qc_q2 !== undefined) {
+                updateFields.push('qc_q2 = ?');
+                updateParams.push(updateData.qc_q2);
+            }
+            if (updateData.qc_q3 !== undefined) {
+                updateFields.push('qc_q3 = ?');
+                updateParams.push(updateData.qc_q3);
+            }
+            if (updateData.qc_q4 !== undefined) {
+                updateFields.push('qc_q4 = ?');
+                updateParams.push(updateData.qc_q4);
+            }
+            if (updateData.qc_q5 !== undefined) {
+                updateFields.push('qc_q5 = ?');
+                updateParams.push(updateData.qc_q5);
+            }
+            if (updateData.qc_q6 !== undefined) {
+                updateFields.push('qc_q6 = ?');
+                updateParams.push(updateData.qc_q6);
+            }
+            if (updateData.qc_q7 !== undefined) {
+                updateFields.push('qc_q7 = ?');
+                updateParams.push(updateData.qc_q7);
+            }
+            if (updateData.qc_q8 !== undefined) {
+                updateFields.push('qc_q8 = ?');
+                updateParams.push(updateData.qc_q8);
+            }
+            if (updateData.audio_qc_complete_date !== undefined) {
+                updateFields.push('audio_qc_complete_date = ?');
+                updateParams.push(updateData.audio_qc_complete_date);
+            }
+            if (updateFields.length === 0) {
+                return {
+                    success: false,
+                    message: 'No fields to update. Please provide at least one field to update'
+                };
+            }
+            // Add server_id to params
+            updateParams.push(serverId);
+            const updateQuery = `
+        UPDATE interview
+        SET ${updateFields.join(', ')}
+        WHERE server_id = ?
+      `;
+            const updateResult = await (0, analytics_1.executeAnalyticsUpdate)(updateQuery, updateParams);
+            if (updateResult.affectedRows === 0) {
+                return {
+                    success: false,
+                    message: 'Failed to update interview'
+                };
+            }
+            logger_1.logger.info('Interview QC status updated successfully', {
+                serverId,
+                fieldsUpdated: updateFields,
+                affectedRows: updateResult.affectedRows,
+                updateData
+            });
+            return {
+                success: true,
+                message: 'Interview QC status updated successfully',
+                data: {
+                    server_id: serverId,
+                    audio_qc_status: updateData.audio_qc_status,
+                    gps_qc_status: updateData.gps_qc_status
+                }
+            };
+        }
+        catch (error) {
+            logger_1.logger.error('Error updating interview QC status', { serverId, updateData, error });
+            throw error;
+        }
+    }
+    /**
+     * Get interview QC details by server_id (for verification)
+     */
+    async getInterviewQcDetails(serverId) {
+        try {
+            const query = `
+        SELECT 
+          server_id,
+          qc_id,
+          audio_qc_status,
+          audio_qc_rejection_level,
+          audio_qc_assigned_date,
+          qc_audio_status,
+          qc_q2, qc_q3, qc_q4, qc_q5, qc_q6, qc_q7, qc_q8,
+          audio_qc_complete_date
+        FROM interview
+        WHERE server_id = ?
+      `;
+            const result = await (0, analytics_1.executeAnalyticsQueryOne)(query, [serverId]);
+            return result;
+        }
+        catch (error) {
+            logger_1.logger.error('Error fetching interview QC details', { serverId, error });
+            throw error;
+        }
+    }
+}
+exports.QcAssignAcRepository = QcAssignAcRepository;

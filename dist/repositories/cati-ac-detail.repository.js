@@ -1,8 +1,8 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.CatiAcDetailRepository = void 0;
-const cati_1 = require("../database/cati");
-const logger_1 = require("../utils/logger");
+const cati_1 = require("@/database/cati");
+const logger_1 = require("@/utils/logger");
 /**
  * Repository for CATI AC Detail operations
  */

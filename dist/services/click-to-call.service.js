@@ -5,9 +5,9 @@ var __importDefault = (this && this.__importDefault) || function (mod) {
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.ClickToCallService = void 0;
 const axios_1 = __importDefault(require("axios"));
-const environment_1 = require("../config/environment");
-const logger_1 = require("../utils/logger");
-const errors_1 = require("../utils/errors");
+const environment_1 = require("@/config/environment");
+const logger_1 = require("@/utils/logger");
+const errors_1 = require("@/utils/errors");
 class ClickToCallService {
     config = environment_1.externalApiConfig.sarvCtc;
     timeout = 30000; // 30 seconds

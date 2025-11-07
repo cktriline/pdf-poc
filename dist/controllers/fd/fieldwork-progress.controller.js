@@ -5,10 +5,10 @@
  */
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.FieldworkProgressController = void 0;
-const fieldwork_progress_service_1 = require("../../services/fd/fieldwork-progress.service");
-const response_1 = require("../../utils/response");
-const error_handler_1 = require("../../utils/error-handler");
-const logger_1 = require("../../utils/logger");
+const fieldwork_progress_service_1 = require("@/services/fd/fieldwork-progress.service");
+const response_1 = require("@/utils/response");
+const error_handler_1 = require("@/utils/error-handler");
+const logger_1 = require("@/utils/logger");
 class FieldworkProgressController {
     service;
     constructor() {

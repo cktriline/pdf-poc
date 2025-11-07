@@ -1,10 +1,10 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.CatiSurveyCallingInterviewService = void 0;
-const cati_survey_calling_interview_repository_1 = require("../repositories/cati-survey-calling-interview.repository");
-const logger_1 = require("../utils/logger");
-const errors_1 = require("../utils/errors");
-const environment_1 = require("../config/environment");
+const cati_survey_calling_interview_repository_1 = require("@/repositories/cati-survey-calling-interview.repository");
+const logger_1 = require("@/utils/logger");
+const errors_1 = require("@/utils/errors");
+const environment_1 = require("@/config/environment");
 class CatiSurveyCallingInterviewService {
     repository;
     constructor() {

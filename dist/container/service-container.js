@@ -5,40 +5,40 @@
  */
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.getRoleRepository = exports.getUserRepository = exports.getJWTService = exports.getRoleService = exports.getUserService = exports.getAuthService = exports.getMasterPollingStationDynamicController = exports.getMasterPollingStationDynamicRepository = exports.getMasterPollingStationDynamicService = exports.getTeamRegistrationController = exports.getTeamRegistrationRepository = exports.getTeamRegistrationService = exports.getMasterACIndexController = exports.getMasterACIndexRepository = exports.getMasterACIndexService = exports.getGPSMapController = exports.getGPSMapRepository = exports.getGPSMapService = exports.getMasterPollingStationController = exports.getMasterPollingStationRepository = exports.getMasterPollingStationService = exports.getMasterACCasteController = exports.getMasterACCasteRepository = exports.getMasterACCasteService = exports.getMasterACController = exports.getMasterACRepository = exports.getMasterACService = exports.getInterviewDetailController = exports.getInterviewDetailRepository = exports.getInterviewDetailService = exports.getAnalyticsRepository = exports.getAnalyticsService = exports.container = exports.ServiceContainer = void 0;
-const analytics_service_1 = require("../services/analytics.service");
-const analytics_repository_1 = require("../repositories/analytics.repository");
-const auth_service_1 = require("../services/auth.service");
-const user_service_1 = require("../services/user.service");
-const role_service_1 = require("../services/role.service");
-const jwt_service_1 = require("../services/jwt.service");
-const user_repository_1 = require("../repositories/user.repository");
-const role_repository_1 = require("../repositories/role.repository");
-const interview_detail_service_1 = require("../services/interview-detail.service");
-const interview_detail_repository_1 = require("../repositories/interview-detail.repository");
-const interview_detail_controller_1 = require("../controllers/analytics/interview-detail.controller");
-const master_ac_service_1 = require("../services/master-ac.service");
-const master_ac_repository_1 = require("../repositories/master-ac.repository");
-const master_ac_controller_1 = require("../controllers/analytics/master-ac.controller");
-const master_ac_caste_service_1 = require("../services/master-ac-caste.service");
-const master_ac_caste_repository_1 = require("../repositories/master-ac-caste.repository");
-const master_ac_caste_controller_1 = require("../controllers/analytics/master-ac-caste.controller");
-const master_polling_station_service_1 = require("../services/master-polling-station.service");
-const master_polling_station_repository_1 = require("../repositories/master-polling-station.repository");
-const master_polling_station_controller_1 = require("../controllers/analytics/master-polling-station.controller");
-const gps_map_service_1 = require("../services/gps-map.service");
-const gps_map_repository_1 = require("../repositories/gps-map.repository");
-const gps_map_controller_1 = require("../controllers/analytics/gps-map.controller");
-const master_ac_index_service_1 = require("../services/master-ac-index.service");
-const master_ac_index_repository_1 = require("../repositories/master-ac-index.repository");
-const master_ac_index_controller_1 = require("../controllers/analytics/master-ac-index.controller");
+const analytics_service_1 = require("@/services/analytics.service");
+const analytics_repository_1 = require("@/repositories/analytics.repository");
+const auth_service_1 = require("@/services/auth.service");
+const user_service_1 = require("@/services/user.service");
+const role_service_1 = require("@/services/role.service");
+const jwt_service_1 = require("@/services/jwt.service");
+const user_repository_1 = require("@/repositories/user.repository");
+const role_repository_1 = require("@/repositories/role.repository");
+const interview_detail_service_1 = require("@/services/interview-detail.service");
+const interview_detail_repository_1 = require("@/repositories/interview-detail.repository");
+const interview_detail_controller_1 = require("@/controllers/analytics/interview-detail.controller");
+const master_ac_service_1 = require("@/services/master-ac.service");
+const master_ac_repository_1 = require("@/repositories/master-ac.repository");
+const master_ac_controller_1 = require("@/controllers/analytics/master-ac.controller");
+const master_ac_caste_service_1 = require("@/services/master-ac-caste.service");
+const master_ac_caste_repository_1 = require("@/repositories/master-ac-caste.repository");
+const master_ac_caste_controller_1 = require("@/controllers/analytics/master-ac-caste.controller");
+const master_polling_station_service_1 = require("@/services/master-polling-station.service");
+const master_polling_station_repository_1 = require("@/repositories/master-polling-station.repository");
+const master_polling_station_controller_1 = require("@/controllers/analytics/master-polling-station.controller");
+const gps_map_service_1 = require("@/services/gps-map.service");
+const gps_map_repository_1 = require("@/repositories/gps-map.repository");
+const gps_map_controller_1 = require("@/controllers/analytics/gps-map.controller");
+const master_ac_index_service_1 = require("@/services/master-ac-index.service");
+const master_ac_index_repository_1 = require("@/repositories/master-ac-index.repository");
+const master_ac_index_controller_1 = require("@/controllers/analytics/master-ac-index.controller");
 // Team Registration imports
-const team_registration_service_1 = require("../services/team-registration.service");
-const team_registration_repository_1 = require("../repositories/team-registration.repository");
-const team_registration_controller_1 = require("../controllers/analytics/team-registration.controller");
+const team_registration_service_1 = require("@/services/team-registration.service");
+const team_registration_repository_1 = require("@/repositories/team-registration.repository");
+const team_registration_controller_1 = require("@/controllers/analytics/team-registration.controller");
 // Master Polling Station Dynamic imports
-const master_polling_station_dynamic_service_1 = require("../services/master-polling-station-dynamic.service");
-const master_polling_station_dynamic_repository_1 = require("../repositories/master-polling-station-dynamic.repository");
-const master_polling_station_dynamic_controller_1 = require("../controllers/analytics/master-polling-station-dynamic.controller");
+const master_polling_station_dynamic_service_1 = require("@/services/master-polling-station-dynamic.service");
+const master_polling_station_dynamic_repository_1 = require("@/repositories/master-polling-station-dynamic.repository");
+const master_polling_station_dynamic_controller_1 = require("@/controllers/analytics/master-polling-station-dynamic.controller");
 /**
  * Simple service container for dependency injection
  */

@@ -1,7 +1,7 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.EnumeratorWiseRepository = void 0;
-const analytics_1 = require("../../database/analytics");
+const analytics_1 = require("@/database/analytics");
 const base_repository_1 = require("../base.repository");
 class EnumeratorWiseRepository extends base_repository_1.BaseRepository {
     async getEnumeratorWiseReport(filters) {

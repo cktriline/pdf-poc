@@ -5,10 +5,10 @@
  */
 Object.defineProperty(exports, "__esModule", { value: true });
 const express_1 = require("express");
-const validation_1 = require("../../middleware/validation");
-const auth_1 = require("../../middleware/auth");
-const basic_demographics_controller_1 = require("../../controllers/fd/basic-demographics.controller");
-const basic_demographics_dto_1 = require("../../dto/fd/basic-demographics.dto");
+const validation_1 = require("@/middleware/validation");
+const auth_1 = require("@/middleware/auth");
+const basic_demographics_controller_1 = require("@/controllers/fd/basic-demographics.controller");
+const basic_demographics_dto_1 = require("@/dto/fd/basic-demographics.dto");
 const router = (0, express_1.Router)();
 /**
  * @swagger

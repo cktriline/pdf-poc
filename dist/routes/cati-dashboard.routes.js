@@ -1,8 +1,8 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 const express_1 = require("express");
-const cati_dashboard_controller_1 = require("../controllers/cati-dashboard.controller");
-const auth_1 = require("../middleware/auth");
+const cati_dashboard_controller_1 = require("@/controllers/cati-dashboard.controller");
+const auth_1 = require("@/middleware/auth");
 const router = (0, express_1.Router)();
 const catiDashboardController = new cati_dashboard_controller_1.CatiDashboardController();
 /**

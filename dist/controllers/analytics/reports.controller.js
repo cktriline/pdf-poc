@@ -1,10 +1,10 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.getACListForDropdown = exports.getPerformanceReport = void 0;
-const response_1 = require("../../utils/response");
-const logger_1 = require("../../utils/logger");
-const reports_service_1 = require("../../services/reports.service");
-const agency_filter_service_1 = require("../../services/agency-filter.service");
+const response_1 = require("@/utils/response");
+const logger_1 = require("@/utils/logger");
+const reports_service_1 = require("@/services/reports.service");
+const agency_filter_service_1 = require("@/services/agency-filter.service");
 const reportsService = new reports_service_1.ReportsService();
 const agencyFilterService = new agency_filter_service_1.AgencyFilterService();
 /**

@@ -1,13 +1,13 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.TeleformUserController = void 0;
-const teleform_user_service_1 = require("../services/teleform-user.service");
-const response_1 = require("../utils/response");
-const messages_1 = require("../constants/messages");
-const logger_1 = require("../utils/logger");
+const teleform_user_service_1 = require("@/services/teleform-user.service");
+const response_1 = require("@/utils/response");
+const messages_1 = require("@/constants/messages");
+const logger_1 = require("@/utils/logger");
 const class_validator_1 = require("class-validator");
 const class_transformer_1 = require("class-transformer");
-const teleform_user_dto_1 = require("../dto/teleform-user.dto");
+const teleform_user_dto_1 = require("@/dto/teleform-user.dto");
 /**
  * Teleform User Controller
  * Handles HTTP requests for teleform user management
@@ -44,6 +44,19 @@ class TeleformUserController {
             response_1.ResponseHelper.created(res, newUser, messages_1.MessageHelper.getSuccess('TELEFORM_USER', 'CREATE_SUCCESS'));
         }
         catch (error) {
+            logger_1.logger.error('Teleform user creation error', {
+                error: error.message || error,
+                statusCode: error.statusCode,
+                userId: req.user?.id,
+                body: req.body
+            });
+            // Handle AppError with proper status code and message
+            if (error.statusCode && error.statusCode === 409) {
+                return response_1.ResponseHelper.conflict(res, error.message);
+            }
+            if (error.statusCode) {
+                return response_1.ResponseHelper.error(res, error.message, error.statusCode);
+            }
             next(error);
         }
     };
@@ -139,6 +152,8 @@ class TeleformUserController {
                 mobile_number: dto.mobile_number,
                 name: dto.name,
                 form_id: dto.form_id,
+                fill_form: dto.fill_form,
+                qc: dto.qc,
                 supervisor_id: dto.supervisor_id,
                 agency_id: dto.agency_id,
                 telecalling_group_id: dto.telecalling_group_id,

@@ -13,7 +13,7 @@ var __metadata = (this && this.__metadata) || function (k, v) {
     if (typeof Reflect === "object" && typeof Reflect.metadata === "function") return Reflect.metadata(k, v);
 };
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.ErrorResponseDto = exports.SuccessResponseDto = exports.BroadcastLogDto = exports.BroadcastLogDetailDto = exports.SupervisorListDto = exports.InterviewersListDto = exports.QualityReportStatusListDto = exports.ReportLevelDto = exports.ReportDaysDto = exports.QuestionTypeSettingDto = exports.ProjectThemeSettingDto = exports.SurveyDatesSettingDto = exports.SampleSizeSettingDto = exports.CasteWiseDemographicDto = exports.SocialCategoryWiseDemographicDto = exports.ReligionWiseDemographicDto = exports.AgeWiseDemographicDto = exports.GenderWiseDemographicDto = exports.FilterOptionsDto = exports.PollingStationDataDto = exports.InterviewDetailDto = exports.GPSMapDataDto = exports.CombinedQCReportDto = exports.ReQCFailReportDto = exports.QCFailReportDto = exports.SampleStatisticsDto = exports.SurveyDatesDto = exports.PollingStationsProgressDto = exports.ACProgressDto = exports.StatusBreakdownDto = exports.DashboardOverviewDto = void 0;
+exports.AgencyListDto = exports.ACListForDropdownDto = exports.ErrorResponseDto = exports.SuccessResponseDto = exports.BroadcastLogDto = exports.BroadcastLogDetailDto = exports.SupervisorListDto = exports.InterviewersListDto = exports.QualityReportStatusListDto = exports.ReportLevelDto = exports.ReportDaysDto = exports.QuestionTypeSettingDto = exports.ProjectThemeSettingDto = exports.SurveyDatesSettingDto = exports.SampleSizeSettingDto = exports.CasteWiseDemographicDto = exports.SocialCategoryWiseDemographicDto = exports.ReligionWiseDemographicDto = exports.AgeWiseDemographicDto = exports.GenderWiseDemographicDto = exports.FilterOptionsDto = exports.PollingStationDataDto = exports.InterviewDetailDto = exports.GPSMapDataDto = exports.CombinedQCReportDto = exports.ReQCFailReportDto = exports.QCFailReportDto = exports.SampleStatisticsDto = exports.SurveyDatesDto = exports.PollingStationsProgressDto = exports.ACProgressDto = exports.StatusBreakdownDto = exports.DashboardOverviewDto = void 0;
 require("reflect-metadata");
 const class_validator_1 = require("class-validator");
 const class_transformer_1 = require("class-transformer");
@@ -377,3 +377,16 @@ class ErrorResponseDto {
     }
 }
 exports.ErrorResponseDto = ErrorResponseDto;
+class ACListForDropdownDto {
+    agency_id;
+}
+exports.ACListForDropdownDto = ACListForDropdownDto;
+__decorate([
+    (0, class_validator_1.IsOptional)(),
+    (0, class_transformer_1.Transform)(({ value }) => parseInt(value)),
+    (0, class_validator_1.IsNumber)(),
+    __metadata("design:type", Number)
+], ACListForDropdownDto.prototype, "agency_id", void 0);
+class AgencyListDto {
+}
+exports.AgencyListDto = AgencyListDto;

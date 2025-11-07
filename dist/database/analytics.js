@@ -3,10 +3,10 @@ var __importDefault = (this && this.__importDefault) || function (mod) {
     return (mod && mod.__esModule) ? mod : { "default": mod };
 };
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.closeAnalyticsConnection = exports.executeAnalyticsTransaction = exports.executeAnalyticsUpdate = exports.executeAnalyticsInsert = exports.executeAnalyticsQueryOne = exports.executeAnalyticsQuery = exports.testAnalyticsConnection = exports.analyticsPool = void 0;
+exports.closeAnalyticsConnection = exports.executeAnalyticsTransaction = exports.executeAnalyticsUpdate = exports.executeAnalyticsInsert = exports.executeAnalyticsQueryOne = exports.executeAnalyticsQueryNonPrepared = exports.executeAnalyticsQuery = exports.testAnalyticsConnection = exports.analyticsPool = void 0;
 const promise_1 = __importDefault(require("mysql2/promise"));
-const environment_1 = require("../config/environment");
-const logger_1 = require("../utils/logger");
+const environment_1 = require("@/config/environment");
+const logger_1 = require("@/utils/logger");
 /**
  * Analytics database connection pool configuration
  */
@@ -61,6 +61,21 @@ const executeAnalyticsQuery = async (query, params = []) => {
     }
 };
 exports.executeAnalyticsQuery = executeAnalyticsQuery;
+/**
+ * Execute a query using query() instead of execute() (non-prepared statement)
+ * Use this for queries that have issues with MySQL prepared statements
+ */
+const executeAnalyticsQueryNonPrepared = async (query, params = []) => {
+    try {
+        const [results] = await exports.analyticsPool.query(query, params);
+        return results;
+    }
+    catch (error) {
+        logger_1.logger.error('Analytics query (non-prepared) execution failed:', { query, params, error });
+        throw error;
+    }
+};
+exports.executeAnalyticsQueryNonPrepared = executeAnalyticsQueryNonPrepared;
 /**
  * Execute a query and return the first result
  */

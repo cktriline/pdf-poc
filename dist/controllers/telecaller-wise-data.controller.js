@@ -1,9 +1,9 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.TelecallerWiseDataController = void 0;
-const telecaller_wise_data_service_1 = require("../services/telecaller-wise-data.service");
-const response_1 = require("../utils/response");
-const logger_1 = require("../utils/logger");
+const telecaller_wise_data_service_1 = require("@/services/telecaller-wise-data.service");
+const response_1 = require("@/utils/response");
+const logger_1 = require("@/utils/logger");
 class TelecallerWiseDataController {
     service;
     constructor() {

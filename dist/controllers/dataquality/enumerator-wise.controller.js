@@ -1,9 +1,9 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.getEnumeratorWiseReport = void 0;
-const enumerator_wise_service_1 = require("../../services/dataquality/enumerator-wise.service");
-const response_1 = require("../../utils/response");
-const logger_1 = require("../../utils/logger");
+const enumerator_wise_service_1 = require("@/services/dataquality/enumerator-wise.service");
+const response_1 = require("@/utils/response");
+const logger_1 = require("@/utils/logger");
 /**
  * @swagger
  * tags:

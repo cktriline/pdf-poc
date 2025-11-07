@@ -1,9 +1,9 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.getAssignedAcReport = void 0;
-const assigned_ac_report_service_1 = require("../../services/dataquality/assigned-ac-report.service");
-const response_1 = require("../../utils/response");
-const logger_1 = require("../../utils/logger");
+const assigned_ac_report_service_1 = require("@/services/dataquality/assigned-ac-report.service");
+const response_1 = require("@/utils/response");
+const logger_1 = require("@/utils/logger");
 /**
  * @swagger
  * tags:

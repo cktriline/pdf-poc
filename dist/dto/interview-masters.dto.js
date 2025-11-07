@@ -9,7 +9,7 @@ var __metadata = (this && this.__metadata) || function (k, v) {
     if (typeof Reflect === "object" && typeof Reflect.metadata === "function") return Reflect.metadata(k, v);
 };
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.InterviewAssignedListResponseDto = exports.InterviewAssignedItemDto = exports.InterviewMasterUpdateFormDto = exports.InterviewMasterUpdateResponseDto = exports.UserACAssignmentResultDto = exports.BulkACAssignmentResponseDto = exports.UserACAssignmentDto = exports.BulkACAssignmentDto = exports.SingleUserACAssignmentDto = exports.InterviewMasterACUpdateDto = exports.InterviewMasterUpdateDto = exports.InterviewMasterStatsDto = exports.InterviewMastersQueryDto = exports.InterviewMastersListResponseDto = exports.InterviewMasterDto = void 0;
+exports.InterviewAssignedListResponseDto = exports.InterviewAssignedListQueryDto = exports.InterviewAssignedItemDto = exports.InterviewMasterUpdateFormDto = exports.InterviewMasterUpdateResponseDto = exports.UserACAssignmentResultDto = exports.BulkACAssignmentResponseDto = exports.UserACAssignmentDto = exports.BulkACAssignmentDto = exports.SingleUserACAssignmentDto = exports.InterviewMasterACUpdateDto = exports.InterviewMasterUpdateDto = exports.InterviewMasterStatsDto = exports.InterviewMastersQueryDto = exports.InterviewMastersListResponseDto = exports.InterviewMasterDto = void 0;
 const class_validator_1 = require("class-validator");
 const class_transformer_1 = require("class-transformer");
 /**
@@ -92,6 +92,7 @@ class InterviewMastersQueryDto {
     search;
     is_active;
     login_id;
+    fullname;
 }
 exports.InterviewMastersQueryDto = InterviewMastersQueryDto;
 __decorate([
@@ -127,6 +128,12 @@ __decorate([
     (0, class_validator_1.Length)(1, 100),
     __metadata("design:type", String)
 ], InterviewMastersQueryDto.prototype, "login_id", void 0);
+__decorate([
+    (0, class_validator_1.IsOptional)(),
+    (0, class_validator_1.IsString)(),
+    (0, class_validator_1.Length)(1, 255),
+    __metadata("design:type", String)
+], InterviewMastersQueryDto.prototype, "fullname", void 0);
 /**
  * DTO for Interview Master statistics
  */
@@ -420,6 +427,33 @@ __decorate([
     (0, class_validator_1.IsInt)({ each: true }),
     __metadata("design:type", Array)
 ], InterviewAssignedItemDto.prototype, "assigned_ac", void 0);
+/**
+ * DTO for Interview Assigned List query parameters
+ */
+class InterviewAssignedListQueryDto {
+    fullname;
+    login_id;
+    agency_name;
+}
+exports.InterviewAssignedListQueryDto = InterviewAssignedListQueryDto;
+__decorate([
+    (0, class_validator_1.IsOptional)(),
+    (0, class_validator_1.IsString)(),
+    (0, class_validator_1.Length)(1, 255),
+    __metadata("design:type", String)
+], InterviewAssignedListQueryDto.prototype, "fullname", void 0);
+__decorate([
+    (0, class_validator_1.IsOptional)(),
+    (0, class_validator_1.IsString)(),
+    (0, class_validator_1.Length)(1, 100),
+    __metadata("design:type", String)
+], InterviewAssignedListQueryDto.prototype, "login_id", void 0);
+__decorate([
+    (0, class_validator_1.IsOptional)(),
+    (0, class_validator_1.IsString)(),
+    (0, class_validator_1.Length)(1, 255),
+    __metadata("design:type", String)
+], InterviewAssignedListQueryDto.prototype, "agency_name", void 0);
 /**
  * DTO for Interview Assigned List response
  */

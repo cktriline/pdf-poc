@@ -1,10 +1,10 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 const express_1 = require("express");
-const internal_dashboard_controller_1 = require("../../controllers/fd/internal-dashboard.controller");
-const auth_1 = require("../../middleware/auth");
-const validation_1 = require("../../middleware/validation");
-const internal_dashboard_dto_1 = require("../../dto/fd/internal-dashboard.dto");
+const internal_dashboard_controller_1 = require("@/controllers/fd/internal-dashboard.controller");
+const auth_1 = require("@/middleware/auth");
+const validation_1 = require("@/middleware/validation");
+const internal_dashboard_dto_1 = require("@/dto/fd/internal-dashboard.dto");
 /**
  * Internal Dashboard Routes
  * Routes for the Internal Dashboard module in the Bihar Poll 202504 survey system

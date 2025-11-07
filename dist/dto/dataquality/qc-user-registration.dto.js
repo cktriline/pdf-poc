@@ -9,7 +9,7 @@ var __metadata = (this && this.__metadata) || function (k, v) {
     if (typeof Reflect === "object" && typeof Reflect.metadata === "function") return Reflect.metadata(k, v);
 };
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.QCAssignmentDto = exports.QCUserUpdateDto = exports.QCUserRegistrationQueryDto = void 0;
+exports.QCAssignmentDto = exports.QCUserVerifyDto = exports.QCUserUpdateDto = exports.QCUserRegistrationQueryDto = void 0;
 const class_validator_1 = require("class-validator");
 const class_transformer_1 = require("class-transformer");
 class QCUserRegistrationQueryDto {
@@ -126,6 +126,21 @@ __decorate([
     (0, class_transformer_1.Transform)(({ value }) => value === undefined ? 0 : Number(value)),
     __metadata("design:type", Number)
 ], QCUserUpdateDto.prototype, "tele", void 0);
+class QCUserVerifyDto {
+    qc_id;
+    mobile_number;
+}
+exports.QCUserVerifyDto = QCUserVerifyDto;
+__decorate([
+    (0, class_validator_1.IsNumber)({}, { message: 'QC ID must be a number' }),
+    __metadata("design:type", Number)
+], QCUserVerifyDto.prototype, "qc_id", void 0);
+__decorate([
+    (0, class_validator_1.IsString)({ message: 'Mobile number must be a string' }),
+    (0, class_validator_1.MinLength)(10, { message: 'Mobile number must be at least 10 digits' }),
+    (0, class_validator_1.MaxLength)(10, { message: 'Mobile number must be exactly 10 digits' }),
+    __metadata("design:type", String)
+], QCUserVerifyDto.prototype, "mobile_number", void 0);
 class QCAssignmentDto {
     qc_user_id;
     ac_codes;

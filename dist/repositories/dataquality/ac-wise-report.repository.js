@@ -1,9 +1,9 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.AcWiseReportRepository = void 0;
-const analytics_1 = require("../../database/analytics");
+const analytics_1 = require("@/database/analytics");
 const base_repository_1 = require("../base.repository");
-const logger_1 = require("../../utils/logger");
+const logger_1 = require("@/utils/logger");
 class AcWiseReportRepository extends base_repository_1.BaseRepository {
     async getAcWiseReport() {
         try {

@@ -2,7 +2,7 @@
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.TeleformUserRepository = void 0;
 const base_repository_1 = require("./base.repository");
-const cati_1 = require("../database/cati");
+const cati_1 = require("@/database/cati");
 class TeleformUserRepository extends base_repository_1.BaseRepository {
     TABLE_NAME = 'teleform_user';
     /**
@@ -119,6 +119,14 @@ class TeleformUserRepository extends base_repository_1.BaseRepository {
                 if (filters.form_id) {
                     conditions.push('form_id = ?');
                     params.push(filters.form_id);
+                }
+                if (filters.fill_form !== undefined) {
+                    conditions.push('fill_form = ?');
+                    params.push(filters.fill_form);
+                }
+                if (filters.qc !== undefined) {
+                    conditions.push('qc = ?');
+                    params.push(filters.qc);
                 }
                 if (filters.supervisor_id) {
                     conditions.push('supervisor_id = ?');
@@ -240,6 +248,14 @@ class TeleformUserRepository extends base_repository_1.BaseRepository {
                 if (filters.form_id) {
                     conditions.push('form_id = ?');
                     params.push(filters.form_id);
+                }
+                if (filters.fill_form !== undefined) {
+                    conditions.push('fill_form = ?');
+                    params.push(filters.fill_form);
+                }
+                if (filters.qc !== undefined) {
+                    conditions.push('qc = ?');
+                    params.push(filters.qc);
                 }
                 if (filters.supervisor_id) {
                     conditions.push('supervisor_id = ?');

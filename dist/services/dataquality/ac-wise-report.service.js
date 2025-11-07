@@ -1,8 +1,8 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.AcWiseReportService = void 0;
-const ac_wise_report_repository_1 = require("../../repositories/dataquality/ac-wise-report.repository");
-const logger_1 = require("../../utils/logger");
+const ac_wise_report_repository_1 = require("@/repositories/dataquality/ac-wise-report.repository");
+const logger_1 = require("@/utils/logger");
 class AcWiseReportService {
     acWiseReportRepository;
     constructor() {

@@ -1,9 +1,9 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.getMasterPollingStationData = exports.getInterviewGPSData = exports.getInterviewAudioFiles = exports.getInterviewFilterOptions = exports.getInterviewDetailData = exports.getFilterOptions = exports.getPollingStationData = exports.getInterviewDetail = exports.getGPSMapData = void 0;
-const response_1 = require("../../utils/response");
-const logger_1 = require("../../utils/logger");
-const analytics_1 = require("../../database/analytics");
+const response_1 = require("@/utils/response");
+const logger_1 = require("@/utils/logger");
+const analytics_1 = require("@/database/analytics");
 /**
  * GPS Controller
  * PRIMARY USED IN PMT DASHBOARD - GPS and map-related functionality

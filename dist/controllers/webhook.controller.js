@@ -1,10 +1,10 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.WebhookController = void 0;
-const webhook_service_1 = require("../services/webhook.service");
-const response_1 = require("../utils/response");
-const messages_1 = require("../constants/messages");
-const logger_1 = require("../utils/logger");
+const webhook_service_1 = require("@/services/webhook.service");
+const response_1 = require("@/utils/response");
+const messages_1 = require("@/constants/messages");
+const logger_1 = require("@/utils/logger");
 /**
  * Webhook Controller
  * Handles webhook verification and call report processing

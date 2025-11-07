@@ -52,9 +52,9 @@ const environmentSchema = z.object({
   EXTERNAL_API_KEY: z.string().optional(),
 
   // Sarv Click-to-Call Configuration
-  SARV_CTC_BASE_URL: z.string().url(),
-  SARV_CTC_USER_ID: z.string().min(1),
-  SARV_CTC_TOKEN: z.string().min(1),
+  SARV_CTC_BASE_URL: z.string().url().default('https://s-ct3.sarv.com/v2'),
+  SARV_CTC_USER_ID: z.string().default(''),
+  SARV_CTC_TOKEN: z.string().default(''),
 
   // CORS Configuration
   CORS_ORIGIN: z.string().default('http://localhost:3000'),

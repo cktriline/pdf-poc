@@ -1,9 +1,9 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.getCombinedQCReport = exports.getReQCFailReport = exports.getQCFailReport = void 0;
-const response_1 = require("../../utils/response");
-const logger_1 = require("../../utils/logger");
-const analytics_1 = require("../../database/analytics");
+const response_1 = require("@/utils/response");
+const logger_1 = require("@/utils/logger");
+const analytics_1 = require("@/database/analytics");
 /**
  * QC Controller
  * PRIMARY USED IN PMT DASHBOARD - Quality Control and Re-QC reports

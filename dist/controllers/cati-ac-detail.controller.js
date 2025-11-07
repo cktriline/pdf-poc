@@ -1,10 +1,10 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.CatiAcDetailController = void 0;
-const cati_ac_detail_service_1 = require("../services/cati-ac-detail.service");
-const response_1 = require("../utils/response");
-const messages_1 = require("../constants/messages");
-const logger_1 = require("../utils/logger");
+const cati_ac_detail_service_1 = require("@/services/cati-ac-detail.service");
+const response_1 = require("@/utils/response");
+const messages_1 = require("@/constants/messages");
+const logger_1 = require("@/utils/logger");
 /**
  * Controller for CATI AC Detail operations
  */

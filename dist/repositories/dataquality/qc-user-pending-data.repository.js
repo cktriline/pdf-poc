@@ -5,9 +5,9 @@
  */
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.QCUserPendingDataRepository = void 0;
-const analytics_1 = require("../../database/analytics");
-const base_repository_1 = require("../../repositories/base.repository");
-const logger_1 = require("../../utils/logger");
+const analytics_1 = require("@/database/analytics");
+const base_repository_1 = require("@/repositories/base.repository");
+const logger_1 = require("@/utils/logger");
 class QCUserPendingDataRepository extends base_repository_1.BaseRepository {
     async getQCUserPendingData(filters) {
         try {

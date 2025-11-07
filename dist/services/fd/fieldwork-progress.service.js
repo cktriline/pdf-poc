@@ -5,9 +5,9 @@
  */
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.FieldworkProgressService = void 0;
-const fieldwork_progress_repository_1 = require("../../repositories/fd/fieldwork-progress.repository");
-const fieldwork_progress_interfaces_1 = require("../../interfaces/fd/fieldwork-progress.interfaces");
-const logger_1 = require("../../utils/logger");
+const fieldwork_progress_repository_1 = require("@/repositories/fd/fieldwork-progress.repository");
+const fieldwork_progress_interfaces_1 = require("@/interfaces/fd/fieldwork-progress.interfaces");
+const logger_1 = require("@/utils/logger");
 class FieldworkProgressService {
     repository;
     constructor() {

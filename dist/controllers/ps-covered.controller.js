@@ -1,9 +1,9 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.getPSCoveredTypes = exports.getPSCoveredReport = void 0;
-const response_1 = require("../utils/response");
-const logger_1 = require("../utils/logger");
-const ps_covered_service_1 = require("../services/ps-covered.service");
+const response_1 = require("@/utils/response");
+const logger_1 = require("@/utils/logger");
+const ps_covered_service_1 = require("@/services/ps-covered.service");
 const psCoveredService = new ps_covered_service_1.PSCoveredService();
 /**
  * @swagger

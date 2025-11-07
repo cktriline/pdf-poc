@@ -6,9 +6,9 @@
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.UserService = void 0;
 const base_service_1 = require("./base.service");
-const user_repository_1 = require("../repositories/user.repository");
-const role_repository_1 = require("../repositories/role.repository");
-const errors_1 = require("../utils/errors");
+const user_repository_1 = require("@/repositories/user.repository");
+const role_repository_1 = require("@/repositories/role.repository");
+const errors_1 = require("@/utils/errors");
 class UserService extends base_service_1.BaseService {
     userRepository;
     roleRepository;

@@ -5,7 +5,7 @@
  */
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.MasterPollingStationDynamicRepository = void 0;
-const mysql_1 = require("../database/mysql");
+const mysql_1 = require("@/database/mysql");
 const base_repository_1 = require("./base.repository");
 class MasterPollingStationDynamicRepository extends base_repository_1.BaseRepository {
     tableName = 'master_polling_station_dynamic';

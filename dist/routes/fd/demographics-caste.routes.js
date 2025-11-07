@@ -1,8 +1,8 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 const express_1 = require("express");
-const demographics_caste_controller_1 = require("../../controllers/fd/demographics-caste.controller");
-const auth_1 = require("../../middleware/auth");
+const demographics_caste_controller_1 = require("@/controllers/fd/demographics-caste.controller");
+const auth_1 = require("@/middleware/auth");
 /**
  * Demographics Caste Routes
  * Routes for caste-wise demographic analysis API

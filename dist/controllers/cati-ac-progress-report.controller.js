@@ -1,10 +1,10 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.CatiAcProgressReportController = void 0;
-const cati_ac_progress_report_service_1 = require("../services/cati-ac-progress-report.service");
-const response_1 = require("../utils/response");
-const messages_1 = require("../constants/messages");
-const logger_1 = require("../utils/logger");
+const cati_ac_progress_report_service_1 = require("@/services/cati-ac-progress-report.service");
+const response_1 = require("@/utils/response");
+const messages_1 = require("@/constants/messages");
+const logger_1 = require("@/utils/logger");
 class CatiAcProgressReportController {
     service;
     constructor() {

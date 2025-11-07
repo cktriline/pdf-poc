@@ -1,9 +1,9 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.getSelectedAgencyId = exports.selectAgency = exports.getCurrentAgency = exports.getAgencies = void 0;
-const response_1 = require("../utils/response");
-const logger_1 = require("../utils/logger");
-const dropdown_service_1 = require("../services/dropdown.service");
+const response_1 = require("@/utils/response");
+const logger_1 = require("@/utils/logger");
+const dropdown_service_1 = require("@/services/dropdown.service");
 /**
  * Agency Selection Controller
  * Handles agency selection for role_id = 5 users
